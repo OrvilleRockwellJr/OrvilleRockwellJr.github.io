@@ -316,7 +316,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
 @media (min-width:760px){.mast .hero{padding-top:76px;padding-bottom:68px}}
 </style>
 
-<style>.entry .thumb img{transition:transform .25s ease,box-shadow .25s ease}.entry .thumb:hover img{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,30,60,.18)}@media(prefers-reduced-motion:reduce){.entry .thumb img{transition:none}.entry .thumb:hover img{transform:none}}</style>
+<style>.thumb.live::after{content:"Live demo";position:absolute;top:.5rem;left:.5rem;background:#14305A;color:#fff;font:600 .68rem/1 "IBM Plex Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .55rem;border-radius:999px;box-shadow:0 2px 8px rgba(11,30,60,.25)}.entry .thumb img{transition:transform .25s ease,box-shadow .25s ease}.entry .thumb:hover img{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,30,60,.18)}@media(prefers-reduced-motion:reduce){.entry .thumb img{transition:none}.entry .thumb:hover img{transform:none}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -623,7 +623,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
         </article>
 
         <article class="entry t-bio" id="loop">
-          <a class="thumb" href="projects/closed-loop-discovery/" style="display:block" aria-label="Open the closed-loop discovery project page"><img src="assets/img/closed-loop-demo.jpg?v=2" alt="Closed-loop discovery project page: better-calibrated scores, worse discoveries, with the loop diagram and headline counts" loading="lazy" width="960" height="600"></a>
+          <a class="thumb live" href="projects/closed-loop-discovery/demo/" style="display:block" aria-label="Open the live closed-loop discovery demo"><img src="assets/img/closed-loop-demo.jpg?v=3" alt="Closed-loop discovery project page: better-calibrated scores, worse discoveries, with the loop diagram and headline counts" loading="lazy" width="960" height="600"></a>
           <div>
             <h3><span class="mk ic d-both" aria-hidden="true"></span>Calibration-Aware Active Learning for Closed-Loop Discovery</h3>
             <p class="where"><b>Independent research</b>, self-directed<br>Bridges autonomous decision-making and computational biology</p>
@@ -631,7 +631,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
             <p class="sum">A self-driving lab is a control loop: a model proposes candidates, a system tests a subset, and the results retrain the model. I simulated that loop over five ChEMBL targets, 20 seeds each, and asked whether <em>calibrating</em> the scoring model makes it more efficient. Each round selects a batch under a 400-experiment budget, and I compared raw scores, isotonic calibration, and isotonic calibration with a raw-score tie-break on how many true hits each recovers.</p>
             <p class="key"><b>Result.</b> Not for greedy selection. Isotonic calibration never significantly improved hit recovery and significantly hurt it on 2 of 5 targets (JAK2: 375.0 hits with isotonic calibration versus 384.3 with raw scores at a 400-experiment budget, p&nbsp;&lt;&nbsp;0.01), even as it lowered calibration error on all five. The mechanism is resolution loss: isotonic regression is monotone but piecewise constant, so it leaves a plateau of tied scores at the top of the ranking (88 to 2,212 molecules) and the batch is drawn almost at random from it. Breaking ties with the raw score, or using strictly monotone calibrators (Platt, beta), recovers the loss. A retrospective simulation, not a wet-lab campaign.</p>
             <p class="methods">Active learning, calibration, sequential decisions, ChEMBL, RDKit</p>
-            <p class="more"><a href="projects/closed-loop-discovery/">Open the project page</a> &middot; <a href="https://urirock-closed-loop-demo.hf.space/app/home">Try the demo on real ChEMBL data</a></p>
+            <p class="more"><a href="projects/closed-loop-discovery/demo/"><b>Try the live demo</b></a> &middot; <a href="projects/closed-loop-discovery/">About this project</a></p>
           </div>
         </article>
 
@@ -644,7 +644,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
       <div class="entries cols3">
 
         <article class="entry t-cv">
-          <a class="thumb" href="projects/human-alignment-calibration/" style="display:block" aria-label="Open the human alignment and confidence project page"><img src="assets/img/alignment-demo.jpg" alt="Demo screenshot: verdict and reliability-by-alignment-group chart for ViT-B/16" loading="lazy" width="960" height="600"></a>
+          <a class="thumb live" href="projects/human-alignment-calibration/demo/" style="display:block" aria-label="Open the live human alignment demo"><img src="assets/img/alignment-demo.jpg?v=2" alt="Demo screenshot: verdict and reliability-by-alignment-group chart for ViT-B/16" loading="lazy" width="960" height="600"></a>
           <div>
             <h3><span class="mk ic d-cv" aria-hidden="true"></span>Does Human Alignment Make a Network's Confidence More Reliable?</h3>
             <p class="where"><b>Independent project</b>, Northeastern University<br>November 2026</p>
@@ -652,7 +652,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
             <p class="sum">Networks that rely on the image regions humans mark as diagnostic are not obviously better at knowing when they are wrong. I tested this on 1,500 ClickMe images with eight pretrained ImageNet networks, with the hypotheses and tests written down before any model was run.</p>
             <p class="key"><b>Result.</b> The published trade-off between accuracy and human alignment reproduced (Spearman &minus;0.74 across models), but image-level alignment added no information about errors beyond confidence in any of the eight models. A secondary measure of reliance on human-marked regions showed only a weak, non-robust signal in the newest architectures.</p>
             <p class="methods">Gradient attribution, Spearman alignment, calibration (ECE), within-bin permutation tests, Holm correction</p>
-            <p class="more"><a href="projects/human-alignment-calibration/">Open the project page</a> &middot; <a href="https://urirock-closed-loop-demo.hf.space/app/alignment" target="_blank" rel="noopener">Try the demo</a> &middot; <a href="https://github.com/OrvilleRockwellJr/OrvilleRockwellJr.github.io/blob/main/projects/human-alignment-calibration/REPORT.md" target="_blank" rel="noopener">Short paper</a> &middot; <a href="https://github.com/OrvilleRockwellJr/OrvilleRockwellJr.github.io/tree/main/projects/human-alignment-calibration" target="_blank" rel="noopener">Code and data</a></p>
+            <p class="more"><a href="projects/human-alignment-calibration/demo/"><b>Try the live demo</b></a> &middot; <a href="projects/human-alignment-calibration/">About this project</a> &middot; <a href="https://github.com/OrvilleRockwellJr/OrvilleRockwellJr.github.io/blob/main/projects/human-alignment-calibration/REPORT.md" target="_blank" rel="noopener">Short paper</a> &middot; <a href="https://github.com/OrvilleRockwellJr/OrvilleRockwellJr.github.io/tree/main/projects/human-alignment-calibration" target="_blank" rel="noopener">Code and data</a></p>
           </div>
         </article>
 

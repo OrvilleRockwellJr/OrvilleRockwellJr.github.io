@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Human Alignment and Confidence Explorer | Orville Rockwell Jr.</title>
+<meta name="description" content="Interactive explorer: re-run the preregistered test of whether looking where humans look makes a network's confidence more reliable, on 1,500 ClickMe images and eight pretrained networks.">
+<meta name="theme-color" content="#14305A">
+<link rel="canonical" href="https://orvillerockwelljr.com/projects/human-alignment-calibration/demo/">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../../../assets/demo.css">
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the demo</a>
+<header class="dbar"><div class="wrap">
+  <a class="back" href="../../../"><i>&larr;</i> Orville Rockwell Jr. <span>&middot; Projects</span></a>
+  <a class="btn" href="../">About this project</a>
+</div></header>
+
+<section class="dhero"><div class="wrap">
+  <p class="eyebrow"><i></i>Interactive explorer &middot; real per-image results</p>
+  <h1>Does looking where humans look make confidence <em>more reliable</em>?</h1>
+  <p class="lede">A network says it is 90% sure. Can you trust that more when it is looking at the same image regions people mark as important? Pick a network and re-run the preregistered test on the real results.</p>
+</div></section>
+
+<main class="wrap" id="tool">
+  <div class="steps">
+    <div class="step"><b class="n">1</b><div><h3>Pick a network</h3><p>Eight pretrained ImageNet networks, tested on 1,500 ClickMe images.</p></div></div>
+    <div class="step"><b class="n">2</b><div><h3>Run the test</h3><p>Each image gets an alignment score. The test shuffles it among images of similar confidence.</p></div></div>
+    <div class="step"><b class="n">3</b><div><h3>Read the verdict</h3><p>If the real pattern does not stand out from the shuffles, alignment adds nothing beyond confidence.</p></div></div>
+  </div>
+
+  <div class="tool card">
+    <form id="f" aria-label="Analysis settings">
+      <div class="ctl">
+        <label>Network
+          <select id="model">
+            <option value="vit_b_16">ViT-B/16</option><option value="convnext_tiny">ConvNeXt-Tiny</option><option value="efficientnet_b0">EfficientNet-B0</option><option value="resnet50">ResNet-50</option><option value="densenet121">DenseNet-121</option><option value="resnet18">ResNet-18</option><option value="vgg16">VGG-16</option><option value="alexnet">AlexNet</option>
+          </select>
+        </label>
+        <label>Alignment measure
+          <select id="metric"><option value="excess">Excess alignment (preregistered)</option><option value="anchoring">Anchoring (secondary)</option></select>
+        </label>
+        <button class="run" id="run" type="submit">Run analysis</button>
+      </div>
+      <details class="adv">
+        <summary>Advanced settings</summary>
+        <div class="ctl">
+          <label>Confidence bins<input id="bins" type="number" value="10" min="4" max="15"></label>
+          <label>Permutations<input id="perms" type="number" value="1000" min="200" max="3000"></label>
+        </div>
+      </details>
+    </form>
+    <div id="status" role="status" aria-live="polite">Loading the results&hellip;</div>
+  </div>
+
+  <div id="out" hidden>
+    <div class="verdict" id="verdict"></div>
+    <div class="grid2">
+      <div class="card fig"><h3>Reliability by alignment group</h3><p class="sub">Do aligned images have more trustworthy confidence?</p><div class="legend" id="relleg"></div><svg id="rel" viewBox="0 0 640 340" role="img" aria-label="Reliability diagram for low, middle and high alignment groups"></svg><p class="cap">The lines would separate if aligned images had more reliable confidence. The dashed diagonal is perfect calibration.</p></div>
+      <div class="card fig"><h3>Larger than chance?</h3><p class="sub">The observed result against shuffled versions.</p><svg id="nullc" viewBox="0 0 640 340" role="img" aria-label="Permutation null distribution with the observed statistic marked"></svg><p class="cap">Grey bars are the shuffled results; the dark line is what was observed. 0.5 means no effect.</p></div>
+    </div>
+    <div class="tw"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="cap" id="meta"></p>
+  </div>
+
+  <section class="why">
+    <h2>The preregistered run, all eight networks</h2>
+    <div class="tw"><table><thead><tr><th>Network</th><th>Top-1</th><th>ECE</th><th>Align. (norm.)</th><th>H2 AUROC</th><th>H2 Holm p</th><th>H3 Holm p</th></tr></thead><tbody id="all"></tbody></table></div>
+    <p class="cap" id="allnote"></p>
+    <div class="limits"><b>Limits.</b> Re-computed live from the saved per-image results (1,500 ClickMe validation images, eight pretrained networks); nothing here is simulated. H2 is excess alignment and H3 is anchoring, with hypotheses written down before any model was run. ECE is expected calibration error. See the project page for the short paper and code.</div>
+  </section>
+
+  <footer class="dfoot">
+    <span>Orville Rockwell Jr. &middot; independent project, Northeastern University</span>
+    <span><a href="../">About this project</a> &middot; <a href="../../../">orvillerockwelljr.com</a></span>
+  </footer>
+</main>
+
+<script>
+const API="https://urirock-closed-loop-demo.hf.space/app";
+const $=id=>document.getElementById(id);
+const GC=["#B23A64","#8A93A0","#1F4E8C"];
+const LABEL={vit_b_16:"ViT-B/16",convnext_tiny:"ConvNeXt-Tiny",efficientnet_b0:"EfficientNet-B0",resnet50:"ResNet-50",densenet121:"DenseNet-121",resnet18:"ResNet-18",vgg16:"VGG-16",alexnet:"AlexNet"};
+const f3=v=>v.toFixed(3), sg=(v,k)=>(v>=0?"+":"−")+Math.abs(v).toFixed(k);
+let running=false;
+function setStatus(m,e,retry){const s=$("status");s.textContent=m;s.className=e?"err":"";
+  if(retry){const b=document.createElement("button");b.type="button";b.className="btn retry";b.textContent="Try again";b.onclick=()=>$("f").requestSubmit();s.appendChild(b);}}
+
+function reliability(d){
+  const W=640,H=340,L=72,R=16,T=14,B=44;
+  let lo=1;d.groups.forEach(g=>g.points.forEach(p=>{lo=Math.min(lo,p[0],p[1]);}));
+  lo=Math.max(0,Math.floor((lo-0.02)*10)/10);
+  const X=v=>L+(v-lo)/(1-lo)*(W-L-R),Y=v=>H-B-(v-lo)/(1-lo)*(H-B-T);
+  let g="";
+  for(let i=0;i<=5;i++){const v=lo+(1-lo)*i/5;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E2E6EB"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(2)}</text><text x="${X(v)}" y="${H-B+16}" text-anchor="middle">${v.toFixed(2)}</text>`;}
+  g+=`<line x1="${X(lo)}" y1="${Y(lo)}" x2="${X(1)}" y2="${Y(1)}" stroke="#8A93A0" stroke-dasharray="5 4"/>`;
+  g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Mean confidence</text><text transform="translate(10 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">Accuracy</text>`;
+  d.groups.forEach((gr,i)=>{
+    g+=`<polyline points="${gr.points.map(p=>`${X(p[0])},${Y(p[1])}`).join(" ")}" fill="none" stroke="${GC[i]}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    gr.points.forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.6" fill="${GC[i]}" stroke="#fff" stroke-width="1"/>`;});
+  });
+  $("rel").innerHTML=g;
+  $("relleg").innerHTML=d.groups.map((gr,i)=>`<span><i style="border-color:${GC[i]}"></i>${gr.name} (ECE ${gr.ece.toFixed(3)})</span>`).join("");
+}
+
+function nullplot(d){
+  const W=640,H=340,L=48,R=16,T=40,B=48,c=d.null.counts,e=d.null.edges,t=d.within_bin_auroc;
+  const xlo=Math.min(e[0],t)-0.01,xhi=Math.max(e[e.length-1],t)+0.01,ymax=Math.max(...c);
+  const X=v=>L+(v-xlo)/(xhi-xlo)*(W-L-R),Y=v=>H-B-(v/ymax)*(H-B-T);
+  let g="";
+  for(let i=0;i<=4;i++){const v=xlo+(xhi-xlo)*i/4;g+=`<text x="${X(v)}" y="${H-B+16}" text-anchor="middle">${v.toFixed(3)}</text>`;}
+  g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#CBD2DA"/>`;
+  c.forEach((n,i)=>{g+=`<rect x="${X(e[i])}" y="${Y(n)}" width="${Math.max(1,X(e[i+1])-X(e[i])-1)}" height="${H-B-Y(n)}" fill="#C9D1DB" rx="1.5"/>`;});
+  g+=`<line x1="${X(0.5)}" x2="${X(0.5)}" y1="${T}" y2="${H-B}" stroke="#8A93A0" stroke-dasharray="4 3"/>`;
+  const right=t>(xlo+xhi)/2;
+  g+=`<text x="${X(0.5)+(t>=0.5?-6:6)}" y="${T+14}" text-anchor="${t>=0.5?"end":"start"}">0.5 = no effect</text>`;
+  g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T-8}" y2="${H-B}" stroke="#14305A" stroke-width="2.6"/><text x="${X(t)+(right?-6:6)}" y="${T-14}" text-anchor="${right?"end":"start"}" style="fill:#14305A;font-weight:600">observed ${t.toFixed(3)}</text>`;
+  g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Within-confidence AUROC (0.5 = no effect)</text>`;
+  $("nullc").innerHTML=g;
+}
+
+function show(d){
+  const name=LABEL[d.config.model],ex=d.config.metric==="excess";
+  const sig=d.p<0.05, v=$("verdict");
+  v.className=sig?"verdict":"verdict calm";
+  v.innerHTML=sig
+    ? `<b>${name}: a signal appears (p = ${d.p.toFixed(3)}, uncorrected).</b> At the same confidence, images with higher ${ex?"alignment":"anchoring"} are slightly more often correct than chance. The paper treats this as exploratory because of the Holm correction across eight networks and the tiny effect sizes.`
+    : `<b>${name}: no evidence that ${ex?"alignment":"anchoring"} adds anything beyond confidence (p = ${d.p.toFixed(2)}).</b> Once you compare images of similar confidence, the measure does not separate correct from wrong predictions better than shuffling it.`;
+  reliability(d);nullplot(d);
+  const rows=[["Top-1 accuracy on these images",f3(d.top1)],["Expected calibration error (ECE)",f3(d.ece)],["Mean confidence",f3(d.mean_conf)],["Wrong predictions analysed",d.n_err.toLocaleString()+" of "+d.n.toLocaleString()],
+    ["Within-bin AUROC",f3(d.within_bin_auroc)],["Permutation p (uncorrected)",d.p.toFixed(3)],
+    ["AUROC of confidence alone",f3(d.auroc_conf_only)],["Gain from adding the measure (cross-validated AUROC)",`${sg(d.delta_cv_auroc,4)} [${sg(d.delta_ci95[0],4)}, ${sg(d.delta_ci95[1],4)}]`]];
+  $("rows").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join("");
+  $("meta").textContent=`${d.config.bins} equal-frequency confidence bins, ${d.config.perms.toLocaleString()} within-bin permutations. Alignment groups are terciles within this network.`;
+}
+
+async function getJSON(url,opts,signal){
+  const r=await fetch(url,{...opts,signal});const d=await r.json();
+  if(!r.ok||d.error)throw new Error(d.error||`Server error (${r.status}).`);return d;
+}
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(running)return;
+  const body={model:$("model").value,metric:$("metric").value};
+  for(const k of ["bins","perms"]){const v=Number($(k).value);if(!Number.isInteger(v)){setStatus(`${k} must be a whole number.`,true);return;}body[k]=v;}
+  running=true;$("run").disabled=true;setStatus("Running the analysis. The first run can take a few seconds while the model wakes up…");
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),90000);
+  const go=()=>getJSON(API+"/api/alignment/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)},ctl.signal);
+  try{
+    let d;
+    try{d=await go();}catch(err){ if(err.name==="AbortError"||err instanceof TypeError){await new Promise(r=>setTimeout(r,2500));d=await go();} else throw err; }
+    show(d);$("out").hidden=false;setStatus("Done. Pick another network and run again.");
+  }catch(err){
+    setStatus(err.name==="AbortError"||err instanceof TypeError?"The analysis server did not respond. It may be waking up.":err.message,true,true);
+  }finally{clearTimeout(t);running=false;$("run").disabled=false;}
+});
+
+fetch(API+"/api/alignment/summary").then(r=>r.json()).then(s=>{
+  const order=Object.keys(s.models).sort((a,b)=>s.models[b].top1-s.models[a].top1);
+  $("all").innerHTML=order.map(k=>{const m=s.models[k];return `<tr><td>${LABEL[k]||k}</td><td class="n">${f3(m.top1)}</td><td class="n">${f3(m.ece)}</td><td class="n">${f3(m.align_norm)}</td><td class="n">${f3(m.H2.within_bin_auroc)}</td><td class="n">${m.H2.p_holm.toFixed(2)}</td><td class="n">${m.H3.p_holm.toFixed(3)}</td></tr>`;}).join("");
+  $("allnote").textContent=`Accuracy and alignment are negatively related across networks (Spearman ${s.V1.toFixed(2)}, n = 8). Holm-corrected over eight networks.`;
+}).catch(()=>{$("allnote").textContent="The all-networks table could not be loaded right now.";});
+$("f").requestSubmit();
+</script>
+</body>
+</html>

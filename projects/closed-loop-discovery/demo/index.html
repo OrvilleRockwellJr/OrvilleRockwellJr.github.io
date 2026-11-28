@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Closed-Loop Discovery Demo | Orville Rockwell Jr.</title>
+<meta name="description" content="Interactive demo: a simulated self-driving lab picks molecules to test on real ChEMBL data. Does calibrating the model's scores help it find more hits?">
+<meta name="theme-color" content="#14305A">
+<link rel="canonical" href="https://orvillerockwelljr.com/projects/closed-loop-discovery/demo/">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600&display=swap">
+<link rel="stylesheet" href="../../../assets/demo.css">
+</head>
+<body>
+<a class="skip" href="#tool">Skip to the demo</a>
+<header class="dbar"><div class="wrap">
+  <a class="back" href="../../../"><i>&larr;</i> Orville Rockwell Jr. <span>&middot; Research</span></a>
+  <a class="btn" href="../">About this project</a>
+</div></header>
+
+<section class="dhero"><div class="wrap">
+  <p class="eyebrow"><i></i>Interactive demo &middot; preliminary result</p>
+  <h1>Better-calibrated scores, <em>worse</em> discoveries.</h1>
+  <p class="lede">A self-driving lab keeps choosing which molecules to test next. Here it runs as a simulation on real ChEMBL data. Try it: does making the model&rsquo;s scores more honest help it find more working compounds?</p>
+</div></section>
+
+<main class="wrap" id="tool">
+  <div class="steps">
+    <div class="step"><b class="n">1</b><div><h3>Pick a target</h3><p>Five real drug targets from ChEMBL. A &ldquo;hit&rdquo; is a compound with pChEMBL &ge; 7.</p></div></div>
+    <div class="step"><b class="n">2</b><div><h3>Run the loop</h3><p>The model scores molecules, the lab &ldquo;tests&rdquo; the top batch, and the results retrain the model.</p></div></div>
+    <div class="step"><b class="n">3</b><div><h3>Compare the lines</h3><p>Three ways of choosing, same budget. The line that climbs fastest found the most hits.</p></div></div>
+  </div>
+
+  <div class="tool card">
+    <form id="f" aria-label="Simulation settings">
+      <div class="ctl">
+        <label>Target
+          <select id="target">
+            <option value="JAK2">JAK2 (kinase)</option>
+            <option value="EGFR">EGFR (kinase)</option>
+            <option value="PTP1B">PTP1B (phosphatase)</option>
+            <option value="AChE">AChE (esterase)</option>
+            <option value="HDAC1">HDAC1 (deacetylase)</option>
+          </select>
+        </label>
+        <button class="run" id="run" type="submit">Run simulation</button>
+      </div>
+      <details class="adv">
+        <summary>Advanced settings</summary>
+        <div class="ctl">
+          <label>Experiment budget<input id="budget" type="number" value="300" min="50" max="600"></label>
+          <label>Batch size<input id="batch" type="number" value="10" min="5" max="50"></label>
+          <label>Random seeds<input id="seeds" type="number" value="5" min="1" max="20"></label>
+          <label>Starting labels<input id="n_init" type="number" value="20" min="10" max="100"></label>
+        </div>
+      </details>
+    </form>
+    <div id="status" role="status" aria-live="polite">Loading the model&hellip;</div>
+  </div>
+
+  <div id="out" hidden>
+    <div class="verdict" id="verdict"></div>
+    <div class="card fig" style="margin-top:16px">
+      <h3>Hits found as experiments accumulate</h3>
+      <p class="sub">Higher is better. Shaded bands show &plusmn;1 standard deviation across seeds.</p>
+      <div class="legend" id="legend"></div>
+      <svg id="chart" viewBox="0 0 640 340" role="img" aria-label="Mean hits found versus experiments performed for three selection strategies"></svg>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>How the next batch is chosen</th><th>Final mean hits</th><th>Tied at the top</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="cap" id="meta"></p>
+  </div>
+
+  <section class="why">
+    <h2>Why would better scores find fewer hits?</h2>
+    <p>Isotonic calibration rewrites the model&rsquo;s scores as a staircase, so many molecules end up with exactly the same score at the top. A greedy lab then picks among that tie at random and throws away the ranking the raw score had. Breaking ties with the raw score (the teal line) recovers the loss, which is why it sits on top of the raw-score line.</p>
+    <div class="limits"><b>Limits.</b> This is a retrospective simulation: labels are looked up from ChEMBL, not measured in a lab, and the settings here differ from the research note. Preliminary result; the manuscript is in preparation.</div>
+  </section>
+
+  <footer class="dfoot">
+    <span>Orville Rockwell Jr. &middot; independent research</span>
+    <span><a href="../">About this project</a> &middot; <a href="../../../">orvillerockwelljr.com</a></span>
+  </footer>
+</main>
+
+<script>
+const API="https://urirock-closed-loop-demo.hf.space/app";
+const NAMES={raw:"Raw score (greedy)",isotonic:"Isotonic, ties broken randomly",isotonic_tiebreak:"Isotonic + raw-score tie-break"};
+const COLORS={raw:"#14305A",isotonic:"#B23A64",isotonic_tiebreak:"#0F7A80"};
+const FIELDS=["budget","batch","seeds","n_init"];
+const $=id=>document.getElementById(id);
+let running=false;
+
+function setStatus(msg,err,retry){
+  const s=$("status");s.textContent=msg;s.className=err?"err":"";
+  if(retry){const b=document.createElement("button");b.type="button";b.className="btn retry";b.textContent="Try again";b.onclick=()=>$("f").requestSubmit();s.appendChild(b);}
+}
+
+function draw(d){
+  const W=640,H=340,L=52,R=16,T=14,B=44;
+  const xs=Array.from({length:d.rounds},(_,i)=>d.first_round_experiments+i*d.experiments_per_round);
+  let ymax=1;
+  for(const k in d.strategies){const s=d.strategies[k];s.mean_hits.forEach((v,i)=>{ymax=Math.max(ymax,v+s.sd_hits[i]);});}
+  ymax=Math.ceil(ymax/25)*25;
+  const x0=xs[0],x1=xs[xs.length-1]||x0+1;
+  const X=v=>L+(v-x0)/((x1-x0)||1)*(W-L-R), Y=v=>H-B-(v/ymax)*(H-B-T);
+  let g="";
+  for(let i=0;i<=5;i++){const v=ymax*i/5,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#E2E6EB"/><text x="${L-8}" y="${y+4}" text-anchor="end">${Math.round(v)}</text>`;}
+  for(let i=0;i<=5;i++){const v=x0+(x1-x0)*i/5,x=X(v);g+=`<text x="${x}" y="${H-B+16}" text-anchor="middle">${Math.round(v)}</text>`;}
+  g+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">Experiments performed</text>`;
+  g+=`<text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">Mean hits found</text>`;
+  // draw the tie-break line first and thick so the dashed raw line shows on top of it
+  const order=["isotonic","isotonic_tiebreak","raw"];
+  for(const k of order){
+    const s=d.strategies[k],c=COLORS[k];
+    const up=s.mean_hits.map((v,i)=>`${X(xs[i])},${Y(v+s.sd_hits[i])}`);
+    const dn=s.mean_hits.map((v,i)=>`${X(xs[i])},${Y(Math.max(0,v-s.sd_hits[i]))}`).reverse();
+    g+=`<polygon points="${up.concat(dn).join(" ")}" fill="${c}" opacity=".10"/>`;
+    const w=k==="isotonic_tiebreak"?5:2.6;
+    g+=`<polyline points="${s.mean_hits.map((v,i)=>`${X(xs[i])},${Y(v)}`).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${k==="raw"?'stroke-dasharray="7 5"':""}/>`;
+  }
+  $("chart").innerHTML=g;
+  $("legend").innerHTML=["raw","isotonic","isotonic_tiebreak"].map(k=>`<span><i style="border-color:${COLORS[k]};${k==="raw"?"border-top-style:dashed":""}"></i>${NAMES[k]}</span>`).join("");
+}
+
+function verdict(d){
+  const c=d.config,s=d.strategies;
+  const raw=s.raw.final_hits,iso=s.isotonic.final_hits,tb=s.isotonic_tiebreak.final_hits;
+  const diff=iso-raw,at=c.budget;
+  const v=$("verdict");
+  let head;
+  if(Math.abs(diff)<1){
+    head=`On ${c.target}, calibration made almost no difference here: raw scores found <b>${raw.toFixed(1)}</b> hits and isotonic scores found <b>${iso.toFixed(1)}</b> after ${at} experiments.`;
+    v.className="verdict calm";
+  }else if(diff<0){
+    head=`On ${c.target}, raw scores found <b>${raw.toFixed(1)}</b> hits after ${at} experiments. Calibrated (isotonic) scores found <b>${iso.toFixed(1)}</b>, which is <b>${Math.abs(diff).toFixed(1)} fewer</b>.`;
+    v.className="verdict";
+  }else{
+    head=`On ${c.target}, calibrated (isotonic) scores found <b>${iso.toFixed(1)}</b> hits versus <b>${raw.toFixed(1)}</b> for raw scores after ${at} experiments, <b>${diff.toFixed(1)} more</b> in this run.`;
+    v.className="verdict calm";
+  }
+  const tail=` Breaking ties with the raw score found <b>${tb.toFixed(1)}</b>.`;
+  v.innerHTML=head+tail+`<span class="small">Average over ${c.seeds} seed${c.seeds>1?"s":""}. Differences this size can be noise at few seeds; raise the seeds in Advanced settings to tighten it. The research note uses 20 seeds across all five targets.</span>`;
+}
+
+function table(d){
+  $("rows").innerHTML=["raw","isotonic","isotonic_tiebreak"].map(k=>{
+    const s=d.strategies[k];
+    return `<tr><td><span class="dot" style="background:${COLORS[k]}"></span>${NAMES[k]}</td><td class="n">${s.final_hits.toFixed(1)}</td><td class="n">${k==="raw"?"n/a":s.mean_top_plateau.toFixed(0)+" molecules"}</td></tr>`;
+  }).join("");
+  const c=d.config;
+  $("meta").textContent=`${c.target}: ${d.pool.toLocaleString()} compounds sampled from ${d.n_compounds_chembl.toLocaleString()} in ChEMBL, ${(d.pool_hit_rate*100).toFixed(0)}% are hits. Budget ${c.budget}, batch ${c.batch}, ${c.seeds} seeds. "Tied at the top" is how many untested molecules share the highest score on average. The raw and tie-break lines overlap because breaking ties by raw score reproduces the raw ranking.`;
+}
+
+async function call(body,signal){
+  const r=await fetch(API+"/api/simulate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal});
+  const d=await r.json();
+  if(!r.ok||d.error)throw new Error(d.error||`Server error (${r.status}).`);
+  return d;
+}
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(running)return;
+  const body={target:$("target").value};
+  for(const k of FIELDS){const v=Number($(k).value);if(!Number.isInteger(v)){setStatus(`${k} must be a whole number.`,true);return;}body[k]=v;}
+  running=true;$("run").disabled=true;setStatus("Running the simulation. The first run can take a few seconds while the model wakes up…");
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),90000);
+  try{
+    let d;
+    try{d=await call(body,ctl.signal);}
+    catch(err){ if(err.name==="AbortError"||err instanceof TypeError){await new Promise(r=>setTimeout(r,2500));d=await call(body,ctl.signal);} else throw err; }
+    verdict(d);draw(d);table(d);$("out").hidden=false;setStatus("Done. Change the target or settings and run again.");
+  }catch(err){
+    setStatus(err.name==="AbortError"||err instanceof TypeError?"The model server did not respond. It may be waking up.":err.message,true,true);
+  }finally{clearTimeout(t);running=false;$("run").disabled=false;}
+});
+$("f").requestSubmit();
+</script>
+</body>
+</html>
