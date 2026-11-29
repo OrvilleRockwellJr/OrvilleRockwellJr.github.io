@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Closed-Loop Discovery Demo | Orville Rockwell Jr.</title>
 <meta name="description" content="Interactive demo: a simulated self-driving lab picks molecules to test on real ChEMBL data. Does calibrating the model's scores help it find more hits?">
-<meta name="theme-color" content="#14305A">
+<meta name="theme-color" content="#0A0F1E">
 <link rel="canonical" href="https://orvillerockwelljr.com/projects/closed-loop-discovery/demo/">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600&display=swap">
-<link rel="stylesheet" href="../../../assets/demo.css">
+<link rel="stylesheet" href="../../../assets/demo.css"><link rel="stylesheet" href="../../../assets/demo-closed-loop.css"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 <a class="skip" href="#tool">Skip to the demo</a>
@@ -90,7 +90,7 @@
 <script>
 const API="https://urirock-closed-loop-demo.hf.space/app";
 const NAMES={raw:"Raw score (greedy)",isotonic:"Isotonic, ties broken randomly",isotonic_tiebreak:"Isotonic + raw-score tie-break"};
-const COLORS={raw:"#14305A",isotonic:"#B23A64",isotonic_tiebreak:"#0F7A80"};
+const COLORS={raw:"#8EA0BD",isotonic:"#FFB020",isotonic_tiebreak:"#5EEAD4"};
 const FIELDS=["budget","batch","seeds","n_init"];
 const $=id=>document.getElementById(id);
 let running=false;
@@ -114,11 +114,11 @@ function draw(d){
   const x0=xs[0],x1=xs[xs.length-1]||x0+1;
   const X=v=>L+(v-x0)/((x1-x0)||1)*(W-L-R), Y=v=>H-B-((v-ymin)/(ymax-ymin))*(H-B-T);
   let g="";
-  for(let i=0;i<=5;i++){const v=ymin+(ymax-ymin)*i/5,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#E2E6EB"/><text x="${L-8}" y="${y+4}" text-anchor="end">${Math.round(v)}</text>`;}
+  for(let i=0;i<=5;i++){const v=ymin+(ymax-ymin)*i/5,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#1F2C4A"/><text x="${L-8}" y="${y+4}" text-anchor="end">${Math.round(v)}</text>`;}
   for(let i=0;i<=5;i++){const v=x0+(x1-x0)*i/5,x=X(v);g+=`<text x="${x}" y="${H-B+16}" text-anchor="middle">${Math.round(v)}</text>`;}
   g+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">Experiments performed</text>`;
   g+=`<text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">${diff?"Hits minus raw-score hits":"Mean hits found"}</text>`;
-  if(diff)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#14305A" stroke-width="1.6" stroke-dasharray="7 5"/>`;
+  if(diff)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#8EA0BD" stroke-width="1.6" stroke-dasharray="7 5"/>`;
   const order=diff?["isotonic","isotonic_tiebreak"]:["isotonic","isotonic_tiebreak","raw"];
   for(const k of order){
     const s=d.strategies[k],c=COLORS[k];

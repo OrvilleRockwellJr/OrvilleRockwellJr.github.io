@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Human Alignment and Confidence Explorer | Orville Rockwell Jr.</title>
 <meta name="description" content="Interactive explorer: re-run the preregistered test of whether looking where humans look makes a network's confidence more reliable, on 1,500 ClickMe images and eight pretrained networks.">
-<meta name="theme-color" content="#14305A">
+<meta name="theme-color" content="#F7F2E8">
 <link rel="canonical" href="https://orvillerockwelljr.com/projects/human-alignment-calibration/demo/">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,600&display=swap">
-<link rel="stylesheet" href="../../../assets/demo.css">
+<link rel="stylesheet" href="../../../assets/demo.css"><link rel="stylesheet" href="../../../assets/demo-alignment.css"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 <a class="skip" href="#tool">Skip to the demo</a>
@@ -95,12 +95,12 @@ function reliability(d){
   lo=Math.max(0,Math.floor((lo-0.02)*10)/10);
   const X=v=>L+(v-lo)/(1-lo)*(W-L-R),Y=v=>H-B-(v-lo)/(1-lo)*(H-B-T);
   let g="";
-  for(let i=0;i<=5;i++){const v=lo+(1-lo)*i/5;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E2E6EB"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(2)}</text>${i?`<text x="${X(v)}" y="${H-B+18}" text-anchor="middle">${v.toFixed(2)}</text>`:""}`;}
+  for(let i=0;i<=5;i++){const v=lo+(1-lo)*i/5;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E1D8C7"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(2)}</text>${i?`<text x="${X(v)}" y="${H-B+18}" text-anchor="middle">${v.toFixed(2)}</text>`:""}`;}
   g+=`<line x1="${X(lo)}" y1="${Y(lo)}" x2="${X(1)}" y2="${Y(1)}" stroke="#8A93A0" stroke-dasharray="5 4"/>`;
   g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Mean confidence</text><text transform="translate(10 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">Accuracy</text>`;
   d.groups.forEach((gr,i)=>{
     g+=`<polyline points="${gr.points.map(p=>`${X(p[0])},${Y(p[1])}`).join(" ")}" fill="none" stroke="${GC[i]}" stroke-width="2.4" stroke-linejoin="round"/>`;
-    gr.points.forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.6" fill="${GC[i]}" stroke="#fff" stroke-width="1"/>`;});
+    gr.points.forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.6" fill="${GC[i]}" stroke="#FFFBF3" stroke-width="1"/>`;});
   });
   $("rel").innerHTML=g;
   $("relleg").innerHTML=d.groups.map((gr,i)=>`<span><i style="border-color:${GC[i]}"></i>${gr.name} (ECE ${gr.ece.toFixed(3)})</span>`).join("");
@@ -112,11 +112,11 @@ function nullplot(d){
   const X=v=>L+(v-xlo)/(xhi-xlo)*(W-L-R),Y=v=>H-B-(v/ymax)*(H-B-T);
   let g="";
   for(let i=0;i<=4;i++){const v=xlo+(xhi-xlo)*i/4;g+=`<text x="${X(v)}" y="${H-B+16}" text-anchor="middle">${v.toFixed(3)}</text>`;}
-  g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#CBD2DA"/>`;
-  c.forEach((n,i)=>{g+=`<rect x="${X(e[i])}" y="${Y(n)}" width="${Math.max(1,X(e[i+1])-X(e[i])-1)}" height="${H-B-Y(n)}" fill="#C9D1DB" rx="1.5"/>`;});
+  g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#CDBFA5"/>`;
+  c.forEach((n,i)=>{g+=`<rect x="${X(e[i])}" y="${Y(n)}" width="${Math.max(1,X(e[i+1])-X(e[i])-1)}" height="${H-B-Y(n)}" fill="#D9CDB6" rx="1.5"/>`;});
   g+=`<line x1="${X(0.5)}" x2="${X(0.5)}" y1="${T}" y2="${H-B}" stroke="#8A93A0" stroke-dasharray="4 3"/>`;
   const right=t>(xlo+xhi)/2;
-  g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T-8}" y2="${H-B}" stroke="#14305A" stroke-width="2.6"/><text x="${X(t)+(right?-6:6)}" y="${T-14}" text-anchor="${right?"end":"start"}" style="fill:#14305A;font-weight:600">observed ${t.toFixed(3)}</text>`;
+  g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T-8}" y2="${H-B}" stroke="#1F3A5F" stroke-width="2.6"/><text x="${X(t)+(right?-6:6)}" y="${T-14}" text-anchor="${right?"end":"start"}" style="fill:#1F3A5F;font-weight:600">observed ${t.toFixed(3)}</text>`;
   g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Within-confidence AUROC (0.5 = no effect)</text>`;
   $("nullc").innerHTML=g;
 }
