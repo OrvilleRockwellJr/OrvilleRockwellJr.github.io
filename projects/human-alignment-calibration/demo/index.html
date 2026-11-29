@@ -90,12 +90,12 @@ function setStatus(m,e,retry){const s=$("status");s.textContent=m;s.className=e?
   if(retry){const b=document.createElement("button");b.type="button";b.className="btn retry";b.textContent="Try again";b.onclick=()=>$("f").requestSubmit();s.appendChild(b);}}
 
 function reliability(d){
-  const W=640,H=340,L=72,R=16,T=14,B=44;
+  const W=640,H=340,L=72,R=20,T=14,B=48;
   let lo=1;d.groups.forEach(g=>g.points.forEach(p=>{lo=Math.min(lo,p[0],p[1]);}));
   lo=Math.max(0,Math.floor((lo-0.02)*10)/10);
   const X=v=>L+(v-lo)/(1-lo)*(W-L-R),Y=v=>H-B-(v-lo)/(1-lo)*(H-B-T);
   let g="";
-  for(let i=0;i<=5;i++){const v=lo+(1-lo)*i/5;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E2E6EB"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(2)}</text><text x="${X(v)}" y="${H-B+16}" text-anchor="middle">${v.toFixed(2)}</text>`;}
+  for(let i=0;i<=5;i++){const v=lo+(1-lo)*i/5;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E2E6EB"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(2)}</text>${i?`<text x="${X(v)}" y="${H-B+18}" text-anchor="middle">${v.toFixed(2)}</text>`:""}`;}
   g+=`<line x1="${X(lo)}" y1="${Y(lo)}" x2="${X(1)}" y2="${Y(1)}" stroke="#8A93A0" stroke-dasharray="5 4"/>`;
   g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Mean confidence</text><text transform="translate(10 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">Accuracy</text>`;
   d.groups.forEach((gr,i)=>{
@@ -107,7 +107,7 @@ function reliability(d){
 }
 
 function nullplot(d){
-  const W=640,H=340,L=48,R=16,T=40,B=48,c=d.null.counts,e=d.null.edges,t=d.within_bin_auroc;
+  const W=640,H=340,L=48,R=40,T=44,B=48,c=d.null.counts,e=d.null.edges,t=d.within_bin_auroc;
   const xlo=Math.min(e[0],t)-0.01,xhi=Math.max(e[e.length-1],t)+0.01,ymax=Math.max(...c);
   const X=v=>L+(v-xlo)/(xhi-xlo)*(W-L-R),Y=v=>H-B-(v/ymax)*(H-B-T);
   let g="";
@@ -116,7 +116,6 @@ function nullplot(d){
   c.forEach((n,i)=>{g+=`<rect x="${X(e[i])}" y="${Y(n)}" width="${Math.max(1,X(e[i+1])-X(e[i])-1)}" height="${H-B-Y(n)}" fill="#C9D1DB" rx="1.5"/>`;});
   g+=`<line x1="${X(0.5)}" x2="${X(0.5)}" y1="${T}" y2="${H-B}" stroke="#8A93A0" stroke-dasharray="4 3"/>`;
   const right=t>(xlo+xhi)/2;
-  g+=`<text x="${X(0.5)+(t>=0.5?-6:6)}" y="${T+14}" text-anchor="${t>=0.5?"end":"start"}">0.5 = no effect</text>`;
   g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T-8}" y2="${H-B}" stroke="#14305A" stroke-width="2.6"/><text x="${X(t)+(right?-6:6)}" y="${T-14}" text-anchor="${right?"end":"start"}" style="fill:#14305A;font-weight:600">observed ${t.toFixed(3)}</text>`;
   g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">Within-confidence AUROC (0.5 = no effect)</text>`;
   $("nullc").innerHTML=g;
@@ -162,7 +161,7 @@ $("f").addEventListener("submit",async e=>{
 fetch(API+"/api/alignment/summary").then(r=>r.json()).then(s=>{
   const order=Object.keys(s.models).sort((a,b)=>s.models[b].top1-s.models[a].top1);
   $("all").innerHTML=order.map(k=>{const m=s.models[k];return `<tr><td>${LABEL[k]||k}</td><td class="n">${f3(m.top1)}</td><td class="n">${f3(m.ece)}</td><td class="n">${f3(m.align_norm)}</td><td class="n">${f3(m.H2.within_bin_auroc)}</td><td class="n">${m.H2.p_holm.toFixed(2)}</td><td class="n">${m.H3.p_holm.toFixed(3)}</td></tr>`;}).join("");
-  $("allnote").textContent=`Accuracy and alignment are negatively related across networks (Spearman ${s.V1.toFixed(2)}, n = 8). Holm-corrected over eight networks.`;
+  $("allnote").textContent=`Accuracy and alignment are negatively related across networks (Spearman ${s.V1.toFixed(2)}, n = 8). Holm-corrected over eight networks. H2 is excess alignment and H3 is anchoring; the small H3 p-values for the newest networks come with tiny effect sizes and are treated as exploratory.`;
 }).catch(()=>{$("allnote").textContent="The all-networks table could not be loaded right now.";});
 $("f").requestSubmit();
 </script>

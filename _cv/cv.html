@@ -34,22 +34,20 @@ li{margin:0}
 <h2>Research Experience</h2>
 <div class="row"><span><b>Research Contributor – GPS-Denied Visual Navigation</b> | Brown University, Prof. Benjamin Kimia</span><span class="r">2026 – Pres.</span></div>
 <ul>
-<li>Contributing to a research team developing GPS-denied drone localization, combining visual-inertial sensor fusion with RF-beacon triangulation to maintain positioning accuracy without satellite navigation.</li>
-<li>Own the multi-camera sensing layer: hardware bring-up of a synchronized camera array (Raspberry Pi 5, Arducam Camarray HAT), camera calibration and frame-level time synchronization, with calibration routines and tests contributed to the group's repository.</li>
+<li>Part of a research team developing GPS-denied drone localization (visual-inertial sensor fusion with RF-beacon triangulation) to maintain positioning without satellite navigation.</li>
+<li>Extended the group's B-CamSync 8-camera code to 16 cameras across two Raspberry Pis: wrote software that fuses capture across the two on separate Ethernet links and derived a latency model (checked so far only in simulation, where it reproduced an injected 20 ms delay); calibration and synchronization tests contributed to the group's repository.</li>
 </ul>
 <div class="row"><span><b>Independent Research – Calibration-Aware Active Learning for Closed-Loop Discovery</b></span><span class="r">Preliminary result</span></div>
 <ul>
-<li>Simulated a closed-loop (“self-driving lab”) discovery cycle over five ChEMBL targets (20 seeds each) to test whether calibrating the scoring model reduces the experiments needed.</li>
-<li>Isotonic calibration never significantly improved greedy hit recovery and significantly hurt it on 2 of 5 targets (e.g., JAK2: 375.0 vs. 384.3 hits at a 400-experiment budget) while lowering calibration error; traced to a tied-score plateau (88 to 2,212 molecules) at the top of the ranking, and recovered by raw-score tie-breaking or strictly monotone calibrators.</li>
+<li>Simulated a closed-loop (“self-driving lab”) discovery cycle over five ChEMBL targets (20 seeds each) to test whether calibrating the scoring model reduces the experiments needed. Live demo: <a href="https://orvillerockwelljr.com/projects/closed-loop-discovery/demo/">orvillerockwelljr.com/projects/closed-loop-discovery/demo</a>.</li>
+<li>Result: isotonic calibration lowered calibration error on all 5 targets yet never significantly improved greedy hit recovery and significantly hurt it on 2 (e.g., JAK2: 375.0 vs. 384.3 hits at a 400-experiment budget); traced to a tied-score plateau (88 to 2,212 molecules) at the top of the ranking, and recovered by raw-score tie-breaking or strictly monotone calibrators.</li>
 </ul>
 <div class="row"><span><b>Independent Research – Classifier-Guided Diffusion for Post-Stroke Drug Design</b> | Northeastern University</span><span class="r">Working prototype</span></div>
 <ul>
-<li>Built a browser-based guided-diffusion platform for PTP&sigma; (post-stroke glial scar) that designs small molecules and gene-editing guides: <a href="https://orvillerockwelljr.com/projects/diffusion-design/">orvillerockwelljr.com/projects/diffusion-design</a>. Originated in AAI 6600 (Prof. Elena Izotova); in silico only.</li>
-<li>Typed requests drive molecule and locus-aimed PTPRS guide design in one run; noise-trained critics, a trust gate and a held-out judge raised the molecule judge pass rate from 17% to 34% and kept 86% of molecules unique (29% ungated).</li>
+<li>Built a browser-based guided-diffusion platform for PTP&sigma; (post-stroke glial scar) that designs Cas9 guide RNAs for PTPRS and small molecules: <a href="https://orvillerockwelljr.com/projects/diffusion-design/">orvillerockwelljr.com/projects/diffusion-design</a>. Originated in AAI 6600 (Prof. Elena Izotova); in silico only.</li>
+<li>Typed requests drive locus-aimed PTPRS guide and molecule design in one run; noise-trained critics, a trust gate and a held-out judge raised the molecule judge pass rate from 17% to 34% and kept 86% of molecules unique (29% ungated).</li>
+<li>Found and corrected train/test leakage in the molecule scorer: held-out AUC fell from 0.84 to 0.70 once overlapping molecules were removed.</li>
 </ul>
-
-<h2>Manuscripts in Preparation</h2>
-<div class="pub"><b>Rockwell Jr., O.</b> When calibration breaks the loop: Score resolution and batch selection in closed-loop molecular discovery. <i>Manuscript in preparation; targeting a 2027 machine learning workshop.</i></div>
 
 <h2>Work Experience</h2>
 <div class="row"><span><b>Software Onboard Engineer</b> | iTribe (B2C Blockchain &amp; Fintech)</span><span class="r">2023 – 2026</span></div>
@@ -62,7 +60,7 @@ li{margin:0}
 <h2>Notable Projects</h2>
 <div class="row"><span><b><a href="https://github.com/OrvilleRockwellJr/OrvilleRockwellJr.github.io/blob/main/projects/human-alignment-calibration/REPORT.md">Does Human Alignment Make a Network's Confidence More Reliable?</a></b> | Independent project, Northeastern University</span><span class="r">Nov. 2026</span></div>
 <ul>
-<li>Tested on 1,500 ClickMe images and eight pretrained ImageNet networks, with hypotheses written down before any model was run: the accuracy&ndash;human-alignment trade-off reproduced (Spearman &minus;0.74), but image-level alignment added no information about errors beyond confidence in any model.</li>
+<li>Tested on 1,500 ClickMe images and eight pretrained ImageNet networks, with hypotheses written down before any model was run: the accuracy&ndash;human-alignment trade-off reproduced (Spearman &minus;0.74), but image-level alignment added no information about errors beyond confidence in any model. Live demo: <a href="https://orvillerockwelljr.com/projects/human-alignment-calibration/demo/">orvillerockwelljr.com/projects/human-alignment-calibration/demo</a>.</li>
 </ul>
 <div class="row"><span><b>Deep Perception &amp; Sensor Fusion, NUWave ROV</b> | Northeastern Marine Robotics (team)</span><span class="r">2026 – Pres.</span></div>
 <ul>
@@ -70,7 +68,7 @@ li{margin:0}
 </ul>
 <div class="row"><span><b>Team Lead – Volatility-Aware Distributional Forecasting (VAD-LSTM)</b> | AAI 6640, Prof. Behnaz Merikhi</span><span class="r">2026 – Pres.</span></div>
 <ul>
-<li>Leading a four-person team building a recurrent network that forecasts a full probability distribution, extending the GARCH–LSTM equivalence of Zhao et al. (2024) with an in-cell variance recursion and a Student-t output head; own the ten-year dataset and evaluation (purged walk-forward splits, isotonic recalibration, conformal coverage).</li>
+<li>Lead a four-person team building a recurrent network that forecasts a full probability distribution (extending the GARCH–LSTM equivalence of Zhao et al., 2024, with an in-cell variance recursion and a Student-t output head); own the ten-year dataset and evaluation (purged walk-forward splits, isotonic recalibration, conformal coverage).</li>
 </ul>
 <div class="row"><span><b>Leakage-Safe Evaluation of Learned Signals</b> | AAI 6610, Prof. Zhe (Richard) He</span><span class="r">2026</span></div>
 <ul>
@@ -79,9 +77,9 @@ li{margin:0}
 <div class="more"><a href="https://github.com/OrvilleRockwellJr">More projects on GitHub &rarr;</a></div>
 
 <h2>Technical Skills</h2>
-<div><b>Languages:</b> Python, C++, Rust, SQL, JavaScript, HTML, R, Ruby</div>
 <div><b>Methods:</b> Active learning, calibration, conformal prediction, diffusion/classifier guidance, sensor fusion</div>
 <div><b>ML/AI:</b> PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, OpenCV, ROS, RDKit, Isaac Gym, MuJoCo, Stable-Baselines3</div>
+<div><b>Languages:</b> Python, C++, Rust, SQL, JavaScript, HTML, R, Ruby</div>
 <div><b>Tools/Infra:</b> Docker, AWS, Linux, Git, REST APIs, Jira, Raspberry Pi, Wireshark</div>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calibration vs. the Closed Loop</title>
-<meta name="description" content="Manuscript in preparation: why isotonic calibration did not make a simulated closed-loop discovery system more efficient, and what recovers the loss.">
+<meta name="description" content="Preliminary result: why isotonic calibration did not make a simulated closed-loop discovery system more efficient, and what recovers the loss.">
 <meta name="theme-color" content="#0A0F1E"><link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://orvillerockwelljr.com/projects/closed-loop-discovery/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +56,7 @@ footer{margin-top:36px;padding:16px 0 30px}
 </style></head><body>
 <div class="bar"><div class="w"><b>Closed-loop discovery</b><span>Independent research &middot; Nov 2026</span></div></div>
 <header class="hero"><div class="w">
-<span class="badge">Manuscript in preparation &middot; preliminary result</span>
+<span class="badge">Preliminary result &middot; simulation only</span>
 <h1>Better-calibrated scores. <span>Worse</span> discoveries.</h1>
 <p class="lede">A self-driving lab is a control loop: a model proposes candidates, a system tests a batch, and the results retrain the model. I simulated that loop over five ChEMBL targets and asked whether calibrating the scoring model makes it more efficient. For greedy selection it does not, and on two of five targets it hurts.</p>
 <div class="grid2"><div class="fig"><svg viewBox="0 0 520 250" role="img" aria-label="The closed loop: a model scores the pool, a batch is selected, the batch is tested, and results retrain the model">
@@ -96,7 +96,7 @@ footer{margin-top:36px;padding:16px 0 30px}
 <p>The failure is general: a pipeline that calibrates and then ranks can lose discrimination at the decision boundary while every calibration metric improves. The metric that matters is the one the decision consumes.</p></div></section>
 
 <section><div class="w"><p class="eb">Status and limits</p><h2>What this is, and is not</h2>
-<p>This is a manuscript in preparation reporting a preliminary result, not a submitted or published paper.</p>
+<p>This is a preliminary result from a retrospective simulation, not a submitted or published paper.</p>
 <ul class="lim"><li>A retrospective simulation on curated ChEMBL actives (pChEMBL &ge; 6), not a wet-lab campaign; assay noise is abstracted away.</li><li>One scorer family (logistic regression on ECFP4 fingerprints), so the calibrator is the only variable. A non-linear scorer may behave differently, though the step-function argument does not depend on the model.</li><li>Diversity-aware acquisition and a bound on plateau size versus hit loss are future work, and ECE is a coarse metric that should be checked with proper scoring rules.</li></ul></div></section>
 <div class="w"><footer><span>Orville Rockwell Jr. &middot; independent research</span><span><a href="../../index.html#research">More research</a> &middot; <a href="../../index.html">orvillerockwelljr.com</a></span></footer></div>
 </body></html>

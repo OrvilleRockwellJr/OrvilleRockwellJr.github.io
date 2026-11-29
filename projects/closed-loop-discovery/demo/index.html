@@ -21,7 +21,7 @@
 
 <section class="dhero"><div class="wrap">
   <p class="eyebrow"><i></i>Interactive demo &middot; preliminary result</p>
-  <h1>Better-calibrated scores, <em>worse</em> discoveries.</h1>
+  <h1>Better-calibrated scores, <em>not</em> better discoveries.</h1>
   <p class="lede">A self-driving lab keeps choosing which molecules to test next. Here it runs as a simulation on real ChEMBL data. Try it: does making the model&rsquo;s scores more honest help it find more working compounds?</p>
 </div></section>
 
@@ -63,7 +63,8 @@
     <div class="verdict" id="verdict"></div>
     <div class="card fig" style="margin-top:16px">
       <h3>Hits found as experiments accumulate</h3>
-      <p class="sub">Higher is better. Shaded bands show &plusmn;1 standard deviation across seeds.</p>
+      <p class="sub" id="chartsub">Higher is better. Shaded bands show &plusmn;1 standard deviation across seeds.</p>
+      <div class="seg" role="group" aria-label="Chart view"><button type="button" id="vAbs" class="on">Total hits</button><button type="button" id="vDiff">Gap vs. raw score</button></div>
       <div class="legend" id="legend"></div>
       <svg id="chart" viewBox="0 0 640 340" role="img" aria-label="Mean hits found versus experiments performed for three selection strategies"></svg>
     </div>
@@ -77,7 +78,7 @@
   <section class="why">
     <h2>Why would better scores find fewer hits?</h2>
     <p>Isotonic calibration rewrites the model&rsquo;s scores as a staircase, so many molecules end up with exactly the same score at the top. A greedy lab then picks among that tie at random and throws away the ranking the raw score had. Breaking ties with the raw score (the teal line) recovers the loss, which is why it sits on top of the raw-score line.</p>
-    <div class="limits"><b>Limits.</b> This is a retrospective simulation: labels are looked up from ChEMBL, not measured in a lab, and the settings here differ from the research note. Preliminary result; the manuscript is in preparation.</div>
+    <div class="limits"><b>Limits.</b> This is a retrospective simulation: labels are looked up from ChEMBL, not measured in a lab, and the settings here differ from the research note. Preliminary result: across all five targets, calibration never significantly improved hit recovery and significantly hurt it on two.</div>
   </section>
 
   <footer class="dfoot">
@@ -99,32 +100,44 @@ function setStatus(msg,err,retry){
   if(retry){const b=document.createElement("button");b.type="button";b.className="btn retry";b.textContent="Try again";b.onclick=()=>$("f").requestSubmit();s.appendChild(b);}
 }
 
+let LAST=null, MODE="abs";
 function draw(d){
-  const W=640,H=340,L=52,R=16,T=14,B=44;
+  LAST=d;
+  const diff=MODE==="diff", raw=d.strategies.raw;
+  const W=640,H=340,L=56,R=16,T=14,B=44;
   const xs=Array.from({length:d.rounds},(_,i)=>d.first_round_experiments+i*d.experiments_per_round);
-  let ymax=1;
-  for(const k in d.strategies){const s=d.strategies[k];s.mean_hits.forEach((v,i)=>{ymax=Math.max(ymax,v+s.sd_hits[i]);});}
-  ymax=Math.ceil(ymax/25)*25;
+  const val=(k,i)=>diff?d.strategies[k].mean_hits[i]-raw.mean_hits[i]:d.strategies[k].mean_hits[i];
+  let ymin=0,ymax=1;
+  for(const k in d.strategies){const s=d.strategies[k];s.mean_hits.forEach((v,i)=>{const y=val(k,i);ymax=Math.max(ymax,diff?y:y+s.sd_hits[i]);ymin=Math.min(ymin,y);});}
+  if(diff){const m=Math.max(Math.abs(ymin),Math.abs(ymax),2);const st=m>40?10:m>16?5:m>8?2:1;ymax=Math.ceil(m/st)*st;ymin=-ymax;}
+  else{ymax=Math.ceil(ymax/25)*25;}
   const x0=xs[0],x1=xs[xs.length-1]||x0+1;
-  const X=v=>L+(v-x0)/((x1-x0)||1)*(W-L-R), Y=v=>H-B-(v/ymax)*(H-B-T);
+  const X=v=>L+(v-x0)/((x1-x0)||1)*(W-L-R), Y=v=>H-B-((v-ymin)/(ymax-ymin))*(H-B-T);
   let g="";
-  for(let i=0;i<=5;i++){const v=ymax*i/5,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#E2E6EB"/><text x="${L-8}" y="${y+4}" text-anchor="end">${Math.round(v)}</text>`;}
+  for(let i=0;i<=5;i++){const v=ymin+(ymax-ymin)*i/5,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#E2E6EB"/><text x="${L-8}" y="${y+4}" text-anchor="end">${Math.round(v)}</text>`;}
   for(let i=0;i<=5;i++){const v=x0+(x1-x0)*i/5,x=X(v);g+=`<text x="${x}" y="${H-B+16}" text-anchor="middle">${Math.round(v)}</text>`;}
   g+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">Experiments performed</text>`;
-  g+=`<text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">Mean hits found</text>`;
-  // draw the tie-break line first and thick so the dashed raw line shows on top of it
-  const order=["isotonic","isotonic_tiebreak","raw"];
+  g+=`<text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">${diff?"Hits minus raw-score hits":"Mean hits found"}</text>`;
+  if(diff)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#14305A" stroke-width="1.6" stroke-dasharray="7 5"/>`;
+  const order=diff?["isotonic","isotonic_tiebreak"]:["isotonic","isotonic_tiebreak","raw"];
   for(const k of order){
     const s=d.strategies[k],c=COLORS[k];
-    const up=s.mean_hits.map((v,i)=>`${X(xs[i])},${Y(v+s.sd_hits[i])}`);
-    const dn=s.mean_hits.map((v,i)=>`${X(xs[i])},${Y(Math.max(0,v-s.sd_hits[i]))}`).reverse();
-    g+=`<polygon points="${up.concat(dn).join(" ")}" fill="${c}" opacity=".10"/>`;
-    const w=k==="isotonic_tiebreak"?5:2.6;
-    g+=`<polyline points="${s.mean_hits.map((v,i)=>`${X(xs[i])},${Y(v)}`).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${k==="raw"?'stroke-dasharray="7 5"':""}/>`;
+    if(!diff){
+      const up=s.mean_hits.map((v,i)=>`${X(xs[i])},${Y(v+s.sd_hits[i])}`);
+      const dn=s.mean_hits.map((v,i)=>`${X(xs[i])},${Y(Math.max(0,v-s.sd_hits[i]))}`).reverse();
+      g+=`<polygon points="${up.concat(dn).join(" ")}" fill="${c}" opacity=".10"/>`;
+    }
+    const w=k==="isotonic_tiebreak"?(diff?3:5):2.6;
+    g+=`<polyline points="${s.mean_hits.map((v,i)=>`${X(xs[i])},${Y(val(k,i))}`).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${k==="raw"?'stroke-dasharray="7 5"':""}/>`;
   }
   $("chart").innerHTML=g;
-  $("legend").innerHTML=["raw","isotonic","isotonic_tiebreak"].map(k=>`<span><i style="border-color:${COLORS[k]};${k==="raw"?"border-top-style:dashed":""}"></i>${NAMES[k]}</span>`).join("");
+  const keys=diff?["raw","isotonic","isotonic_tiebreak"]:["raw","isotonic","isotonic_tiebreak"];
+  $("legend").innerHTML=keys.map(k=>`<span><i style="border-color:${COLORS[k]};${k==="raw"?"border-top-style:dashed":""}"></i>${(diff&&k==="raw"?"Raw score (zero line)":NAMES[k])}</span>`).join("");
+  $("chartsub").textContent=diff?"Each line minus the raw-score line, so the gap is easy to see. Below zero means fewer hits than raw scores. Seed averages; the raw and tie-break lines are nearly the same.":"Higher is better. Shaded bands show \u00b11 standard deviation across seeds.";
+  $("vAbs").className=diff?"":"on";$("vDiff").className=diff?"on":"";
 }
+$("vAbs").onclick=()=>{MODE="abs";if(LAST)draw(LAST);};
+$("vDiff").onclick=()=>{MODE="diff";if(LAST)draw(LAST);};
 
 function verdict(d){
   const c=d.config,s=d.strategies;
