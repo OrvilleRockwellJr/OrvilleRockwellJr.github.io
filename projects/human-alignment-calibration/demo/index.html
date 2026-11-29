@@ -141,21 +141,33 @@ async function getJSON(url,opts,signal){
   if(!r.ok||d.error)throw new Error(d.error||`Server error (${r.status}).`);return d;
 }
 
+async function retry(fn){
+  let last;
+  for(let i=0;i<5;i++){
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),45000);
+    try{return await fn(ctl.signal);}
+    catch(err){
+      last=err;
+      const wake=err.name==="AbortError"||err instanceof TypeError||err instanceof SyntaxError||/Server error \((502|503|504)\)/.test(err.message);
+      if(!wake)throw err;
+      if(i<4){setStatus("The free-tier model server is waking up, which can take up to a minute. Retrying ("+(i+1)+" of 4)\u2026");await new Promise(r=>setTimeout(r,6000));}
+    }finally{clearTimeout(to);}
+  }
+  throw last;
+}
+
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();
   if(running)return;
   const body={model:$("model").value,metric:$("metric").value};
   for(const k of ["bins","perms"]){const v=Number($(k).value);if(!Number.isInteger(v)){setStatus(`${k} must be a whole number.`,true);return;}body[k]=v;}
   running=true;$("run").disabled=true;setStatus("Running the analysis. The first run can take a few seconds while the model wakes up…");
-  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),90000);
-  const go=()=>getJSON(API+"/api/alignment/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)},ctl.signal);
   try{
-    let d;
-    try{d=await go();}catch(err){ if(err.name==="AbortError"||err instanceof TypeError){await new Promise(r=>setTimeout(r,2500));d=await go();} else throw err; }
+    const d=await retry(sig=>getJSON(API+"/api/alignment/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)},sig));
     show(d);$("out").hidden=false;setStatus("Done. Pick another network and run again.");
   }catch(err){
-    setStatus(err.name==="AbortError"||err instanceof TypeError?"The analysis server did not respond. It may be waking up.":err.message,true,true);
-  }finally{clearTimeout(t);running=false;$("run").disabled=false;}
+    setStatus(err.name==="AbortError"||err instanceof TypeError||err instanceof SyntaxError?"The analysis server is still not responding. It is a free-tier server that sleeps when idle; wait a minute and try again.":err.message,true,true);
+  }finally{running=false;$("run").disabled=false;}
 });
 
 fetch(API+"/api/alignment/summary").then(r=>r.json()).then(s=>{
