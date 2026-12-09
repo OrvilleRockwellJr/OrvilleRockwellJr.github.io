@@ -1,0 +1,4 @@
+rdkit==2026.09.3
+scikit-learn==1.9.1
+numpy
+pandas
