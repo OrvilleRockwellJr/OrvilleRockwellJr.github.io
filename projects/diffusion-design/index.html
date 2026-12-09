@@ -33,6 +33,12 @@
  <div><span>Finding</span><p>For molecules the gate decides whether the critic&rsquo;s shortlist is usable (5% pass the audit without it, 72% with it; unguided filtering 31%). For guides filtering already reaches 92% and the gate did not help.</p></div>
  <div><span>Limits</span><p>Small public datasets, one target (PTPRS), and a judge that is a model, not an experiment. Nothing here is lab-validated. The activity models are PTP-family-level: once molecules shared with the training splits are removed, the judge ranks the 59 ChEMBL PTP&sigma; molecules at AUC 0.70 and the steering critic shows no transfer (0.27), so PTP&sigma;-specific potency is not predicted here. <a href="evidence.html#method">Method and reproduction</a>.</p></div>
 </div></section>
+<section class="page glance" aria-label="Final-project iteration"><h2>Final-project iteration (AAI 6600)</h2><div class="gl4">
+ <div><span>What was added</span><p>A reproducible slice of this work: a random-forest activity classifier, a ranking step that reads only the classifier&rsquo;s score file, and a small classifier-guided diffusion generator in fingerprint space.</p></div>
+ <div><span>Ranking</span><p>Cross-validated AUC 0.96 versus 0.87 for a no-learning similarity baseline; 0.98 versus 0.84 when whole chemical series are held out. Ranges overlap and 60 molecules is small.</p></div>
+ <div><span>Generator</span><p>Samples land at 0.46 similarity to held-out actives (random bits: 0.03). Guidance adds about 0.04 in 9 of 15 folds, within the noise, and copying a known active scores the same.</p></div>
+ <div><span>Failures, shown</span><p>Two of five pre-written test cases failed, and the generator outputs fingerprints, not molecules. <a href="course-6600/">Open the course artifact, charts and reproduction steps</a>.</p></div>
+</div></section>
 
 <script src="site.js"></script>
 <footer class="page foot">PTP&sigma; Studio is a research prototype by <a href="../../">Orville Rockwell Jr.</a> All scores are in-silico predictions from small public-data models; none is lab-validated. <a href="https://github.com/OrvilleRockwellJr/orvillerockwelljr.github.io/tree/main/projects/diffusion-design">Source</a> &middot; <a href="evidence.html#method">How it works</a></footer>
