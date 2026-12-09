@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PTPσ course artifact (AAI 6600): classifier, ranker, guided generator</title>
+<style>body{font:17px/1.55 Inter,system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#101A33;background:#F6F4EE}h1{font-size:34px;line-height:1.1}h2{margin-top:36px;color:#4B3FD1}table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1px solid #DAD6C8;text-align:left}th{color:#4B3FD1;font-size:13px;text-transform:uppercase;letter-spacing:.08em}code{background:#E9E5D8;padding:1px 6px;border-radius:4px}.n{background:#101A33;color:#F6F4EE;padding:14px 18px;border-radius:12px}</style></head><body>
+<p><a href="../index.html">← PTPσ Design Studio</a></p>
+<h1>PTPσ course artifact: three techniques, one reproducible pipeline</h1>
+<p class="n">Computer only. Nothing here was tested in a lab. Small public dataset (60 labeled molecules).</p>
+<h2>Pipeline</h2>
+<p>Random-forest classifier → <code>results/scores.csv</code> → ranking and shortlist; plus a classifier-guided diffusion generator in fingerprint space (<code>generator.py</code>). Reproduce with <code>pip install -r requirements.txt; python run_pipeline.py; python generator.py</code>.</p>
+<h2>Ranking result</h2>
+<p>Cross-validated AUC 0.96 for the classifier versus 0.87 for a no-learning similarity baseline. Fold ranges overlap and the top ten are mostly one chemical family, so treat this as optimistic. Two of five pre-written test cases failed, and the table is in the README.</p>
+<h2>Generator result</h2>
+<table><tr><th>Generator</th><th>Similarity to held-out actives</th></tr>
+<tr><td>Random bits</td><td>0.025</td></tr><tr><td>Unguided diffusion</td><td>0.463</td></tr><tr><td>Guided (scale 2)</td><td>0.521</td></tr><tr><td>Guided (scale 4)</td><td>0.505 (better in 9 of 15 folds)</td></tr><tr><td>Copy a known active</td><td>0.511</td></tr></table>
+<p>The diffusion model learns the active chemotype, but guidance adds little and nothing beats copying a known active. The outputs are fingerprints, not molecules.</p>
+<p><a href="README.md">Full README</a> · <a href="results/generator_eval.csv">generator_eval.csv</a> · <a href="results/five_cases.csv">five_cases.csv</a></p></body></html>

@@ -1,0 +1,6 @@
+case,true_label,rf_score,rank_of_60
+1 most potent known active (IC50 500.0 nM),1.0,0.6,25.0
+2 weakest known inactive (-15% inhibition),0.0,0.5433333333333333,28.0
+3 borderline (70% inhibition),1.0,0.34,32.0
+4 nearest inactive analog of case 1 (Tanimoto 0.52),0.0,0.5433333333333333,28.0
+5 out-of-distribution (aspirin),,0.32666666666666666,
