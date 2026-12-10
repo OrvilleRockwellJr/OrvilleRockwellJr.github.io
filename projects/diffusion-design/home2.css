@@ -1,0 +1,32 @@
+/* PTPσ Studio home, modern pass (Dec 2026). Loaded last. */
+#p-go.home{position:relative;isolation:isolate}
+#p-go.home::before{content:"";position:absolute;left:-10%;right:-10%;top:-60px;height:560px;z-index:-1;pointer-events:none;
+ background:radial-gradient(55% 75% at 18% 0%,color-mix(in srgb,var(--cv) 24%,transparent),transparent 70%),radial-gradient(45% 65% at 88% 8%,color-mix(in srgb,#19B6A6 16%,transparent),transparent 70%)}
+#p-go.home::after{content:"";position:absolute;left:0;right:0;top:-60px;height:520px;z-index:-1;pointer-events:none;opacity:.5;
+ background-image:linear-gradient(color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px);background-size:56px 56px;
+ -webkit-mask-image:radial-gradient(70% 80% at 30% 0,#000,transparent 75%);mask-image:radial-gradient(70% 80% at 30% 0,#000,transparent 75%)}
+#p-go.home .homehead{max-width:860px!important;margin:0 auto!important;text-align:left!important;padding:7vh 0 26px!important}
+#p-go.home .homehead h1{display:block!important;font-family:'Space Grotesk',var(--sans)!important;font-weight:600!important;font-size:clamp(2.3rem,4.6vw,3.7rem)!important;line-height:1.04!important;letter-spacing:-.035em!important;margin:0 0 16px!important;color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;background:none!important;text-wrap:balance}
+#p-go.home .homehead h1 .hm{display:inline-grid!important;vertical-align:middle;margin:-6px 14px 0 0;width:46px;height:46px;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--cv) 14%,transparent);border:1px solid color-mix(in srgb,var(--cv) 35%,transparent)}
+#p-go.home .homehead h1 .hm svg{display:block!important;width:28px;height:28px}
+#p-go.home .homehead h1 em{font-style:normal;background:linear-gradient(100deg,var(--cv),#19B6A6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+[data-theme=dark] #p-go.home .homehead h1 em{background:linear-gradient(100deg,#B7A3F0,#5EE0CF);-webkit-background-clip:text;background-clip:text}
+#p-go.home .homehead .lede{font-size:18px!important;line-height:1.55;max-width:640px!important;margin:0 0 24px!important;color:var(--muted)}
+.homestats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.homestats .hs{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--hair,var(--rule));border-radius:14px;background:color-mix(in srgb,var(--surf,#fff) 70%,transparent);text-decoration:none!important;transition:border-color .15s,transform .15s}
+.homestats .hs:hover{border-color:color-mix(in srgb,var(--cv) 55%,transparent);transform:translateY(-1px)}
+.homestats .hs b{font:600 26px 'Space Grotesk',var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.homestats .hs span{font-size:12.5px;line-height:1.4;color:var(--muted)}
+#p-go.home #verline{font-size:12px!important;color:var(--faint,var(--muted));margin:6px 0 0!important}
+#p-go.home .composer,#p-go.home .dock{max-width:860px!important;margin-left:auto!important;margin-right:auto!important}
+#p-go.home .dock{border-radius:20px!important;border:1px solid color-mix(in srgb,var(--cv) 30%,var(--hair,var(--rule)))!important;background:var(--surf,var(--paper))!important;box-shadow:0 1px 0 color-mix(in srgb,#fff 6%,transparent) inset,0 18px 50px -24px color-mix(in srgb,var(--cv) 55%,transparent)!important;padding-top:6px}
+#p-go.home .dock:focus-within{border-color:var(--cv)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--cv) 18%,transparent),0 18px 50px -24px color-mix(in srgb,var(--cv) 55%,transparent)!important}
+#p-go.home #g-prompt{font-size:17px!important;min-height:56px}
+#p-go.home .gen{border-radius:12px!important;width:42px;height:42px}
+#p-go.home #g-chips{max-width:860px;margin:14px auto 0!important;display:grid!important;grid-template-columns:1fr 1fr;gap:10px;justify-content:stretch!important}
+#p-go.home #g-chips button{text-align:left;border-radius:12px!important;padding:13px 16px 13px 16px!important;font-size:14px!important;line-height:1.35;border:1px solid var(--hair,var(--rule))!important;background:transparent!important;color:var(--ink)!important;position:relative;padding-right:34px!important;transition:border-color .15s,background .15s}
+#p-go.home #g-chips button::after{content:"\2197";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--faint,var(--muted));font-size:15px}
+#p-go.home #g-chips button:hover{border-color:color-mix(in srgb,var(--cv) 55%,transparent)!important;background:color-mix(in srgb,var(--cv) 7%,transparent)!important}
+#p-go.home .recents{max-width:860px!important}
+@media(max-width:720px){.homestats{grid-template-columns:1fr}#p-go.home #g-chips{grid-template-columns:1fr}#p-go.home .homehead{padding-top:3vh!important}#p-go.home .homehead h1 .hm{width:38px;height:38px}}
+#p-go.home #verline{max-width:none!important}
