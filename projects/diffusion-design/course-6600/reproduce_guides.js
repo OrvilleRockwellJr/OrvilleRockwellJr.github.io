@@ -27,6 +27,9 @@ const ham=(x,y)=>{let d=0;for(let i=0;i<30;i++) if(x[i]!==y[i]) d++; return d;};
 const div=sq=>{ let t=0,c=0; for(let i=0;i<sq.length;i++) for(let j=i+1;j<sq.length;j++){ t+=ham(sq[i],sq[j]); c++; } return c?t/c:0; };
 const divRows={};
 for(const [name,key] of [["unguided + rank (top 10%)","unguided (denoiser only)"],["guided gamma=4 + rank (top 10%)","guided gamma=4"],["guided gamma=16 + rank (top 10%)","guided gamma=16"]]){ const kept=S[key].map(top10); summ(name,kept); divRows[name]=mean(kept.map(div)); }
+// Diversity-aware shortlist (new): from the critic's top 30%, greedily add the guide farthest (max-min Hamming) from those already kept, starting with the best.
+const divPick=sq=>{ const k=Math.max(1,Math.floor(sq.length*0.1)), pool=sq.map(s=>[criticP(s),s]).sort((a,b)=>b[0]-a[0]).slice(0,Math.max(k,Math.floor(sq.length*0.3))).map(x=>x[1]); const kept=[pool[0]]; while(kept.length<k){ let best=null,bd=-1; for(const c of pool){ if(kept.includes(c)) continue; let m=99; for(const q of kept) m=Math.min(m,ham(c,q)); if(m>bd){bd=m;best=c;} } if(best===null) break; kept.push(best);} return kept; };
+{ const name="guided gamma=16 + diverse shortlist"; const kept=S["guided gamma=16"].map(divPick); summ(name,kept); divRows[name]=mean(kept.map(div)); }
 for(const k of ["unguided (denoiser only)","guided gamma=4","guided gamma=16"]) divRows[k+" (all samples)"]=mean(S[k].map(div));
 console.log("mean pairwise Hamming distance (of 30):",JSON.stringify(divRows,null,0));
 const get=n=>rows.find(r=>r.setting===n);
@@ -43,4 +46,8 @@ const cases=[
 for(const c of cases) console.log((c.pass?"PASS":"FAIL"),"case",c.id,c.test,"->",c.detail);
 cases.push({id:7,test:'Guided + rank beats unguided + rank (gamma=16)',pass:get('guided gamma=16 + rank (top 10%)').success[0]>get('unguided + rank (top 10%)').success[0],detail:get('guided gamma=16 + rank (top 10%)').success[0].toFixed(3)+' vs '+get('unguided + rank (top 10%)').success[0].toFixed(3)});
 console.log(cases[6].pass?'PASS':'FAIL','case 7',cases[6].test,'->',cases[6].detail);
+// Case 8 (rule fixed before running): the diverse shortlist keeps success within 0.03 of plain rank and adds at least 1.5 bases of mean pairwise distance
+{ const a=get('guided gamma=16 + rank (top 10%)'), b=get('guided gamma=16 + diverse shortlist'); const dd=divRows['guided gamma=16 + diverse shortlist']-divRows['guided gamma=16 + rank (top 10%)'];
+  cases.push({id:8,test:'Diverse shortlist keeps success within 0.03 of plain rank and adds at least 1.5 bases of pairwise distance (gamma=16)',pass:b.success[0]>=a.success[0]-0.03&&dd>=1.5,detail:'success '+b.success[0].toFixed(3)+' vs '+a.success[0].toFixed(3)+'; distance '+divRows['guided gamma=16 + diverse shortlist'].toFixed(1)+' vs '+divRows['guided gamma=16 + rank (top 10%)'].toFixed(1)});
+  console.log(cases[7].pass?'PASS':'FAIL','case 8',cases[7].test,'->',cases[7].detail); }
 fs.writeFileSync(__dirname+"/results/guides_eval.json",JSON.stringify({N,seeds:SEEDS,steps:STEPS,rows,diversity:divRows,cases},null,1));
