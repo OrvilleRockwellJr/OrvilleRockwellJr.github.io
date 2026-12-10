@@ -30,3 +30,4 @@
 #p-go.home .recents{max-width:860px!important}
 @media(max-width:720px){.homestats{grid-template-columns:1fr}#p-go.home #g-chips{grid-template-columns:1fr}#p-go.home .homehead{padding-top:3vh!important}#p-go.home .homehead h1 .hm{width:38px;height:38px}}
 #p-go.home #verline{max-width:none!important}
+@media(max-width:720px){.homestats{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-right:-4px;padding-bottom:4px}.homestats .hs{flex:0 0 72%;scroll-snap-align:start}.homestats .hs b{font-size:22px}}
