@@ -38,7 +38,7 @@
  <div><span>Ranking</span><p>Cross-validated AUC 0.96 versus 0.87 for a no-learning similarity baseline; 0.98 versus 0.84 when whole chemical series are held out. Ranges overlap and 60 molecules is small.</p></div>
  <div><span>Generator</span><p>Samples land at 0.46 similarity to held-out actives (random bits: 0.03). Guidance adds about 0.04 in 9 of 15 folds, within the noise, and copying a known active scores the same.</p></div>
  <div><span>Failures, shown</span><p>Two of five pre-written test cases failed, and the generator outputs fingerprints, not molecules. <a href="course-6600/">Open the course artifact, charts and reproduction steps</a>.</p></div>
-</div></section>
+</div><p class="small" style="margin-top:12px"><b>Tested and not shipped:</b> a learned PTP&sigma; scoring head. On the Studio&rsquo;s own 60-molecule reference set, holding out one chemical series at a time (12 series), the existing nearest-neighbour rule scores AUC 0.73; logistic regression scored 0.50&ndash;0.63, a random forest 0.70, and a blend 0.63. The Studio keeps the simple rule. Note the two label sets differ (28 versus 23 actives from different activity cut-offs), which is why 0.98 above is not comparable to 0.73. <a href="results/ptprs_head_ablation.txt">Output</a> &middot; <a href="scripts/ptprs_head_ablation.py">Script</a></p></section>
 
 <script src="site.js"></script>
 <footer class="page foot">PTP&sigma; Studio is a research prototype by <a href="../../">Orville Rockwell Jr.</a> All scores are in-silico predictions from small public-data models; none is lab-validated. <a href="https://github.com/OrvilleRockwellJr/orvillerockwelljr.github.io/tree/main/projects/diffusion-design">Source</a> &middot; <a href="evidence.html#method">How it works</a></footer>
