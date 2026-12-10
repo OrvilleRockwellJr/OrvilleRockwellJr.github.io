@@ -1,0 +1,5 @@
+.subnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair,var(--rule))}
+.subnav .page{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+.subnav a{font:500 14px var(--sans);color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.subnav a:hover{color:var(--ink);border-color:var(--hair,var(--rule))}
+html{scroll-behavior:smooth}#evidence,#method,#artifact,#code{scroll-margin-top:72px}

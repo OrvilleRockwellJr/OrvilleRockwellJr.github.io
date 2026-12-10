@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PTP&sigma; Studio: Classifier-Guided Diffusion for Post-Stroke Drug Design</title>
+<title>About PTP&sigma; Studio: evidence, method, course artifact and code</title>
 <meta name="description" content="A working guided-diffusion platform that designs candidate small molecules and gene-editing guide sequences against PTP&sigma;, the receptor that blocks axon regrowth after stroke. It runs entirely in your browser.">
 <meta name="theme-color" content="#FAF9FD">
 <script>(function(){var t=null;try{t=localStorage.getItem("ptp-theme");}catch(e){}if(!t)t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
@@ -11,16 +11,17 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="ui26.css">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="ui26.css"><link rel="stylesheet" href="about.css?v=1796300001">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="page"><nav class="nav" aria-label="Page"><a class="wm" href="./"><span class="wmk"><svg class="logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4.5 40.9 14.25v19.5L24 43.5 7.1 33.75v-19.5z"/><path d="M17.5 12.5C30 16.5 30.5 21.5 24 24s-6 7.5 6.5 11.5"/><path d="M30.5 12.5C18 16.5 17.5 21.5 24 24s6 7.5-6.5 11.5"/><path d="M19.6 16h8.8M19.6 32h8.8" stroke-width="1.6"/></svg></span>PTP&sigma; Studio</a><span class="navr"><a href="studio.html">Studio</a><a href="evidence.html">Evidence</a><a href="evidence.html#method">Method</a><a href="course-6600/">Class artifact</a><a href="https://github.com/OrvilleRockwellJr/orvillerockwelljr.github.io/tree/main/projects/diffusion-design">Code</a><button type="button" class="themebtn" id="theme" aria-pressed="false" aria-label="Toggle dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button><a class="pill" href="../../">Orville Rockwell Jr. &rarr;</a></span></nav></div></header>
-<div class="hero"><div class="page">
+<header class="top"><div class="page"><nav class="nav" aria-label="Page"><a class="wm" href="./"><span class="wmk"><svg class="logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4.5 40.9 14.25v19.5L24 43.5 7.1 33.75v-19.5z"/><path d="M17.5 12.5C30 16.5 30.5 21.5 24 24s-6 7.5 6.5 11.5"/><path d="M30.5 12.5C18 16.5 17.5 21.5 24 24s6 7.5-6.5 11.5"/><path d="M19.6 16h8.8M19.6 32h8.8" stroke-width="1.6"/></svg></span>PTP&sigma; Studio</a><span class="navr"><a href="studio.html">Studio</a><a href="./" aria-current="page">About</a><button type="button" class="themebtn" id="theme" aria-pressed="false" aria-label="Toggle dark theme" title="Switch to dark theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button><a class="pill" href="../../">Orville Rockwell Jr. &rarr;</a></span></nav></div></header>
+<div class="subnav" id="subnav"><div class="page"><a href="studio.html"><b>Studio</b></a><a href="#top">Overview</a><a href="#evidence">Evidence</a><a href="#method">Method</a><a href="#artifact">Course artifact</a><a href="#code">Code</a></div></div>
+<div class="hero" id="top"><div class="page">
  <span class="eyebrow"><i></i>Research preview &middot; runs entirely in your browser</span>
  <h1>Generative design that <em>audits its own answers.</em></h1>
  <p class="lede">Steer CRISPR guides against <i>PTPRS</i> and small molecules toward PTP-family inhibition, for <b>PTP&sigma;</b>, the receptor that lets the glial scar block axon regrowth after stroke. Every candidate is audited by a second model that never saw the steering, so a score the generator learned to game gets flagged instead of shipped.</p>
- <div class="cta"><a class="b1" href="studio.html" id="cta-go">Start designing</a><a class="b2" href="evidence.html">See the evidence</a></div>
+ <div class="cta"><a class="b1" href="studio.html" id="cta-go">Start designing</a><a class="b2" href="#evidence">See the evidence</a></div>
  <div class="proof">
   <div><b>0.38 &rarr; 0.86</b><span>Share of generated Cas9 guides passing the held-out judge and design checks, unguided versus classifier-guided (random guides 0.32). Guidance then classifier ranking reaches 1.00 against 0.93 for ranking unguided samples (150 guides, 3 seeds).</span></div>
   <div><b>Failures, shown</b><span>Guidance alone lost to &ldquo;generate, then rank&rdquo; (0.86 vs 0.93), and the trust gate did not help on guides. Two of eight pre-written tests fail.</span></div>
@@ -34,6 +35,19 @@
  <div><span>Failures, shown</span><p>Guidance alone lost to &ldquo;generate, then keep the classifier&rsquo;s top 10%&rdquo; (0.86 vs 0.93), and the trust gate did not help on guides. <a href="course-6600/">Course artifact, tests and reproduction steps</a>.</p></div>
 </div><p class="small" style="margin-top:12px">Ranking: the shortlist is ordered by the steering classifier, never by the held-out judge, so the judge stays an independent audit. Small molecules are a support layer for knockout designs and are evaluated separately in the artifact&rsquo;s support-molecules folder.</p></section>
 
+<main class="page evpage" id="evidence-wrap" style="padding-top:8px">
+ <span class="eyebrow" id="evidence"><i></i>Evidence</span>
+ <h2 class="pgh" style="margin-top:6px">What the held-out judge says</h2>
+ <p class="sub">All numbers come from the scripts in the repository and are loaded here from the saved results files. Splits are by scaffold (molecules) and by gene (guides). <a class="b1l" href="studio.html">Open the studio &rarr;</a></p>
+ <div id="ev-body" class="prose"><p class="small">Loading results&hellip;</p></div>
+ <h2 id="method" style="margin-top:44px">Method</h2>
+ <div id="me-body" class="prose"></div>
+ <h2 id="artifact" style="margin-top:44px">Course artifact (AAI 6600)</h2>
+ <p class="sub">The final-project artifact: eight pre-written tests with pass rules fixed before running (six pass, two fail), the expected-versus-observed table and the commands that reproduce every number. <a class="b1l" href="course-6600/">Open the course artifact &rarr;</a></p>
+ <h2 id="code" style="margin-top:44px">Code</h2>
+ <p class="sub">Everything runs in the browser from this repository: the diffusion denoiser, the critic and judge, the report and the evaluation scripts. <a class="b1l" href="https://github.com/OrvilleRockwellJr/orvillerockwelljr.github.io/tree/main/projects/diffusion-design">View the source on GitHub &rarr;</a></p>
+</main>
 <script src="site.js"></script>
-<footer class="page foot">PTP&sigma; Studio is a research prototype by <a href="../../">Orville Rockwell Jr.</a> All scores are in-silico predictions from small public-data models; none is lab-validated. <a href="https://github.com/OrvilleRockwellJr/orvillerockwelljr.github.io/tree/main/projects/diffusion-design">Source</a> &middot; <a href="evidence.html#method">How it works</a></footer>
+<script src="evidence.js?v=1795041933"></script>
+<footer class="page foot">PTP&sigma; Studio is a research prototype by <a href="../../">Orville Rockwell Jr.</a> All scores are in-silico predictions from small public-data models; none is lab-validated. <a href="https://github.com/OrvilleRockwellJr/orvillerockwelljr.github.io/tree/main/projects/diffusion-design">Source</a> &middot; <a href="#method">How it works</a></footer>
 </body></html>
