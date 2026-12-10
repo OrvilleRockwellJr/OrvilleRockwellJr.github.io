@@ -1,0 +1,225 @@
+{
+ "N": 150,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "steps": 50,
+ "rows": [
+  {
+   "setting": "unguided (denoiser only)",
+   "usable": [
+    0.8133333333333334,
+    0.0217732421580727
+   ],
+   "judge_pass": [
+    0.46,
+    0.03399346342395191
+   ],
+   "success": [
+    0.37999999999999995,
+    0.030307070437746334
+   ],
+   "critic_p": 0.5341118295353735,
+   "judge_p": 0.46311967764694895,
+   "unique": 1
+  },
+  {
+   "setting": "guided gamma=4",
+   "usable": [
+    0.94,
+    0.010886621079036372
+   ],
+   "judge_pass": [
+    0.7688888888888888,
+    0.01749779527558181
+   ],
+   "success": [
+    0.7244444444444444,
+    0.025141574442188362
+   ],
+   "critic_p": 0.7640690938731743,
+   "judge_p": 0.6924404507953864,
+   "unique": 1
+  },
+  {
+   "setting": "guided gamma=16",
+   "usable": [
+    0.9422222222222222,
+    0.003142696805273565
+   ],
+   "judge_pass": [
+    0.9044444444444445,
+    0.013698697784375494
+   ],
+   "success": [
+    0.8555555555555555,
+    0.02060804110110156
+   ],
+   "critic_p": 0.8607411929613343,
+   "judge_p": 0.8135747085251245,
+   "unique": 1
+  },
+  {
+   "setting": "guided gamma=16 + trust gate",
+   "usable": [
+    0.9444444444444443,
+    0.003142696805273565
+   ],
+   "judge_pass": [
+    0.888888888888889,
+    0.01749779527558181
+   ],
+   "success": [
+    0.8422222222222223,
+    0.01749779527558181
+   ],
+   "critic_p": 0.8502240630565644,
+   "judge_p": 0.797148468115459,
+   "unique": 1
+  },
+  {
+   "setting": "random 30-mers, NGG forced",
+   "usable": [
+    0.8022222222222223,
+    0.008314794192830986
+   ],
+   "judge_pass": [
+    0.3688888888888889,
+    0.03499559055116361
+   ],
+   "success": [
+    0.32,
+    0.019626135258506334
+   ],
+   "critic_p": 0.49816957451623595,
+   "judge_p": 0.39715855798252636,
+   "unique": 1
+  },
+  {
+   "setting": "unguided, keep critic top 10%",
+   "usable": [
+    0.9333333333333332,
+    1.1102230246251565e-16
+   ],
+   "judge_pass": [
+    0.9777777777777779,
+    0.03142696805273544
+   ],
+   "success": [
+    0.9333333333333332,
+    1.1102230246251565e-16
+   ],
+   "critic_p": 0.8934368152496961,
+   "judge_p": 0.8575625856114589,
+   "unique": 1
+  },
+  {
+   "setting": "unguided + rank (top 10%)",
+   "usable": [
+    0.9333333333333332,
+    1.1102230246251565e-16
+   ],
+   "judge_pass": [
+    0.9777777777777779,
+    0.03142696805273544
+   ],
+   "success": [
+    0.9333333333333332,
+    1.1102230246251565e-16
+   ],
+   "critic_p": 0.8934368152496961,
+   "judge_p": 0.8575625856114589,
+   "unique": 1
+  },
+  {
+   "setting": "guided gamma=4 + rank (top 10%)",
+   "usable": [
+    0.9777777777777779,
+    0.03142696805273544
+   ],
+   "judge_pass": [
+    1,
+    0
+   ],
+   "success": [
+    0.9777777777777779,
+    0.03142696805273544
+   ],
+   "critic_p": 0.9523005208149411,
+   "judge_p": 0.9369379726211917,
+   "unique": 1
+  },
+  {
+   "setting": "guided gamma=16 + rank (top 10%)",
+   "usable": [
+    1,
+    0
+   ],
+   "judge_pass": [
+    1,
+    0
+   ],
+   "success": [
+    1,
+    0
+   ],
+   "critic_p": 0.9731813366178498,
+   "judge_p": 0.9662890985021508,
+   "unique": 1
+  }
+ ],
+ "diversity": {
+  "unguided + rank (top 10%)": 20.120634920634924,
+  "guided gamma=4 + rank (top 10%)": 18.625396825396823,
+  "guided gamma=16 + rank (top 10%)": 17.142857142857142,
+  "unguided (denoiser only) (all samples)": 20.78144668158091,
+  "guided gamma=4 (all samples)": 20.49360178970917,
+  "guided gamma=16 (all samples)": 19.808739746457864
+ },
+ "cases": [
+  {
+   "id": 1,
+   "test": "Guidance beats the unguided denoiser on the held-out judge (success, gamma=16 vs 0)",
+   "pass": true,
+   "detail": "0.856 vs 0.380"
+  },
+  {
+   "id": 2,
+   "test": "Guided denoiser beats naive random guides (success, gamma=16 vs random with NGG)",
+   "pass": true,
+   "detail": "0.856 vs 0.320"
+  },
+  {
+   "id": 3,
+   "test": "Guidance beats the fair filter baseline (unguided samples, keep critic top 10%)",
+   "pass": false,
+   "detail": "0.856 vs 0.933"
+  },
+  {
+   "id": 4,
+   "test": "Critic and judge agree: the critic-minus-judge gap stays under 0.15 at gamma=16",
+   "pass": true,
+   "detail": "gap 0.047"
+  },
+  {
+   "id": 5,
+   "test": "Trust gate improves on plain guidance at gamma=16",
+   "pass": false,
+   "detail": "0.842 vs 0.856"
+  },
+  {
+   "id": 6,
+   "test": "Guided guides are not copies of each other (unique fraction at gamma=16 above 0.9)",
+   "pass": true,
+   "detail": "unique 1.000"
+  },
+  {
+   "id": 7,
+   "test": "Guided + rank beats unguided + rank (gamma=16)",
+   "pass": true,
+   "detail": "1.000 vs 0.933"
+  }
+ ]
+}

@@ -290,7 +290,7 @@ $("#g-make-go").addEventListener("click",()=>{
   const w=[+$("#g-wb").value,+$("#g-wa").value,+$("#g-wt").value]; const seed=+$("#g-seed").value||0;
   const lib=make!=="mol"?buildLib(libk,g.cfg.pasted):null; if(make!=="mol"&&libk==="paste"&&!lib){ $("#g-status").textContent="No pasted DNA found in your request (need 40+ letters)."; return; }
   if(make!=="dna"&&w.every(v=>v===0)){ $("#g-status").textContent="All three molecule objectives are off; switch one on."; return; }
-  S.lib=lib; const gam={mol:{gentle:2,std:4,hard:8},dna:{gentle:2,std:4,hard:12}};
+  S.lib=lib; const gam={mol:{gentle:2,std:4,hard:8},dna:{gentle:4,std:8,hard:16}};
   let fused=false; let seedSmi=$("#g-smi").value.trim()||(make!=="dna"?attachSeed():"");
   if(!seedSmi&&make==="both"){ const h=HELPERS[g.cfg.edit==="hdr"?"hdr":"ko"]; if(h.fuseOk&&helperFits(h.smi)){ seedSmi=h.smi; fused=true; } }
   let seedInfo=null;

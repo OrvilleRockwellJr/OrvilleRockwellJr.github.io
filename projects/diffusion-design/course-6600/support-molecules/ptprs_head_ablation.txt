@@ -1,0 +1,11 @@
+60 mols 23 active 12 series
+nearest-neighbour rule (current Studio)    AUC 0.734 (0.58-0.86)
+logistic C=0.03                            AUC 0.495 (0.34-0.64)
+logistic C=0.1                             AUC 0.553 (0.40-0.71)
+logistic C=1                               AUC 0.629 (0.47-0.77)
+random forest                              AUC 0.703 (0.57-0.82)
+--- extras
+knn k=1                        AUC 0.734 (0.59-0.86)
+knn k=2                        AUC 0.664 (0.51-0.80)
+knn k=3                        AUC 0.669 (0.52-0.79)
+rank blend NN+RF               AUC 0.627 (0.47-0.77)
