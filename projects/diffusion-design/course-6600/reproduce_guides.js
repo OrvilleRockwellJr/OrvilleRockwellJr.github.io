@@ -16,7 +16,7 @@ const rows=[], summ=(name,seqs3)=>{ const f=a=>{const v=seqs3.map(sq=>sq.filter(
   const r={setting:name,usable:f(usable),judge_pass:f(s=>jz(s)>0),success:f(ok),critic_p:mean(all.map(criticP)),judge_p:mean(all.map(s=>sig(jz(s)))),unique:new Set(all).size/all.length}; rows.push(r);
   console.log(name.padEnd(30),"usable",r.usable[0].toFixed(3),"judge-pass",r.judge_pass[0].toFixed(3),"success",r.success[0].toFixed(3)+" ±"+r.success[1].toFixed(3),"critic",r.critic_p.toFixed(3),"judge",r.judge_p.toFixed(3)); return r; };
 const S={};
-for(const [name,g,gate] of [["unguided (denoiser only)",0,false],["guided gamma=4",4,false],["guided gamma=16",16,false],["guided gamma=16 + trust gate",16,true]]){ S[name]=[0,1,2].map(sd=>gen(g,gate,sd)); summ(name,S[name]); }
+for(const [name,g,gate] of [["unguided (denoiser only)",0,false],["guided gamma=4",4,false],["guided gamma=8",8,false],["guided gamma=16",16,false],["guided gamma=16 + trust gate",16,true]]){ S[name]=[0,1,2].map(sd=>gen(g,gate,sd)); summ(name,S[name]); }
 // baseline 1: random 30-mers with NGG forced (what a naive generator gives)
 const NT="ACGT"; const randSeqs=[0,1,2].map(sd=>{ const rnd=E.rng(sd+777); const a=[]; for(let i=0;i<N;i++){ let s=""; for(let k=0;k<30;k++) s+=NT[Math.floor(rnd.u()*4)]; s=s.slice(0,25)+"GG"+s.slice(27); a.push(s);} return a; }); summ("random 30-mers, NGG forced",randSeqs);
 // baseline 2 (fair): unguided samples filtered to the critic's top 10%
@@ -26,11 +26,11 @@ const top10=sq=>{ const k=Math.max(1,Math.floor(sq.length*0.1)); return sq.map(s
 const ham=(x,y)=>{let d=0;for(let i=0;i<30;i++) if(x[i]!==y[i]) d++; return d;};
 const div=sq=>{ let t=0,c=0; for(let i=0;i<sq.length;i++) for(let j=i+1;j<sq.length;j++){ t+=ham(sq[i],sq[j]); c++; } return c?t/c:0; };
 const divRows={};
-for(const [name,key] of [["unguided + rank (top 10%)","unguided (denoiser only)"],["guided gamma=4 + rank (top 10%)","guided gamma=4"],["guided gamma=16 + rank (top 10%)","guided gamma=16"]]){ const kept=S[key].map(top10); summ(name,kept); divRows[name]=mean(kept.map(div)); }
+for(const [name,key] of [["unguided + rank (top 10%)","unguided (denoiser only)"],["guided gamma=4 + rank (top 10%)","guided gamma=4"],["guided gamma=8 + rank (top 10%)","guided gamma=8"],["guided gamma=16 + rank (top 10%)","guided gamma=16"]]){ const kept=S[key].map(top10); summ(name,kept); divRows[name]=mean(kept.map(div)); }
 // Diversity-aware shortlist (new): from the critic's top 30%, greedily add the guide farthest (max-min Hamming) from those already kept, starting with the best.
 const divPick=sq=>{ const k=Math.max(1,Math.floor(sq.length*0.1)), pool=sq.map(s=>[criticP(s),s]).sort((a,b)=>b[0]-a[0]).slice(0,Math.max(k,Math.floor(sq.length*0.3))).map(x=>x[1]); const kept=[pool[0]]; while(kept.length<k){ let best=null,bd=-1; for(const c of pool){ if(kept.includes(c)) continue; let m=99; for(const q of kept) m=Math.min(m,ham(c,q)); if(m>bd){bd=m;best=c;} } if(best===null) break; kept.push(best);} return kept; };
-{ const name="guided gamma=16 + diverse shortlist"; const kept=S["guided gamma=16"].map(divPick); summ(name,kept); divRows[name]=mean(kept.map(div)); }
-for(const k of ["unguided (denoiser only)","guided gamma=4","guided gamma=16"]) divRows[k+" (all samples)"]=mean(S[k].map(div));
+for(const gm of [8,16]){ const name="guided gamma="+gm+" + diverse shortlist"; const kept=S["guided gamma="+gm].map(divPick); summ(name,kept); divRows[name]=mean(kept.map(div)); }
+for(const k of ["unguided (denoiser only)","guided gamma=4","guided gamma=8","guided gamma=16"]) divRows[k+" (all samples)"]=mean(S[k].map(div));
 console.log("mean pairwise Hamming distance (of 30):",JSON.stringify(divRows,null,0));
 const get=n=>rows.find(r=>r.setting===n);
 // Five pre-written test cases, pass rules fixed before running

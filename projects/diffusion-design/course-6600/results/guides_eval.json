@@ -44,6 +44,24 @@
    "unique": 1
   },
   {
+   "setting": "guided gamma=8",
+   "usable": [
+    0.9377777777777778,
+    0.013698697784375496
+   ],
+   "judge_pass": [
+    0.8355555555555556,
+    0.013698697784375543
+   ],
+   "success": [
+    0.7866666666666667,
+    0.019626135258506316
+   ],
+   "critic_p": 0.8198384472218843,
+   "judge_p": 0.7619219866819705,
+   "unique": 1
+  },
+  {
    "setting": "guided gamma=16",
    "usable": [
     0.9422222222222222,
@@ -152,6 +170,24 @@
    "unique": 1
   },
   {
+   "setting": "guided gamma=8 + rank (top 10%)",
+   "usable": [
+    1,
+    0
+   ],
+   "judge_pass": [
+    1,
+    0
+   ],
+   "success": [
+    1,
+    0
+   ],
+   "critic_p": 0.9660842725404433,
+   "judge_p": 0.9556394951342426,
+   "unique": 1
+  },
+  {
    "setting": "guided gamma=16 + rank (top 10%)",
    "usable": [
     1,
@@ -167,6 +203,24 @@
    ],
    "critic_p": 0.9731813366178498,
    "judge_p": 0.9662890985021508,
+   "unique": 1
+  },
+  {
+   "setting": "guided gamma=8 + diverse shortlist",
+   "usable": [
+    1,
+    0
+   ],
+   "judge_pass": [
+    1,
+    0
+   ],
+   "success": [
+    1,
+    0
+   ],
+   "critic_p": 0.9423234560684296,
+   "judge_p": 0.9341229595573262,
    "unique": 1
   },
   {
@@ -191,10 +245,13 @@
  "diversity": {
   "unguided + rank (top 10%)": 20.120634920634924,
   "guided gamma=4 + rank (top 10%)": 18.625396825396823,
+  "guided gamma=8 + rank (top 10%)": 17.93968253968254,
   "guided gamma=16 + rank (top 10%)": 17.142857142857142,
+  "guided gamma=8 + diverse shortlist": 19.54285714285714,
   "guided gamma=16 + diverse shortlist": 18.644444444444446,
   "unguided (denoiser only) (all samples)": 20.78144668158091,
   "guided gamma=4 (all samples)": 20.49360178970917,
+  "guided gamma=8 (all samples)": 20.21828486204325,
   "guided gamma=16 (all samples)": 19.808739746457864
  },
  "cases": [
