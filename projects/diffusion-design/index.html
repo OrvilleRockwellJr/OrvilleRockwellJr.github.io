@@ -27,12 +27,18 @@
   <div><b>0 servers</b><span>No API and no upload. Models, chemistry and reports run on your device.</span></div>
  </div>
 </div></div>
-<section class="page glance" aria-label="Summary for reviewers"><h2>At a glance</h2><div class="gl4">
- <div><span>Question</span><p>When can a steering predictor be trusted during generative design, and when does gradient guidance beat generate-and-filter?</p></div>
- <div><span>Approach</span><p>Classifier-guided diffusion for molecules and CRISPR guides, a 5-head bootstrap critic ensemble with an uncertainty gate, and a held-out judge trained on different features and different data.</p></div>
- <div><span>Finding</span><p>For molecules the gate decides whether the critic&rsquo;s shortlist is usable (5% pass the audit without it, 72% with it; unguided filtering 31%). For guides filtering already reaches 92% and the gate did not help.</p></div>
- <div><span>Limits</span><p>Small public datasets, one target (PTPRS), and a judge that is a model, not an experiment. Nothing here is lab-validated. The activity models are PTP-family-level: once molecules shared with the training splits are removed, the judge ranks the 59 ChEMBL PTP&sigma; molecules at AUC 0.70 and the steering critic shows no transfer (0.27), so PTP&sigma;-specific potency is not predicted here. <a href="evidence.html#method">Method and reproduction</a>.</p></div>
-</div></section>
+<section class="page glance" aria-label="Final-project iteration"><h2>Final-project iteration (AAI 6600)</h2><div class="gl4">
+ <div><span>What it is</span><p>A diffusion denoiser that generates SpCas9 guide sequences, steered by an efficiency classifier that also ranks the finished candidates. A held-out judge on different features scores every result.</p></div>
+ <div><span>Result</span><p>Judge-passing guides: 0.38 unguided, 0.86 with guidance (random guides 0.32). Guidance then classifier ranking reaches 1.00, against 0.93 for ranking unguided samples.</p></div>
+ <div><span>Tuning</span><p>The default guidance strengths for guides were raised (standard 4 to 8, hard 12 to 16) because the held-out judge gains from higher scales without widening the critic-judge gap.</p></div>
+ <div><span>Failures, shown</span><p>Guidance alone lost to &ldquo;generate, then keep the classifier&rsquo;s top 10%&rdquo; (0.86 vs 0.93), and the trust gate did not help on guides. <a href="course-6600/">Course artifact, tests and reproduction steps</a>.</p></div>
+</div><p class="small" style="margin-top:12px">Small molecules are a support layer for knockout designs and are evaluated separately in the artifact&rsquo;s support-molecules folder.</p></section>
+<section class="page glance" aria-label="Final-project iteration"><h2>Final-project iteration (AAI 6600)</h2><div class="gl4">
+ <div><span>What it is</span><p>A diffusion denoiser that generates SpCas9 guide sequences, steered by an efficiency classifier that also ranks the finished candidates. A held-out judge on different features scores every result.</p></div>
+ <div><span>Result</span><p>Judge-passing guides: 0.38 unguided, 0.86 with guidance (random guides 0.32). Guidance then classifier ranking reaches 1.00, against 0.93 for ranking unguided samples.</p></div>
+ <div><span>Tuning</span><p>The default guidance strengths for guides were raised (standard 4 to 8, hard 12 to 16) because the held-out judge gains from higher scales without widening the critic-judge gap.</p></div>
+ <div><span>Failures, shown</span><p>Guidance alone lost to &ldquo;generate, then keep the classifier&rsquo;s top 10%&rdquo; (0.86 vs 0.93), and the trust gate did not help on guides. <a href="course-6600/">Course artifact, tests and reproduction steps</a>.</p></div>
+</div><p class="small" style="margin-top:12px">Small molecules are a support layer for knockout designs and are evaluated separately in the artifact&rsquo;s support-molecules folder.</p></section>
 
 <script src="site.js"></script>
 <footer class="page foot">PTP&sigma; Studio is a research prototype by <a href="../../">Orville Rockwell Jr.</a> All scores are in-silico predictions from small public-data models; none is lab-validated. <a href="https://github.com/OrvilleRockwellJr/orvillerockwelljr.github.io/tree/main/projects/diffusion-design">Source</a> &middot; <a href="evidence.html#method">How it works</a></footer>
