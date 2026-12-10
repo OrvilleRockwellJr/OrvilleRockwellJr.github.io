@@ -40,7 +40,7 @@
   <div id="thread" aria-live="polite"></div>
   <div class="modes" id="go-modes">
    <button type="button" class="mode on" id="mode-gen" data-m="gen"><span class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6M8.5 7.5h7M8.5 16.5h7"/></svg></span><b>Generate designs</b><span>Say what you want and what it is for. Get a Cas9 guide shortlist for PTPRS, with support molecules for knockouts, steered and audited.</span></button>
-   <button type="button" class="mode" id="mode-score" data-m="score"><span class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><b>Score a candidate</b><span>Paste a guide, DNA (up to 500 bases) or a SMILES. See critic and judge scores and the effect of every single-base change.</span></button>
+   <button type="button" class="mode" id="mode-score" data-m="score"><span class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><b>Score a candidate</b><span>Paste a guide, DNA (up to 5,000 bases) or a SMILES. See critic and judge scores and the effect of every single-base change.</span></button>
   </div>
   <div id="recents" class="recents" hidden><div class="rhead"><span>Recent chats</span></div><div class="rgrid" id="rgrid"></div></div>
 
@@ -86,7 +86,7 @@
   <div id="go-score" hidden>
    <div class="composer" id="cmp-score">
    <div class="dock">
-    <textarea id="sc-in" rows="3" class="prompt" placeholder="Paste a 30-nt guide context, any DNA up to 500 bases (every NGG site is scored), or a SMILES string."></textarea>
+    <textarea id="sc-in" rows="3" class="prompt" placeholder="Paste a 30-nt guide context, any DNA up to 5,000 bases (every NGG site is scored), or a SMILES string."></textarea>
     <div class="dockbar"><span class="live" id="sc-live">0 letters</span><span style="flex:1"></span><button class="gen" id="sc-go" disabled aria-label="Score"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
    </div>
    <div class="chips" id="sc-chips"></div>
@@ -166,7 +166,7 @@
 <script src="engine.js"></script>
 <script src="fusion.js?v=1795015466"></script>
 <script src="report.js?v=1796100002"></script>
-<script src="app.js?v=1796100001"></script>
+<script src="app.js?v=1796200002"></script>
 <script src="photo.js?v=1795015466"></script>
 <script src="chats.js?v=1795015466"></script>
 </body></html>
