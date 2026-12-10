@@ -22,17 +22,11 @@
  <p class="lede">Steer CRISPR guides against <i>PTPRS</i> and small molecules toward PTP-family inhibition, for <b>PTP&sigma;</b>, the receptor that lets the glial scar block axon regrowth after stroke. Every candidate is audited by a second model that never saw the steering, so a score the generator learned to game gets flagged instead of shipped.</p>
  <div class="cta"><a class="b1" href="studio.html" id="cta-go">Start designing</a><a class="b2" href="evidence.html">See the evidence</a></div>
  <div class="proof">
-  <div><b>5% &rarr; 72%</b><span>Molecules passing the held-out audit in the critic&rsquo;s shortlist, without and with the trust gate. Unguided filtering gets 31% (N&nbsp;=&nbsp;250, 3 seeds; the judge uses separate data for brain penetration and toxicity; the activity term is PTP-family-level and shares ChEMBL with the critic).</span></div>
-  <div><b>1 engine, 2 alphabets</b><span>The same guided diffusion designs SMILES-latent molecules and 30-nt SpCas9 guides aimed at PTPRS exons.</span></div>
+  <div><b>0.38 &rarr; 0.86</b><span>Share of generated Cas9 guides passing the held-out judge and design checks, unguided versus classifier-guided (random guides 0.32). Guidance then classifier ranking reaches 1.00 against 0.93 for ranking unguided samples (150 guides, 3 seeds).</span></div>
+  <div><b>Failures, shown</b><span>Guidance alone lost to &ldquo;generate, then rank&rdquo; (0.86 vs 0.93), and the trust gate did not help on guides. Two of seven pre-written tests fail.</span></div>
   <div><b>0 servers</b><span>No API and no upload. Models, chemistry and reports run on your device.</span></div>
  </div>
 </div></div>
-<section class="page glance" aria-label="Final-project iteration"><h2>Final-project iteration (AAI 6600)</h2><div class="gl4">
- <div><span>What it is</span><p>A diffusion denoiser that generates SpCas9 guide sequences, steered by an efficiency classifier that also ranks the finished candidates. A held-out judge on different features scores every result.</p></div>
- <div><span>Result</span><p>Judge-passing guides: 0.38 unguided, 0.86 with guidance (random guides 0.32). Guidance then classifier ranking reaches 1.00, against 0.93 for ranking unguided samples.</p></div>
- <div><span>Tuning</span><p>The default guidance strengths for guides were raised (standard 4 to 8, hard 12 to 16) because the held-out judge gains from higher scales without widening the critic-judge gap.</p></div>
- <div><span>Failures, shown</span><p>Guidance alone lost to &ldquo;generate, then keep the classifier&rsquo;s top 10%&rdquo; (0.86 vs 0.93), and the trust gate did not help on guides. <a href="course-6600/">Course artifact, tests and reproduction steps</a>.</p></div>
-</div><p class="small" style="margin-top:12px">Small molecules are a support layer for knockout designs and are evaluated separately in the artifact&rsquo;s support-molecules folder.</p></section>
 <section class="page glance" aria-label="Final-project iteration"><h2>Final-project iteration (AAI 6600)</h2><div class="gl4">
  <div><span>What it is</span><p>A diffusion denoiser that generates SpCas9 guide sequences, steered by an efficiency classifier that also ranks the finished candidates. A held-out judge on different features scores every result.</p></div>
  <div><span>Result</span><p>Judge-passing guides: 0.38 unguided, 0.86 with guidance (random guides 0.32). Guidance then classifier ranking reaches 1.00, against 0.93 for ranking unguided samples.</p></div>
