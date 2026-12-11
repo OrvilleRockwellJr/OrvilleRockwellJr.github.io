@@ -274,6 +274,28 @@ section,.sl,#sl-index{scroll-margin-top:84px}
 .sl .new{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:rgba(242,90,79,.18);color:#FFB3AC;border:1px solid #7a3a34;margin-right:8px;vertical-align:1px}
 .sl:target{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 @media(max-width:760px){.bar nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:22px}.slidx ol{grid-template-columns:1fr}}
+
+/* slide viewer (JS adds .vw; without JS the stacked list stays) */
+.slidx.off{display:none}
+.vwrap{max-width:64rem;margin:22px auto 0;scroll-margin-top:84px}
+.rail{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.th{flex:0 0 132px;position:relative;border:2px solid var(--line);border-radius:9px;padding:0;background:#fff;cursor:pointer;overflow:hidden;scroll-snap-align:center;opacity:.72;transition:opacity .2s,border-color .2s,transform .2s}
+.th:hover,.th:focus-visible{opacity:1;transform:translateY(-2px)}
+.th img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left}
+.th i{position:absolute;left:5px;top:5px;font:600 11px var(--mono);background:rgba(18,13,10,.88);color:#fff;border-radius:5px;padding:1px 6px}
+.th.on{opacity:1;border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px}
+.vbar button{white-space:nowrap;font:500 13px var(--mono);letter-spacing:.04em;color:var(--hi);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:9px 18px;cursor:pointer}
+.vbar button:hover,.vbar button:focus-visible{border-color:var(--acc);background:rgba(242,90,79,.14)}
+.vbar button[disabled]{opacity:.35;cursor:default;border-color:var(--line);background:var(--panel)}
+.vbar .ct{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.slides.vw{margin-top:0;max-width:64rem}
+.slides.vw .sl{display:none;padding:18px 18px 22px}
+.slides.vw .sl.act{display:block;animation:slin .35s ease}
+.slides.vw .sl figcaption{font-size:16.5px}
+@keyframes slin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.slides.vw .sl.act{animation:none}.th{transition:none}}
+@media(max-width:760px){.th{flex-basis:104px}.vbar button{padding:9px 14px}}
 </style>
 </head>
 <body id="top">
@@ -485,5 +507,33 @@ addEventListener('scroll',f,{passive:true});f()}catch(e){}})();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll&&e.target.querySelectorAll('.bt.z').forEach(function(b){b.classList.remove('z')});io.unobserve(e.target)}})},{threshold:.01,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('section .teams li,section .facts div,section .venn,section .cg,section .steps li,section .geo').forEach(function(el){el.classList.add('rv');io.observe(el)});
 document.querySelectorAll('.cg .bt').forEach(function(b){b.classList.add('z')})}catch(e){}})();</script>
+<script>(function(){try{
+var box=document.querySelector('.slides');if(!box)return;
+var figs=[].slice.call(box.querySelectorAll('figure.sl'));if(figs.length<2)return;
+var idx=document.getElementById('sl-index');if(idx)idx.classList.add('off');
+var wrap=document.createElement('div');wrap.className='vwrap';
+var rail=document.createElement('div');rail.className='rail';
+var ths=figs.map(function(f,i){var im=f.querySelector('img');var t=document.createElement('button');t.type='button';t.className='th';t.setAttribute('aria-label','Show slide '+i);
+t.innerHTML='<img alt="" loading="lazy" src="'+im.getAttribute('src')+'"><i>'+(i<10?'0':'')+i+'</i>';t.onclick=function(){show(i,false)};rail.appendChild(t);return t});
+var bar=document.createElement('div');bar.className='vbar';
+bar.innerHTML='<button type="button" class="pv">&larr; Prev</button><span class="ct" aria-live="polite"></span><button type="button" class="nx">Next &rarr;</button>';
+wrap.appendChild(rail);wrap.appendChild(bar);box.parentNode.insertBefore(wrap,box);box.classList.add('vw');
+var pv=bar.querySelector('.pv'),nx=bar.querySelector('.nx'),ct=bar.querySelector('.ct'),cur=-1;
+function show(i,fromHash){i=Math.max(0,Math.min(figs.length-1,i));cur=i;
+figs.forEach(function(f,k){f.classList.toggle('act',k===i)});
+ths.forEach(function(t,k){t.classList.toggle('on',k===i)});
+var t=ths[i];if(t&&rail.scrollTo){rail.scrollTo({left:t.offsetLeft-rail.clientWidth/2+t.offsetWidth/2,behavior:'smooth'})}
+ct.textContent='Slide '+(i<10?'0':'')+i+' \u00b7 '+figs.length+' slides'+(i===figs.length-1?' \u00b7 latest':'');
+pv.disabled=i===0;nx.disabled=i===figs.length-1;
+try{history.replaceState(null,'','#sl-'+i)}catch(e){}
+if(fromHash){wrap.scrollIntoView({block:'start'})}}
+pv.onclick=function(){show(cur-1,false)};nx.onclick=function(){show(cur+1,false)};
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;var tg=(e.target.tagName||'').toLowerCase();if(tg==='input'||tg==='select'||tg==='textarea')return;
+var r=wrap.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+if(e.key==='ArrowRight'){show(cur+1,false)}else if(e.key==='ArrowLeft'){show(cur-1,false)}});
+var m=/^#sl-(\d+)$/.exec(location.hash);
+show(m?+m[1]:figs.length-1,!!m);
+window.addEventListener('hashchange',function(){var n=/^#sl-(\d+)$/.exec(location.hash);if(n&&+n[1]!==cur)show(+n[1],true)});
+}catch(e){}})();</script>
 </body>
 </html>
