@@ -296,10 +296,55 @@ section,.sl,#sl-index{scroll-margin-top:84px}
 @keyframes slin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.slides.vw .sl.act{animation:none}.th{transition:none}}
 @media(max-width:760px){.th{flex-basis:104px}.vbar button{padding:9px 14px}}
+
+/* v11: latest card, results at a glance, progress, lightbox */
+.prog{position:fixed;left:0;top:0;right:0;height:3px;z-index:20;background:transparent;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E0392F,#F2837A,#F0E3D3);box-shadow:0 0 12px rgba(242,90,79,.6)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:30px 0 0;scroll-margin-top:90px}
+.nw,.gl{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(150deg,#2b1913,#17100d);padding:22px;overflow:hidden}
+.nw{border-color:#7a3a34}
+.nw::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--acc);opacity:.16;filter:blur(18px);pointer-events:none}
+.lead .lab{display:flex;align-items:center;gap:8px;font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#F2837A;margin:0 0 10px}
+.lead .lab .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(242,90,79,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(242,90,79,0)}100%{box-shadow:0 0 0 0 rgba(242,90,79,0)}}
+.nw h3,.gl h3{font:700 1.3rem/1.2 var(--sans);color:var(--hi);margin:0}
+.nw p,.gl p.s{font:400 15px/1.55 var(--sans);color:var(--txt);margin:10px 0 0}
+.nw .th2{display:block;margin:14px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.nw .th2 img{display:block;width:100%;height:230px;object-fit:cover;object-position:top left}
+.nw .acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.btn{display:inline-block;font:600 13px var(--mono);letter-spacing:.04em;text-decoration:none;color:#fff;background:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:10px 18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--hi);border-color:var(--line)}
+.btn:hover,.btn:focus-visible{filter:brightness(1.12);border-color:#FFB3AC}
+.gl .row{display:grid;grid-template-columns:12.2rem 1fr 4.6rem;gap:10px;align-items:center;margin:11px 0 0;font:13px var(--mono)}
+.gl .row span{color:var(--txt);line-height:1.25}.gl .row span small{display:block;color:var(--muted);font-size:11px}
+.gl .tr{height:14px;border-radius:99px;background:#2D1E17;overflow:hidden}
+.gl .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E0392F,#F2837A);animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+.gl .tr i.rp{background:repeating-linear-gradient(135deg,#F0E3D3 0 6px,#8a6f5b 6px 12px)}
+.gl .row b{color:var(--hi);text-align:right;font-size:13px}
+@keyframes grow{from{width:0}}
+.gl .cap{margin:14px 0 0}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,6,4,.94);backdrop-filter:blur(6px);display:grid;place-items:center;padding:56px 70px 24px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1500px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb img{max-width:100%;max-height:calc(100vh - 150px);background:#fff;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.lb figcaption{font:13px/1.4 var(--mono);color:var(--txt);text-align:center;letter-spacing:.03em}
+.lb button{position:absolute;border:1px solid var(--line);background:rgba(33,21,16,.9);color:var(--hi);border-radius:99px;cursor:pointer;font:500 22px var(--sans);width:46px;height:46px;display:grid;place-items:center}
+.lb button:hover,.lb button:focus-visible{border-color:var(--acc);background:rgba(242,90,79,.2)}
+.lb-x{top:14px;right:16px}.lb-p{left:14px;top:50%;margin-top:-23px}.lb-n{right:14px;top:50%;margin-top:-23px}
+.slides.vw .sl>a{cursor:zoom-in;position:relative}
+.slides.vw .sl>a::after{content:"Click to enlarge";position:absolute;right:10px;bottom:10px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(18,13,10,.85);color:#fff;border-radius:99px;padding:5px 12px;opacity:0;transition:opacity .2s}
+.slides.vw .sl>a:hover::after,.slides.vw .sl>a:focus-visible::after{opacity:1}
+.totop{position:fixed;right:18px;bottom:18px;z-index:9;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(33,21,16,.92);color:var(--hi);font:600 18px var(--sans);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;transform:translateY(8px)}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{border-color:var(--acc)}
+@media(max-width:900px){.lead{grid-template-columns:1fr}.lb{padding:56px 12px 16px}.lb-p{top:auto;bottom:14px;left:14px;margin:0}.lb-n{top:auto;bottom:14px;right:14px;margin:0}}
+@media(max-width:560px){.gl .row{grid-template-columns:1fr 3.6rem;row-gap:4px}.gl .row .tr{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){.lead .lab .dot{animation:none}.gl .tr i{animation:none}.totop{transition:none}}
 </style>
 </head>
 <body id="top">
-<div class="bar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#E0392F" stroke-width="1.5"/><g fill="#E0392F"><circle cx="13" cy="5" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="13" cy="21" r="2"/></g></svg>GPS-denied nav<small>16-cam rig</small></a><nav aria-label="Sections"><a href="#problem">Problem</a><a href="#teams">Teams</a><a href="#rig">Rig</a><a href="#part">My part</a><a href="#software">Software</a><a href="#slides">Slides</a><a href="#geometry">Geometry</a></nav></div></div>
+<div class="prog" aria-hidden="true"><i></i></div>
+<div class="bar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#E0392F" stroke-width="1.5"/><g fill="#E0392F"><circle cx="13" cy="5" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="13" cy="21" r="2"/></g></svg>GPS-denied nav<small>16-cam rig</small></a><nav aria-label="Sections"><a href="#new">Latest</a><a href="#problem">Problem</a><a href="#teams">Teams</a><a href="#rig">Rig</a><a href="#part">My part</a><a href="#software">Software</a><a href="#slides">Slides</a><a href="#geometry">Geometry</a></nav></div></div>
 <header class="hero"><div class="wrap">
     <div class="hgrid"><div>
   <p class="kick">Research project &middot; LEMS, Brown University &middot; updated Dec 11, 2026</p>
@@ -330,6 +375,21 @@ section,.sl,#sl-index{scroll-margin-top:84px}
 
 <main><div class="wrap">
   <p class="cap" style="margin-top:16px">Screen recording, 25 seconds, no sound: the live fusion view. Two Raspberry Pi 5s, each on its own network link (Ethernet or Wi-Fi), stream synchronized capture into one page; each camera's status line shows frame rate, frame count and the synchronization offset between the two. The browser shows each stream with its own network delay, so on-screen frames are not frame-locked; timing comes from the capture logs.</p>
+
+  <div class="lead" id="new">
+    <article class="nw"><p class="lab"><span class="dot"></span>Latest &middot; Dec 11, 2026</p>
+      <h3>Config 3, 5&nbsp;GHz: a flat screen delay, gaps filled on time</h3>
+      <p>A change to the laptop viewer only, tested by replaying the 12-08 log and on a test stream; it is not running live on the rig yet. In the replay, a fixed 135&nbsp;ms screen delay removes the screen spikes (up to 390&nbsp;ms before) and the camera A&ndash;B difference (32 to 0&nbsp;ms).</p>
+      <a class="th2" data-open="11" href="../assets/img/drone-slides/s11-config3-5ghz-viewer.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s11-config3-5ghz-viewer.png" alt="Preview of the newest slide, Config 3 on 5 GHz with a flat screen delay" loading="lazy"></a>
+      <div class="acts"><a class="btn" data-open="11" href="../assets/img/drone-slides/s11-config3-5ghz-viewer.png" target="_blank" rel="noopener">Open the slide</a><a class="btn ghost" href="#slides">All 12 slides</a></div>
+    </article>
+    <article class="gl"><p class="lab">Results at a glance</p>
+      <h3>How long a frame takes to reach the screen</h3>
+      <p class="s">Mean delay, sensor to screen, for each network setup I measured.</p>
+      <div class="row"><span>Ethernet, each Pi<small>Config 1</small></span><div class="tr"><i class="" style="width:28.3%"></i></div><b>56.6&nbsp;ms</b></div><div class="row"><span>Wi-Fi hotspot, run 1<small>Config 2</small></span><div class="tr"><i class="" style="width:87.5%"></i></div><b>175&nbsp;ms</b></div><div class="row"><span>Wi-Fi hotspot, run 2<small>Config 2</small></span><div class="tr"><i class="" style="width:89.6%"></i></div><b>179.2&nbsp;ms</b></div><div class="row"><span>Pi B by cable, 2.4 GHz<small>Config 3</small></span><div class="tr"><i class="" style="width:83.0%"></i></div><b>166&nbsp;ms</b></div><div class="row"><span>Pi B by cable, 5 GHz<small>Config 3</small></span><div class="tr"><i class="" style="width:41.5%"></i></div><b>83&nbsp;ms</b></div><div class="row"><span>5 GHz + new viewer<small>replay, fixed 135</small></span><div class="tr"><i class="rp" style="width:67.5%"></i></div><b>135&nbsp;ms</b></div>
+      <p class="cap">Measured bars: mean over the first 15,893 frames of a logged run. The hatched bar is the replay&rsquo;s fixed screen delay, a setting rather than a mean: it trades a higher flat delay for no spikes, and is not a live result.</p>
+    </article>
+  </div>
 
   <section id="problem">
     <p class="eyebrow">The problem</p>
@@ -525,15 +585,40 @@ ths.forEach(function(t,k){t.classList.toggle('on',k===i)});
 var t=ths[i];if(t&&rail.scrollTo){rail.scrollTo({left:t.offsetLeft-rail.clientWidth/2+t.offsetWidth/2,behavior:'smooth'})}
 ct.textContent='Slide '+(i<10?'0':'')+i+' \u00b7 '+figs.length+' slides'+(i===figs.length-1?' \u00b7 latest':'');
 pv.disabled=i===0;nx.disabled=i===figs.length-1;
-try{history.replaceState(null,'','#sl-'+i)}catch(e){}
+
 if(fromHash){wrap.scrollIntoView({block:'start'})}}
 pv.onclick=function(){show(cur-1,false)};nx.onclick=function(){show(cur+1,false)};
 document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;var tg=(e.target.tagName||'').toLowerCase();if(tg==='input'||tg==='select'||tg==='textarea')return;
 var r=wrap.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
 if(e.key==='ArrowRight'){show(cur+1,false)}else if(e.key==='ArrowLeft'){show(cur-1,false)}});
 var m=/^#sl-(\d+)$/.exec(location.hash);
-show(m?+m[1]:figs.length-1,!!m);
+window.__slInit=false;show(m?+m[1]:figs.length-1,!!m);window.__slInit=true;
 window.addEventListener('hashchange',function(){var n=/^#sl-(\d+)$/.exec(location.hash);if(n&&+n[1]!==cur)show(+n[1],true)});
+}catch(e){}})();</script>
+<script>(function(){try{
+var bar=document.querySelector('.prog i'),tt=document.createElement('button');tt.type='button';tt.className='totop';tt.setAttribute('aria-label','Back to top');tt.innerHTML='&uarr;';document.body.appendChild(tt);
+tt.onclick=function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+function f(){var h=document.documentElement.scrollHeight-innerHeight,y=window.scrollY;if(bar)bar.style.width=(h>0?Math.min(100,y/h*100):0)+'%';tt.classList.toggle('on',y>900)}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
+var figs=[].slice.call(document.querySelectorAll('.slides figure.sl'));if(!figs.length)return;
+var ov=document.createElement('div');ov.className='lb';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Slide viewer');
+ov.innerHTML='<button type="button" class="lb-x" aria-label="Close">&times;</button><button type="button" class="lb-p" aria-label="Previous slide">&larr;</button><button type="button" class="lb-n" aria-label="Next slide">&rarr;</button><figure><img alt=""><figcaption></figcaption></figure>';
+document.body.appendChild(ov);
+var im=ov.querySelector('img'),cp=ov.querySelector('figcaption'),i=0,last=null;
+function render(){var fg=figs[i],si=fg.querySelector('img'),b=fg.querySelector('figcaption b');im.src=si.getAttribute('src');im.alt=si.alt;cp.textContent=(i<10?'0':'')+i+' \u00b7 '+(b?b.textContent.replace(/\.$/,''):'')+'   ('+(i+1)+' / '+figs.length+')'}
+function open(n){i=n;last=document.activeElement;render();ov.hidden=false;document.body.style.overflow='hidden';ov.querySelector('.lb-x').focus()}
+function close(){if(ov.hidden)return;ov.hidden=true;document.body.style.overflow='';var th=document.querySelectorAll('.rail .th')[i];if(th)th.click();if(last&&last.focus)try{last.focus()}catch(e){}}
+function go(d){i=Math.max(0,Math.min(figs.length-1,i+d));render()}
+ov.querySelector('.lb-x').onclick=close;ov.querySelector('.lb-p').onclick=function(){go(-1)};ov.querySelector('.lb-n').onclick=function(){go(1)};
+ov.addEventListener('click',function(e){if(e.target===ov)close()});
+document.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||!e.target.closest)return;
+var d=e.target.closest('[data-open]');if(d){e.preventDefault();open(+d.getAttribute('data-open'));return}
+var a=e.target.closest('.slides.vw figure.sl > a');if(a){e.preventDefault();open(figs.indexOf(a.parentNode))}});
+document.addEventListener('keydown',function(e){if(ov.hidden)return;
+if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}
+else if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();go(1)}
+else if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();go(-1)}
+else if(e.key==='Tab'){var bs=[].slice.call(ov.querySelectorAll('button')),ix=bs.indexOf(document.activeElement);e.preventDefault();bs[(ix+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()}},true);
 }catch(e){}})();</script>
 </body>
 </html>
