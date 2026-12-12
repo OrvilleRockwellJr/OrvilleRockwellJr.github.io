@@ -174,11 +174,30 @@ footer a{color:var(--muted)}footer a:hover{color:var(--acc)}
  .bar nav{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tr i,.slides.vw .sl.act{animation:none}}
+
+/* v14: short page */
+section.glance{display:grid;grid-template-columns:repeat(4,1fr);margin:44px 0 0;border-top:1px solid var(--line)!important;padding:0;border-top:0;border-bottom:1px solid var(--line);gap:0}
+.glance div{padding:28px 22px 26px 0}.glance div+div{padding-left:22px;border-left:1px solid var(--line)}
+.glance b{display:block;font:500 clamp(2rem,4.2vw,3.4rem)/1 var(--sans);letter-spacing:-.03em;color:var(--hi)}
+.glance small{font-size:.45em;color:#F2837A;margin-left:4px}
+.glance span{display:block;margin-top:10px;font:12.5px/1.45 var(--mono);color:var(--muted);letter-spacing:.02em}
+#slides{display:block;border-top:0;margin-top:96px;padding-top:0}
+#slides .sh{position:static}
+#slides h2,.cta h2{font:500 clamp(2.2rem,5vw,4rem)/1.02 var(--sans);letter-spacing:-.035em;max-width:16ch}
+.sin{margin:18px 0 0!important}
+.slides.vw .sl>a{border-radius:18px}
+.slides.vw figcaption{font-size:17px;max-width:58rem}
+.cta{display:block;margin-top:110px;padding:72px 0 0;border-top:1px solid var(--line)}
+.cta h2{margin-top:10px}.cta p:not(.eyebrow){max-width:36rem;font-size:1.05rem}
+.cta .btn{margin-top:26px;padding:14px 26px;font-size:14px}
+.rec{padding-top:56px}
+footer{margin-top:110px}
+@media(max-width:900px){section.glance{grid-template-columns:1fr 1fr}.glance div:nth-child(3){padding-left:0;border-left:0}.glance div:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
 </head>
 <body id="top">
 <div class="prog" aria-hidden="true"><i></i></div>
-<div class="bar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#E0392F" stroke-width="1.5"/><g fill="#E0392F"><circle cx="13" cy="5" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="13" cy="21" r="2"/></g></svg>Drone vision</a><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#rig">Rig</a><a href="#part">My part</a><a href="#software">Software</a><a href="#results">Results</a><a href="#slides">Slides</a><a href="#geometry">Geometry</a></nav></div></div>
+<div class="bar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#E0392F" stroke-width="1.5"/><g fill="#E0392F"><circle cx="13" cy="5" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="13" cy="21" r="2"/></g></svg>Drone vision</a><nav aria-label="Sections"><a href="#rec">Recording</a><a href="#slides">Slides</a><a href="brown-drone-paper.html">Short paper</a></nav></div></div>
 <header class="hero"><div class="hwrap">
  <div><p class="kick">Research project &middot; LEMS, Brown University</p>
  <h1>Computer Vision Research for Drones</h1>
@@ -196,87 +215,10 @@ footer a{color:var(--muted)}footer a:hover{color:var(--acc)}
 <div class="note"><p><b>Read this first:</b> the browser shows each stream with its own network delay, so on-screen frames are not frame-locked. Timing comes from the capture logs.</p><details><summary>About this recording</summary><p>The live fusion view: two Raspberry Pi 5s, each on its own network link (Ethernet or Wi-Fi), stream synchronized capture into one page; each camera&rsquo;s status line shows frame rate, frame count and the synchronization offset between the two.</p></details></div>
 </section>
 
-<section id="overview"><div class="sh"><p class="eyebrow">Overview</p><h2>One view is never enough</h2></div><div class="sb">
-<p>On a fast-moving drone, motion blur and low texture starve any single camera of features. The approach integrates many synchronized views with inertial cues, so every estimate inherits the rig&rsquo;s geometry and timing: residual timing offsets between cameras and errors in the calibrated geometry turn directly into pose error.</p>
-<div class="trio">
-<div style="--c:#C98B5A"><b>Mechanical</b>Designs and 3D-prints the frame that holds the cameras at fixed positions, so calibration holds.</div>
-<div style="--c:#E0392F"><b>Electrical</b>Builds the capture hardware: camera modules, sync boards, Raspberry Pi 5 compute and the wired links.</div>
-<div style="--c:#F0E3D3"><b>Software</b>Calibrates the cameras, tracks features and estimates pose from the fused views and inertial cues.</div>
-</div>
-<p>Timing and geometry are the shared problem: the frame sets the geometry calibration must estimate, and the electrical design is judged by what the software can recover from it.</p>
-</div></section>
-
-<section id="rig"><div class="sh"><p class="eyebrow">Design analysis</p><h2>Camera layout and coverage</h2></div><div class="sb">
-<p>The rig is 16 cameras on a spherical frame in rings of 1-4-6-4-1, each with an 80&deg;&nbsp;&times;&nbsp;65&deg; field of view, chosen because it was easier to design and to analyze for blind spots.</p>
-<div class="facts">
-<div><b>Wider lens wins</b>Against 70&deg;&times;55&deg;, the 80&deg;&times;65&deg; lens saw far more of a 12-inch checkerboard at 2&nbsp;m; only the middle squares were blind, close to prediction.</div>
-<div><b>Smaller propeller footprint</b>At 0.5, 1 and 2&nbsp;ft the propellers fill a smaller share of an 80&deg;&times;65&deg; view than of a 70&deg;&times;55&deg; one.</div>
-<div><b>Propeller placement</b>Between the middle and second rings obstructs least, because the cameras there face away from the propellers.</div>
-</div>
-<p style="margin-top:30px">Coverage is the share of 650,000 test points on the upper hemisphere that at least one camera sees; stereo is the share seen by two or more.</p>
-<div class="covs"><div class="cg"><h3>2&nbsp;m</h3><div class="br"><span class="bn">Sphere, no props</span><div class="bt"><i class="b1" style="width:99.95%"></i><i class="b2" style="width:54.3%"></i></div><span class="bv"><b>99.95%</b> <em>54.3% stereo</em></span></div><div class="br"><span class="bn">Sphere + arms + props</span><div class="bt"><i class="b1" style="width:99.95%"></i><i class="b2" style="width:50.2%"></i></div><span class="bv"><b>99.95%</b> <em>50.2% stereo</em></span></div><div class="br"><span class="bn">Integrated airframe</span><div class="bt"><i class="b1" style="width:99.89%"></i><i class="b2" style="width:51.0%"></i></div><span class="bv"><b>99.89%</b> <em>51.0% stereo</em></span></div></div><div class="cg"><h3>1&nbsp;m</h3><div class="br"><span class="bn">Sphere, no props</span><div class="bt"><i class="b1" style="width:99.51%"></i><i class="b2" style="width:41.3%"></i></div><span class="bv"><b>99.51%</b> <em>41.3% stereo</em></span></div><div class="br"><span class="bn">Sphere + arms + props</span><div class="bt"><i class="b1" style="width:99.50%"></i><i class="b2" style="width:37.5%"></i></div><span class="bv"><b>99.50%</b> <em>37.5% stereo</em></span></div><div class="br"><span class="bn">Integrated airframe</span><div class="bt"><i class="b1" style="width:98.68%"></i><i class="b2" style="width:36.3%"></i></div><span class="bv"><b>98.68%</b> <em>36.3% stereo</em></span></div></div><div class="cg"><h3>0.5&nbsp;m</h3><div class="br"><span class="bn">Sphere, no props</span><div class="bt"><i class="b1" style="width:96.04%"></i><i class="b2" style="width:20.7%"></i></div><span class="bv"><b>96.04%</b> <em>20.7% stereo</em></span></div><div class="br"><span class="bn">Sphere + arms + props</span><div class="bt"><i class="b1" style="width:95.58%"></i><i class="b2" style="width:17.9%"></i></div><span class="bv"><b>95.58%</b> <em>17.9% stereo</em></span></div><div class="br"><span class="bn">Integrated airframe</span><div class="bt"><i class="b1" style="width:91.89%"></i><i class="b2" style="width:17.1%"></i></div><span class="bv"><b>91.89%</b> <em>17.1% stereo</em></span></div></div></div>
-<div class="key"><span><i style="background:#E8D9C6"></i>Coverage (1+ cameras)</span><span><i style="background:#F25A4F"></i>Stereo (2+ cameras)</span></div>
-<p class="cap" style="margin-top:12px">Group design analysis (Team A coverage study); simulated, not flight results.</p>
-</div></section>
-
-<section id="part"><div class="sh"><p class="eyebrow">What I did</p><h2>My part</h2></div><div class="sb">
-<p>I started with how propellers block the cameras, then moved to the multi-camera sensing layer the visual pipeline rests on. Since November I have built and measured the software that links the two Raspberry&nbsp;Pis, so frames from every camera reach one place on time and in step.</p>
-
-<ol class="steps">
-<li><b>Propeller obstruction versus camera standoff.</b> A field-of-view model of how much of a propeller a three-camera triangle sees, used to size the standoff and to argue for smaller propellers.</li>
-<li><b>Calibration and hardware bring-up</b> of a synchronized camera array on a Raspberry&nbsp;Pi&nbsp;5.</li>
-<li><b>Multi-camera fusion software.</b> Fuses two Raspberry&nbsp;Pi&nbsp;5s on separate network links into one capture with frame-level time synchronization. It was written with Claude, an AI coding assistant; I ran and checked the tests on the rig.</li>
-<li><b>Delay measurements on three network setups.</b> Sensor-to-screen delay split into camera, network and decode time, over 15,893 frames per run. The capture offset between the two Pis stays in the tens of microseconds in every setup. <a href="#results">Results below.</a></li>
-<li><b>Delay-smoothing viewer and model (built, not yet run on the rig).</b> A laptop viewer that holds every frame to the same age and replaces a frame more than 200&nbsp;ms late with the last frame, moved and zoomed, plus a model trained on six recorded runs to predict delay spikes. Both are tested on a fake stream only; on 5&nbsp;GHz the model&rsquo;s warning for a frame at 200&nbsp;ms or more is weak (AUC 0.65), so they remain hypotheses until a live run.</li>
-<li><b>FPV radio link</b> from Pi&nbsp;A to the laptop: 7 of 7 test thumbnails arrived with no CRC failures. At 5.5&nbsp;KB/s a full frame takes about 4&nbsp;s, so live video over it is still to do.</li>
-<li class="now"><b>Now:</b> running the viewer on the rig in single-change spike tests, then extending the rig to 16 cameras across the two Pis. The fusion software is tested at small scale (one camera and one sync board per Pi), and the optical LED latency check is not decoded yet. I also contribute calibration and test code to the group&rsquo;s repository.</li>
-</ol>
-</div></section>
-
-<section id="software"><div class="sh"><p class="eyebrow">What I built</p><h2>The fusion software</h2></div><div class="sb">
-<p>The group&rsquo;s camera-sync code drove up to 8 cameras from one Raspberry&nbsp;Pi. A 16-camera rig needs two Pis, which moves the problem to two machines on separate links, each with its own clock and stream. This software makes them behave as one camera system.</p>
-<svg class="fig" viewBox="-50 0 620 420" role="img" aria-label="Diagram: two Raspberry Pi 5 boards, each with a camera sync board and cameras, send synchronized streams over separate Ethernet or Wi-Fi links through a switch into the fusion software, which produces a live view and timing logs">
-  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3A2418"/></marker></defs>
-  <g font-family="IBM Plex Sans,Arial,sans-serif" text-anchor="middle" fill="#2A1810">
-    <!-- cameras -->
-    <g fill="#C98B5A" fill-opacity=".85"><circle cx="85" cy="34" r="13"/><circle cx="135" cy="34" r="13"/><circle cx="385" cy="34" r="13"/><circle cx="435" cy="34" r="13"/></g>
-    <text x="110" y="68" font-size="12.5" fill="#7A6757">cameras</text>
-    <text x="410" y="68" font-size="12.5" fill="#7A6757">cameras</text>
-    <g stroke="#3A2418" stroke-width="1.6" marker-end="url(#ah)"><line x1="110" y1="76" x2="110" y2="98"/><line x1="410" y1="76" x2="410" y2="98"/></g>
-    <!-- Pis -->
-    <g fill="#fff" stroke="#3A2418" stroke-width="2"><rect x="30" y="100" width="160" height="78" rx="8"/><rect x="330" y="100" width="160" height="78" rx="8"/></g>
-    <text x="110" y="126" font-size="15" font-weight="700">Raspberry Pi 5 &#183; A</text><text x="110" y="148" font-size="12.5">camera sync board</text><text x="110" y="166" font-size="12.5">synchronized capture</text>
-    <text x="410" y="126" font-size="15" font-weight="700">Raspberry Pi 5 &#183; B</text><text x="410" y="148" font-size="12.5">camera sync board</text><text x="410" y="166" font-size="12.5">synchronized capture</text>
-    <!-- links -->
-    <g stroke="#3A2418" stroke-width="1.6" marker-end="url(#ah)"><line x1="110" y1="180" x2="110" y2="208"/><line x1="410" y1="180" x2="410" y2="208"/></g>
-    <text x="102" y="198" font-size="11" text-anchor="end" fill="#7A6757">Ethernet / Wi-Fi link A</text><text x="418" y="198" font-size="11" text-anchor="start" fill="#7A6757">Ethernet / Wi-Fi link B</text>
-    <!-- switch -->
-    <rect x="30" y="210" width="460" height="34" rx="8" fill="#EFE4D6" stroke="#3A2418" stroke-width="1.5"/><text x="260" y="232" font-size="14" font-weight="600">Ethernet switch / Wi-Fi</text>
-    <line x1="260" y1="246" x2="260" y2="272" stroke="#3A2418" stroke-width="1.6" marker-end="url(#ah)"/>
-    <!-- fusion -->
-    <rect x="70" y="274" width="380" height="64" rx="10" fill="#3A2418"/>
-    <text x="260" y="302" font-size="17" font-weight="700" fill="#fff">Fusion software</text>
-    <text x="260" y="324" font-size="12.5" fill="#EBD9C4">merges both Pis into one capture with frame-level sync</text>
-    <g stroke="#3A2418" stroke-width="1.6" marker-end="url(#ah)"><line x1="170" y1="340" x2="140" y2="368"/><line x1="350" y1="340" x2="380" y2="368"/></g>
-    <!-- outputs -->
-    <g fill="#fff" stroke="#E0392F" stroke-width="2"><rect x="30" y="370" width="220" height="40" rx="8"/><rect x="270" y="370" width="220" height="40" rx="8"/></g>
-    <text x="140" y="395" font-size="13.5" font-weight="600">live view, per-camera status</text><text x="380" y="395" font-size="13.5" font-weight="600">capture logs for timing</text>
-  </g>
-</svg>
-<div class="pts">
-<div><b>What it does</b>Takes the synchronized capture from each Pi over its own link (Ethernet, or Wi-Fi in some tests) and fuses the two into one capture, so a frame from one Pi can be compared with the matching frame from the other.</div>
-<div><b>What the live view reports</b>Per camera: frame rate (about 30.5&nbsp;fps in the recording), frame count, synchronization offset in microseconds, timeouts and restarts. These are the numbers pose estimation depends on.</div>
-</div>
-</div></section>
-
-<section id="results"><div class="sh"><p class="eyebrow">Measurements</p><h2>How long a frame takes to reach the screen</h2></div><div class="sb">
-<div class="gl"><h3>Mean delay, sensor to screen</h3><p class="s">One bar per network setup I measured.</p><div class="row"><span>Ethernet, each Pi<small>Config 1</small></span><div class="tr"><i class="" style="width:28.3%"></i></div><b>56.6&nbsp;ms</b></div><div class="row"><span>Wi-Fi hotspot<small>Config 2</small></span><div class="tr"><i class="" style="width:87.5%"></i></div><b>175&nbsp;ms</b></div><div class="row"><span>Pi B by cable, 2.4&nbsp;GHz<small>Config 3</small></span><div class="tr"><i class="" style="width:83.0%"></i></div><b>166&nbsp;ms</b></div><div class="row"><span>Pi B by cable, 5&nbsp;GHz<small>Config 3</small></span><div class="tr"><i class="" style="width:41.5%"></i></div><b>83&nbsp;ms</b></div><div class="row"><span>5&nbsp;GHz + new viewer<small>replay, fixed 135</small></span><div class="tr"><i class="rp" style="width:67.5%"></i></div><b>135&nbsp;ms</b></div>
-<p class="cap" style="margin-top:16px">Measured bars: mean over the first 15,893 frames of a logged run. The hatched bar is the replay&rsquo;s fixed screen delay, a setting rather than a mean: it trades a higher flat delay for no spikes, and is not a live result.</p></div>
-<div class="late"><p><b>Latest, Dec 11:</b> a laptop-viewer change tested on a replay and a test stream, not yet live on the rig. A fixed 135&nbsp;ms screen delay removes the spikes.</p><a class="btn" href="#sl-7" data-open="7">Open the slide</a></div>
-</div></section>
+<section class="glance" aria-label="At a glance"><div><b>16</b><span>cameras on a spherical rig, 80&deg;&times;65&deg; each</span></div><div><b>99.95%</b><span>simulated coverage at 2&nbsp;m</span></div><div><b>56.6<small> ms</small></b><span>mean sensor-to-screen delay, Ethernet</span></div><div><b>83<small> ms</small></b><span>same, over one 5&nbsp;GHz Wi-Fi hop</span></div></section>
 
 <section id="slides"><div class="sh"><p class="eyebrow">Slides</p><h2>Measuring the rig, slide by slide</h2></div><div class="sb">
-<p>The slides I made for the group, in order. <span class="tg m">measured</span> numbers come from a logged run on the rig; <span class="tg h">replay + test stream</span> numbers do not come from a live run. Click a slide to enlarge it.</p>
+<p class="sin"><span class="tg m">measured</span> slides come from a logged run on the rig; <span class="tg h">replay + test stream</span> does not. Click a slide to enlarge.</p>
 <div class="slides">
 <figure class="sl" id="sl-0"><a href="../assets/img/drone-slides/s00-software.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s00-software.png" width="1600" height="900" alt="Slide: the fusion software, with the data path from Pi B and Pi A to the laptop and four components marked as measured on the rig or built but not run on it" loading="lazy"></a><figcaption><span class="no">00</span><span class="tg o">overview</span><b>The fusion software.</b> What runs where: the data path from the two Pis to the laptop, and which parts are measured on the rig versus built but not yet run on it.</figcaption></figure>
 <figure class="sl" id="sl-1"><a href="../assets/img/drone-slides/s01-config1-ethernet.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s01-config1-ethernet.png" width="871" height="539" alt="Slide: live fusion delay over Ethernet, with the total delay over time, a range per component and the camera A minus B capture offset" loading="lazy"></a><figcaption><span class="no">01</span><span class="tg m">measured</span><b>Config 1, Ethernet.</b> Each Pi on its own Ethernet link. Mean delay from sensor to screen 56.6&nbsp;ms, max 202&nbsp;ms; the capture offset between the two Pis averages 24&nbsp;&micro;s.</figcaption></figure>
@@ -287,34 +229,10 @@ footer a{color:var(--muted)}footer a:hover{color:var(--acc)}
 <figure class="sl" id="sl-6"><a href="../assets/img/drone-slides/s10-fpv-radio-link.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s10-fpv-radio-link.png" width="960" height="540" alt="Slide: FPV radio link results, with packet size over time and the time a thumbnail and a full frame would take to send" loading="lazy"></a><figcaption><span class="no">06</span><span class="tg m">measured</span><b>FPV radio link.</b> A 57,600-baud radio link from Pi&nbsp;A delivered 7 of 7 test thumbnails with no CRC failures. A full 2560&times;400 frame would take 3.7 to 4.4&nbsp;s; end-to-end delay is not measured yet.</figcaption></figure>
 <figure class="sl" id="sl-7"><a href="../assets/img/drone-slides/s11-config3-5ghz-viewer.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s11-config3-5ghz-viewer.png" width="1999" height="1125" alt="Slide: Config 3 on 5 GHz with a flat screen delay, showing delay before and after the viewer change, how a gap is filled, what causes the spikes, and fill accuracy on a test stream" loading="lazy"></a><figcaption><span class="no">07</span> <span class="new">Latest</span><span class="tg h">replay + test stream</span><b>Flat screen delay, gaps filled on time.</b> A laptop-viewer change, tested by replaying the 12-08 log and on a test stream; not running live on the rig yet. A fixed 135&nbsp;ms screen delay removes the screen spikes (up to 390&nbsp;ms before) and the camera A&ndash;B difference (32 to 0&nbsp;ms), filling 0.9% and 0.2% of frames.</figcaption></figure>
 </div>
-<p class="cap" style="margin-top:18px">Delay = camera + network + decode. Config 1: each Pi on its own Ethernet link. Config 2: each Pi on a Wi-Fi hotspot. Config 3: Pi&nbsp;B to Pi&nbsp;A by cable, Pi&nbsp;A to the laptop by one Wi-Fi hop. Measured slides except the last use the first 15,893 frames of a logged run (about 265&nbsp;s at 30&nbsp;fps).</p>
+<p class="cap" style="margin-top:18px">Delay = camera + network + decode. Config 1: Ethernet. Config 2: Wi-Fi hotspot. Config 3: Pi&nbsp;B to Pi&nbsp;A by cable, Pi&nbsp;A to the laptop by one Wi-Fi hop.</p>
 </div></section>
 
-<section id="geometry"><div class="sh"><p class="eyebrow">Analysis</p><h2>Propeller size versus camera standoff</h2></div><div class="sb">
-<p>Three cameras on a wall plane, each 80&deg;&nbsp;&times;&nbsp;65&deg;, so at depth <i>z</i> a camera sees a window 2<i>z</i>&middot;tan&nbsp;40&deg; wide and 2<i>z</i>&middot;tan&nbsp;32.5&deg; tall. The propeller is a disc of diameter <i>D</i> centered on the triangle centroid. Assumes an equilateral triangle, parallel optical axes and a disc parallel to the wall.</p>
-<svg class="fig" style="max-width:420px" viewBox="0 0 320 230" role="img" aria-label="Side view: three cameras on a wall, their fields of view widening to a propeller disc at standoff z">
-        <rect x="18" y="20" width="10" height="190" fill="#3A2418"/>
-        <g stroke="#C98B5A" stroke-width="1.5" fill="#C98B5A" fill-opacity=".10">
-          <polygon points="28,70 290,10 290,130"/>
-          <polygon points="28,115 290,55 290,175"/>
-          <polygon points="28,160 290,100 290,220"/>
-        </g>
-        <g fill="#E0392F"><circle cx="28" cy="70" r="5"/><circle cx="28" cy="115" r="5"/><circle cx="28" cy="160" r="5"/></g>
-        <ellipse cx="190" cy="115" rx="7" ry="42" fill="#2A1810" fill-opacity=".85"/>
-        <g font-family="IBM Plex Sans,Arial,sans-serif" font-size="12" fill="#2A1810">
-          <text x="38" y="204">wall, 3 cameras</text>
-          <text x="196" y="68">propeller, &#216; <tspan font-style="italic">D</tspan></text>
-          <line x1="28" y1="224" x2="190" y2="224" stroke="#2A1810" stroke-width="1.2"/>
-          <text x="104" y="219" text-anchor="middle" font-style="italic">z</text>
-        </g>
-      </svg>
-<div class="pts" style="grid-template-columns:1fr">
-<div><b>Visible propeller area</b>About <span class="eq">0.367&middot;D&sup2;/z&sup2;</span> of the view. At 18&nbsp;in that is 11.3% for a 10&nbsp;in propeller and 4.1% for 6&nbsp;in; at 24&nbsp;in it is 6.4% and 2.3%.</div>
-<div><b>All three cameras see the whole propeller</b>Once <span class="eq">z &ge; (0.866s + D)/1.274</span>, with <i>s</i> the triangle side. For a 10&nbsp;in propeller the largest triangle needs about 24&nbsp;in of standoff and the smallest about 10&nbsp;in.</div>
-<div><b>Why shrink the propellers</b>Each inch of diameter costs 0.785&nbsp;in of standoff. 10&nbsp;in to 6&nbsp;in saves 3.1&nbsp;in and cuts visible area by 64%.</div>
-</div>
-<p class="cap" style="margin-top:14px">Schematic, not to scale.</p>
-</div></section>
+<section class="cta" id="paper"><p class="eyebrow">Short paper</p><h2>The full write-up, in a few pages</h2><p>The rig, the fusion software, the measurements and the propeller geometry, written out with the numbers behind each slide. Research in progress, not peer reviewed.</p><a class="btn" href="brown-drone-paper.html">Read the short paper &#8599;</a></section>
 <footer><span>LEMS, Brown University &middot; research in progress</span><span>Written by <a href="../index.html">Orville Rockwell Jr.</a> &middot; <a href="../index.html#research">all research</a></span></footer>
 </div></main>
 <script>(function(){var b=document.querySelector('.bar');function f(){b&&b.classList.toggle('sc',scrollY>40)}addEventListener('scroll',f,{passive:true});f()})();</script>

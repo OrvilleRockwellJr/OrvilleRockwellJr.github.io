@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Vision Research for Drones: short paper</title>
+<meta name="description" content="Short write-up of the 16-camera rig, the two-Raspberry-Pi synchronized capture software and delay measurements at Brown's LEMS group. Research in progress.">
+<meta name="author" content="Orville Rockwell Jr.">
+<meta name="theme-color" content="#140C09">
+<link rel="canonical" href="https://orvillerockwelljr.com/notes/brown-drone-paper.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140C09;--panel:#1a110d;--line:#2f221b;--txt:#D9CBBD;--hi:#FFF8F0;--acc:#F25A4F;--muted:#9D8E80;--sans:"Space Grotesk",sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.7 var(--body)}
+a{color:#F2837A;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:46rem;margin:0 auto;padding:26px 22px;font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.top a{color:#fff;text-decoration:none;opacity:.85}.top a:hover{opacity:1}
+main{max-width:46rem;margin:0 auto;padding:0 22px 40px}
+.kick{font:600 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#F2B1AA;margin:34px 0 0}
+h1{font:500 clamp(2.2rem,6vw,3.6rem)/1.04 var(--sans);letter-spacing:-.035em;color:var(--hi);margin:12px 0 0}
+.by{font:13px var(--mono);color:var(--muted);margin:18px 0 0}
+.abs{margin:28px 0 0;padding:18px 22px;border-left:3px solid var(--acc);background:var(--panel);border-radius:0 12px 12px 0;font-size:16px}
+.abs b{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#F2837A;display:block;margin-bottom:6px}
+h2{font:600 1.45rem/1.2 var(--sans);color:var(--hi);margin:46px 0 0;letter-spacing:-.015em}
+h2 span{font:500 13px var(--mono);color:var(--acc);margin-right:10px}
+p{margin:12px 0 0}
+table{width:100%;border-collapse:collapse;margin:18px 0 0;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right;white-space:nowrap;font-family:var(--mono);color:var(--hi)}
+.cap{font:12.5px/1.55 var(--mono);color:var(--muted);margin-top:10px}
+.eq{font:.9em var(--mono);color:var(--hi);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+ul{padding-left:1.2rem;margin:12px 0 0}li{margin:6px 0}
+.fig{display:block;width:100%;max-width:560px;margin:20px 0 0;background:#F3EEE7;border-radius:14px;padding:8px}
+footer{max-width:46rem;margin:30px auto 0;padding:22px 22px 60px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:12.5px var(--mono);color:var(--muted)}
+footer a{color:var(--muted)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="brown-live-fusion.html">&larr; Back to the slides</a><a href="../index.html">Orville Rockwell Jr.</a></div>
+<main>
+<p class="kick">Short paper &middot; research in progress &middot; Dec 11, 2026</p>
+<h1>Synchronized multi-camera capture for drone vision</h1>
+<p class="by">Orville Rockwell Jr. &middot; LEMS, Brown University (Prof. Benjamin Kimia&rsquo;s group) &middot; not peer reviewed</p>
+<div class="abs"><b>Summary</b>A 16-camera rig for drone vision needs two Raspberry&nbsp;Pi&nbsp;5s, so frames must be synchronized across two machines on separate network links. I built fusion software that merges the two streams into one capture and measured the sensor-to-screen delay on three network setups. Ethernet gave a mean delay of 56.6&nbsp;ms; one 5&nbsp;GHz Wi-Fi hop gave 83&nbsp;ms. The capture offset between the Pis stayed in the tens of microseconds in every setup. A delay-smoothing viewer is built and tested on a replay only.</div>
+
+<h2><span>1</span>Problem and rig</h2>
+<p>On a fast-moving drone, motion blur and low texture starve any single camera of features. The approach is to integrate many synchronized views with inertial cues, so timing offsets between cameras and errors in the calibrated geometry turn directly into pose error. The rig is 16 cameras on a spherical frame in rings of 1-4-6-4-1, each with an 80&deg;&nbsp;&times;&nbsp;65&deg; field of view, chosen because it was easier to design and to analyze for blind spots. Three teams share the work: mechanical (the frame), electrical (capture hardware, Raspberry Pi 5 compute, wired links) and software (calibration, feature tracking, pose).</p>
+<p>Coverage was computed by projecting camera positions and angles from the CAD frame onto 650,000 test points on the upper hemisphere. Coverage is the share of points seen by at least one camera, stereo by two or more. These are simulated numbers from the group&rsquo;s Team A study, not flight results.</p>
+<table><tr><th>Distance</th><th>Design</th><th class="n">Coverage</th><th class="n">Stereo</th></tr>
+<tr><td rowspan="3">2&nbsp;m</td><td>Sphere, no props</td><td class="n">99.95%</td><td class="n">54.3%</td></tr><tr><td>Sphere + arms + props</td><td class="n">99.95%</td><td class="n">50.2%</td></tr><tr><td>Integrated airframe</td><td class="n">99.89%</td><td class="n">51.0%</td></tr>
+<tr><td rowspan="3">1&nbsp;m</td><td>Sphere, no props</td><td class="n">99.51%</td><td class="n">41.3%</td></tr><tr><td>Sphere + arms + props</td><td class="n">99.50%</td><td class="n">37.5%</td></tr><tr><td>Integrated airframe</td><td class="n">98.68%</td><td class="n">36.3%</td></tr>
+<tr><td rowspan="3">0.5&nbsp;m</td><td>Sphere, no props</td><td class="n">96.04%</td><td class="n">20.7%</td></tr><tr><td>Sphere + arms + props</td><td class="n">95.58%</td><td class="n">17.9%</td></tr><tr><td>Integrated airframe</td><td class="n">91.89%</td><td class="n">17.1%</td></tr></table>
+<p>Against 70&deg;&times;55&deg; cameras, the 80&deg;&times;65&deg; lens saw far more of a 12-inch checkerboard at 2&nbsp;m, and propellers filled a smaller share of each view. Placing propellers between the middle and second rings obstructs least.</p>
+
+<h2><span>2</span>Fusion software</h2>
+<p>The group&rsquo;s camera-sync code drove up to 8 cameras from one Raspberry&nbsp;Pi. A 16-camera rig needs two Pis, which moves the problem to two machines on separate links, each with its own clock and stream. The software takes the synchronized capture from each Pi (Ethernet, or Wi-Fi in some tests) and fuses the two into one capture with frame-level time synchronization. The live view reports per camera frame rate (about 30.5&nbsp;fps in the recording), frame count, synchronization offset in microseconds, timeouts and restarts. It was written with Claude, an AI coding assistant; I ran and checked the tests on the rig. It is tested at small scale (one camera and one sync board per Pi); extending to 16 cameras is the next step.</p>
+
+<h2><span>3</span>Delay measurements</h2>
+<p>Delay is camera + network + decode time, from sensor capture to the browser drawing the frame. Each row uses the first 15,893 frames of a logged run (about 265&nbsp;s at 30&nbsp;fps), except the last, which is a replay.</p>
+<table><tr><th>Setup</th><th class="n">Mean</th><th class="n">Max</th><th>Notes</th></tr>
+<tr><td>Config 1: each Pi on Ethernet</td><td class="n">56.6&nbsp;ms</td><td class="n">202&nbsp;ms</td><td>Pi-to-Pi offset averages 24&nbsp;&micro;s</td></tr>
+<tr><td>Config 2: each Pi on a phone hotspot</td><td class="n">175&nbsp;ms</td><td class="n">2.9&nbsp;s</td><td>58% of frames above 84&nbsp;ms; a second run averaged 179&nbsp;ms</td></tr>
+<tr><td>Config 3, 2.4&nbsp;GHz: Pi&nbsp;B to Pi&nbsp;A by cable, one Wi-Fi hop</td><td class="n">166&nbsp;ms</td><td class="n">595&nbsp;ms</td><td>multi-second stalls gone</td></tr>
+<tr><td>Config 3, 5&nbsp;GHz (channel 149, power save off)</td><td class="n">83&nbsp;ms</td><td class="n">390&nbsp;ms</td><td>Wi-Fi part fell from 82 to 12&nbsp;ms</td></tr>
+<tr><td>5&nbsp;GHz + new viewer (replay of the 12-08 log)</td><td class="n">135&nbsp;ms fixed</td><td class="n">&mdash;</td><td>a setting, not a mean; not live</td></tr></table>
+<p>Wi-Fi was about 3 times higher than Ethernet on average and about 10 times higher at the 95th percentile (60 to 628&nbsp;ms), and nearly all the added delay was network time. Camera sync was unchanged: the offset between the Pis stayed in the tens of microseconds in every setup.</p>
+
+<h2><span>4</span>Viewer, model and radio link</h2>
+<p><b style="color:var(--hi)">Delay-smoothing viewer and model (built, not yet run on the rig).</b> A laptop viewer holds every frame to the same age and replaces a frame more than 200&nbsp;ms late with the last frame, moved and zoomed. A model trained on six recorded runs predicts delay spikes. In the replay, a fixed 135&nbsp;ms screen delay removes the screen spikes (up to 390&nbsp;ms before) and the camera A&ndash;B difference (32 to 0&nbsp;ms), filling 0.9% and 0.2% of frames. On 5&nbsp;GHz the model&rsquo;s warning for a frame at 200&nbsp;ms or more is weak (AUC 0.65), so these remain hypotheses until a live run.</p>
+<p><b style="color:var(--hi)">FPV radio link.</b> A 57,600-baud link from Pi&nbsp;A to the laptop delivered 7 of 7 test thumbnails with no CRC failures. At 5.5&nbsp;KB/s a full 2560&times;400 frame would take 3.7 to 4.4&nbsp;s, and end-to-end delay is not measured yet, so live video over it is still to do.</p>
+
+<h2><span>5</span>Propeller size versus camera standoff</h2>
+<p>Take three cameras on a wall plane, each 80&deg;&nbsp;&times;&nbsp;65&deg;, and a propeller disc of diameter <i>D</i> centered on the triangle centroid (equilateral triangle, parallel optical axes, disc parallel to the wall). The visible propeller area is about <span class="eq">0.367&middot;D&sup2;/z&sup2;</span> of the view: at 18&nbsp;in, 11.3% for a 10&nbsp;in propeller and 4.1% for 6&nbsp;in. All three cameras see the whole propeller once <span class="eq">z &ge; (0.866s + D)/1.274</span>, with <i>s</i> the triangle side; for a 10&nbsp;in propeller the largest triangle needs about 24&nbsp;in of standoff and the smallest about 10&nbsp;in. Each inch of diameter costs 0.785&nbsp;in of standoff, so 10&nbsp;in to 6&nbsp;in saves 3.1&nbsp;in and cuts visible area by 64%.</p>
+
+<h2><span>6</span>Status</h2>
+<ul><li>Next: run the viewer on the rig in single-change spike tests, then extend the rig to 16 cameras across the two Pis.</li><li>Not done: the optical LED latency check is not decoded yet; the fusion software has not been run at 16 cameras.</li><li>Delay numbers are from one rig and one logged run per setup.</li></ul>
+</main>
+<footer><span>LEMS, Brown University &middot; research in progress</span><span><a href="brown-live-fusion.html#slides">Slides</a> &middot; <a href="../index.html#research">all research</a></span></footer>
+</body>
+</html>
