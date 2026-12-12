@@ -301,3 +301,29 @@ body.modern .badge{transition:transform .25s,background .25s}body.modern .badge:
 body.modern .hero .down svg{animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){body.modern .hero-in>*,body.modern .cutout,body.modern .hero .down svg{animation:none}}
+
+/* ======== v10: minimal pass ======== */
+body.modern .mast .hero:has(.cutout)::before{display:none}
+body.modern .hero-in::before{display:none}
+body.modern .hero-in{max-width:min(46rem,58vw)}
+body.modern .lede{margin:26px 0 0;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.6;color:#B9C9E2;font-weight:400}
+body.modern .watch{margin-top:34px;font-size:1rem}
+body.modern .hero .copy{font-size:10px;opacity:.6;letter-spacing:.14em}
+body.modern .hero .social a{opacity:.55;font-size:10.5px}
+body.modern .hero .social a:hover{opacity:1}
+body.modern .hero .down{width:auto;height:auto;right:clamp(20px,3vw,40px);bottom:22px;background:none;border-radius:0;opacity:.55}
+body.modern .hero .down:hover{background:none;opacity:1}
+body.modern .hero .down svg{width:16px;height:16px;stroke-width:1.4;animation:none}
+body.modern section.intro{display:block;max-width:46rem;padding:56px 0 0}
+body.modern .intro .bio{margin-top:22px}
+body.modern .intro .links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:26px 0 0;font-size:13px;font-family:var(--mono);letter-spacing:.03em}
+body.modern .intro .links a{padding:0 0 2px;border-radius:0;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.22);color:#D5E2F6;font-weight:400}
+body.modern .intro .links a:hover{transform:none;background:none;border-bottom-color:#fff;color:#fff}
+body.modern .intro .links a:first-child,body.modern .intro .links a[href*="Orville_Rockwell_CV"]{background:none;border-color:rgba(255,255,255,.22);color:#D5E2F6;font-weight:400}
+@media (max-width:860px){body.modern .hero-in{max-width:none}body.modern .lede{margin-top:18px}}
+body.modern .hero .copy{display:none}
+body.modern .hero .social{right:auto;top:auto;transform:none;left:clamp(20px,3vw,40px);bottom:26px;flex-direction:row;gap:26px}
+body.modern .hero .social a{transform:none;opacity:.6;font-size:10.5px}
+body.modern .hero .down{right:auto;left:50%;margin-left:-8px;bottom:22px}
+@media (max-width:860px){body.modern .lede{font-size:.95rem}}
+body.modern .hero .social,body.modern .hero .social a{writing-mode:horizontal-tb;text-orientation:mixed}
