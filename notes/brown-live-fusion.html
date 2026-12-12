@@ -201,7 +201,7 @@ html,body{height:100%;overflow:hidden}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn.ghost{background:rgba(20,12,9,.45);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.45);color:#fff}
 .btn.ghost:hover{border-color:#fff}
-.btn{padding:13px 24px;font-size:13.5px}
+.btn{padding:10px 20px;font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border-width:1px;box-shadow:none}
 button.h2r{background:none;border:0;text-align:left;cursor:pointer;font:inherit}
 .gl4{position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.14);background:rgba(20,12,9,.55);backdrop-filter:blur(8px)}
 .gl4 .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -209,7 +209,6 @@ button.h2r{background:none;border:0;text-align:left;cursor:pointer;font:inherit}
 .gl4 div+div{border-left:1px solid rgba(255,255,255,.14)}
 .gl4 b{font:500 1.35rem var(--sans);color:var(--hi)}.gl4 b small{font-size:.6em;color:#F2837A;margin-left:3px}
 .gl4 span{font:11.5px var(--mono);color:#CDBFB1}
-.hero{padding-bottom:calc(clamp(28px,5vh,56px) + 58px)}
 .mod{position:fixed;inset:0;z-index:60;background:rgba(10,6,4,.97);backdrop-filter:blur(8px);display:flex;flex-direction:column;padding:14px clamp(14px,3vw,36px) 16px}
 .mod[hidden]{display:none}
 .mh{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;flex:none}
@@ -242,19 +241,18 @@ button.h2r{background:none;border:0;text-align:left;cursor:pointer;font:inherit}
 .ro b{font:700 1.3rem var(--sans);color:var(--hi)}.ro small{font-size:.75rem;color:#F2837A}.ro span{font-size:12.5px;color:var(--muted)}
 .mn{flex:none;font-size:13px;color:var(--muted)}.mn b{color:var(--hi)}
 .vt{position:absolute;right:12px;top:10px;z-index:2;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(20,12,9,.72);border:1px solid rgba(240,227,211,.25);border-radius:99px;padding:5px 12px;pointer-events:none}
-@media(max-width:900px){.gl4 .wrap{grid-template-columns:1fr 1fr}.gl4 div{padding:6px 12px}.gl4 div:nth-child(3){border-left:0}.gl4 b{font-size:1.05rem}.gl4 span{font-size:10.5px}.hero{padding-bottom:calc(24px + 96px)}.ro{grid-template-columns:1fr}.ro div{padding:4px 12px}.ro div+div{border-left:0;border-top:1px solid var(--line)}.cp{font-size:13px}.btn{padding:11px 18px}}
+@media(max-width:900px){.gl4 .wrap{grid-template-columns:1fr 1fr}.gl4 div{padding:6px 12px}.gl4 div:nth-child(3){border-left:0}.gl4 b{font-size:1.05rem}.gl4 span{font-size:10.5px}.hero{padding-bottom:40px}.ro{grid-template-columns:1fr}.ro div{padding:4px 12px}.ro div+div{border-left:0;border-top:1px solid var(--line)}.cp{font-size:13px}.btn{padding:10px 16px}}
 </style>
 </head>
 <body id="top">
-<div class="bar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#E0392F" stroke-width="1.5"/><g fill="#E0392F"><circle cx="13" cy="5" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="13" cy="21" r="2"/></g></svg>Drone vision</a><nav aria-label="Sections"><a href="#rec" data-m="vm">Recording</a><a href="#slides" data-m="sm">Slides</a><a href="brown-drone-paper.html">Short paper</a></nav></div></div>
+<div class="bar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#E0392F" stroke-width="1.5"/><g fill="#E0392F"><circle cx="13" cy="5" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="13" cy="21" r="2"/></g></svg>Drone vision</a><nav aria-label="Sections"><a href="#slides" data-m="sm">Slides</a><a href="brown-drone-paper.html">Short paper</a></nav></div></div>
 <header class="hero"><div class="hwrap">
  <div><p class="kick">Research project &middot; LEMS, Brown University</p>
  <h1>Computer Vision Research for Drones</h1>
  <p class="lede">Synchronized multi-camera sensing for drones: a 16-camera rig and the software that fuses it. Prof.&nbsp;Benjamin&nbsp;Kimia&rsquo;s group.</p>
- <div class="acts"><button class="btn" type="button" data-m="vm">&#9654; Watch the recording</button><button class="btn ghost" type="button" data-m="sm">Slides (8)</button><a class="btn ghost" href="brown-drone-paper.html">Short paper &#8599;</a></div></div>
+ <div class="acts"><button class="btn" type="button" data-m="vm">&#9654; Watch the recording</button></div></div>
  <button class="h2r" type="button" data-m="sm"><span class="dt">[DECEMBER 11, 2026]</span><p>Config 3, 5&nbsp;GHz: a flat 135&nbsp;ms screen delay removes the delay spikes in a replay test.</p><b>OPEN THE SLIDES <i aria-hidden="true">&#8599;</i></b></button>
 </div>
-<div class="gl4"><div class="wrap"><div><b>16</b><span>cameras, 80&deg;&times;65&deg; each</span></div><div><b>99.95%</b><span>simulated coverage at 2&nbsp;m</span></div><div><b>56.6<small>ms</small></b><span>mean delay, Ethernet</span></div><div><b>83<small>ms</small></b><span>mean delay, one 5&nbsp;GHz Wi-Fi hop</span></div></div></div>
 </header>
 
 <div class="mod" id="vm" role="dialog" aria-modal="true" aria-label="Screen recording" hidden>
