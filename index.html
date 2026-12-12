@@ -319,7 +319,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
 <style>html{scroll-behavior:smooth}a:focus-visible,button:focus-visible{outline:2px solid #1F4E8C;outline-offset:3px;border-radius:3px}.entry .more a b{border-bottom:2px solid currentColor}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
 <script>/* wake the free-tier demo server so the demo pages open fast */window.addEventListener("load",function(){setTimeout(function(){try{fetch("https://urirock-closed-loop-demo.hf.space/app/api/alignment/summary",{mode:"no-cors"})}catch(e){}},1500)})</script>
 <style>.thumb.live::after{content:"Live demo";position:absolute;top:.5rem;left:.5rem;background:#14305A;color:#fff;font:600 .68rem/1 "IBM Plex Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .55rem;border-radius:999px;box-shadow:0 2px 8px rgba(11,30,60,.25)}.entry .thumb img{transition:transform .25s ease,box-shadow .25s ease}.entry .thumb:hover img{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,30,60,.18)}@media(prefers-reduced-motion:reduce){.entry .thumb img{transition:none}.entry .thumb:hover img{transform:none}}</style>
-<link rel="stylesheet" href="assets/modern.css?v=6">
+<link rel="stylesheet" href="assets/modern.css?v=8">
 </head>
 <body class="modern">
 <a class="skip" href="#main">Skip to content</a>
@@ -544,16 +544,41 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
 
 </svg>
 <div class="page">
-  <nav class="top" aria-label="Sections">
+<nav class="top" aria-label="Sections">
     <a href="#research">Research</a>
     <a href="#projects">Projects</a>
     <a href="about.html">About</a>
   </nav>
 
     <header class="hero" id="main">
-      <img class="cutout" src="assets/img/cutout.webp?v=1" alt="Orville Rockwell Jr." width="440" height="550" fetchpriority="high">
-      <div>
+      <span class="brand">O. Rockwell Jr.</span>
+      <a class="topmail" href="mailto:Rockwell.o@northeastern.edu">Rockwell.o@northeastern.edu</a>
+      <img class="cutout" src="assets/img/cutout.webp?v=2" alt="Orville Rockwell Jr." width="1760" height="2200" fetchpriority="high">
+      <div class="hero-in">
+        <p class="eyebrow">Applied AI &middot; Northeastern &middot; Brown LEMS</p>
         <h1>Orville<br>Rockwell Jr.</h1>
+        <div class="badges">
+          <div class="badge"><b>16</b><span>cameras on the<br>Brown drone rig</span></div>
+          <div class="badge"><b>5&times;20</b><span>targets &times; seeds,<br>closed-loop study</span></div>
+        </div>
+        <a class="watch" href="cv/Orville_Rockwell_CV.pdf?v=20261113a" target="_blank" rel="noopener"><i></i>View CV</a>
+      </div>
+      <nav class="social" aria-label="Profiles">
+        <a href="https://github.com/OrvilleRockwellJr" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/orville-rockwell-jr-92806528a" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://orcid.org/0009-0008-2864-4912" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://openreview.net/profile?id=~Orville_Rockwell_Jr.1" target="_blank" rel="noopener">OpenReview</a>
+      </nav>
+      <p class="copy">&copy; 2026 Orville Rockwell Jr.<br>Providence, Rhode Island</p>
+      <a class="down" href="#intro" aria-label="Scroll to content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6l6 6 6-6"/></svg></a>
+    </header>
+</div>
+</div>
+<div class="page">
+  <main>
+
+    <section id="intro" class="intro">
+      <div class="intro-l">
         <p class="role">Master's student in Applied Artificial Intelligence, Northeastern University<br>Research contributor, LEMS, Brown University</p>
         <div class="focus" role="img" aria-label="Computer vision, generative modeling and machine learning for computational biology and autonomous systems">
           <span class="chip c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg>Computer Vision</span>
@@ -568,6 +593,8 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
         <div class="bio">
           <p>Welcome! I'm a Master's student in Applied Artificial Intelligence at Northeastern University. Before this, I received my B.S. in Information Technology from Purdue University Global. I am currently applying to <strong>PhD programs for Fall 2027</strong>.</p>
         </div>
+      </div>
+      <div class="intro-r">
         <p class="links">
           <a href="mailto:Rockwell.o@northeastern.edu">Email</a>
           <a href="cv/Orville_Rockwell_CV.pdf?v=20261113a" target="_blank" rel="noopener">CV</a>
@@ -577,11 +604,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;back
           <a href="https://openreview.net/profile?id=~Orville_Rockwell_Jr.1" target="_blank" rel="noopener">OpenReview</a>
         </p>
       </div>
-    </header>
-</div>
-</div>
-<div class="page">
-  <main>
+    </section>
 
     <ul class="stats" aria-label="Highlights">
       <li style="--c:#1F4E8C"><b>16</b><span>cameras on the Brown drone rig; fusion software for two Raspberry&nbsp;Pi&nbsp;5s, tested at small scale</span></li>

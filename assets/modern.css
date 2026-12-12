@@ -220,3 +220,69 @@ body.modern .stats{margin-top:14px}
   body.modern .mast .hero:has(.cutout)>div{order:1}
   body.modern .cutout{order:2;margin:14px 0 0 auto;height:280px}
 }
+
+/* ======== full-screen hero (reference layout): edge to edge, big cutout bleeding off, minimal left column ======== */
+body.modern{overflow-x:clip}
+body.modern .mast .hero:has(.cutout){
+  display:flex;align-items:center;width:100vw;margin:0 0 0 calc(50% - 50vw);height:100svh;min-height:600px;max-height:1080px;
+  padding:90px clamp(24px,12vw,200px) 70px;border-radius:0;border:0;box-shadow:none;
+  background:linear-gradient(115deg,#14305A 0%,#12294F 55%,#0F2547 100%)}
+body.modern .mast .hero:has(.cutout)::before{
+  opacity:.5;-webkit-mask-image:radial-gradient(32% 45% at 6% 12%,#000,transparent 80%);mask-image:radial-gradient(32% 45% at 6% 12%,#000,transparent 80%)}
+body.modern .mast .hero:has(.cutout)::after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+  width:min(78vh,52vw);aspect-ratio:1;right:3vw;bottom:-16vh;
+  background:radial-gradient(circle at 40% 30%,rgba(62,123,208,.55),rgba(62,123,208,.22) 55%,rgba(217,86,138,.22) 100%);box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+body.modern .mast .hero:has(.cutout)>.hero-in{max-width:34rem;position:relative;z-index:3}
+body.modern .cutout{right:-2vw;bottom:0;height:min(104%,1000px);filter:drop-shadow(-24px 14px 40px rgba(2,8,20,.5))}
+body.modern .hero-in .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9FB8DC;margin:0 0 18px}
+body.modern .mast .hero:has(.cutout) h1{font-size:clamp(2.8rem,6.6vw,6rem);line-height:.95;letter-spacing:-.05em;font-weight:700;margin:0}
+body.modern .badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+body.modern .badge{display:flex;align-items:center;gap:14px;padding:12px 18px 12px 14px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.modern .badge b{font-size:2rem;font-weight:600;letter-spacing:-.04em;line-height:1;color:#fff}
+body.modern .badge span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.45;color:#B7C8E3}
+body.modern .watch{display:inline-flex;align-items:center;gap:16px;margin-top:38px;color:#fff;text-decoration:none;font-size:1.1rem;font-weight:500}
+body.modern .watch i{display:block;width:44px;height:1.5px;background:#fff;transition:width .3s}
+body.modern .watch:hover i{width:72px}
+body.modern .hero .brand{position:absolute;left:clamp(20px,3vw,40px);top:26px;z-index:4;font-size:1.35rem;font-weight:700;letter-spacing:-.03em;color:#fff}
+body.modern .hero .topmail{position:absolute;left:clamp(190px,17vw,300px);top:32px;z-index:4;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:#B7C8E3;text-decoration:none}
+body.modern .hero .social{position:absolute;right:clamp(16px,2.2vw,34px);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:22px;
+  writing-mode:vertical-rl;padding:0;background:none;border:0;box-shadow:none;position:absolute;left:auto;max-width:none;overflow:visible}
+body.modern .hero .social a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none;opacity:.8;transform:rotate(180deg);padding:0}
+body.modern .hero .social a:hover{opacity:1;color:#fff;background:none}
+body.modern .hero .copy{position:absolute;left:clamp(20px,3vw,40px);bottom:24px;z-index:4;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;line-height:1.7;color:#9FB8DC}
+body.modern .hero .down{position:absolute;right:0;bottom:0;z-index:4;width:64px;height:64px;display:grid;place-items:center;background:rgba(7,15,30,.85);border-radius:6px 0 0 0;transition:background .2s}
+body.modern .hero .down:hover{background:#3E7BD0}
+body.modern .hero .down svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* intro row under the hero */
+body.modern section.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px;padding:56px 0 0;align-items:start}
+body.modern .intro .role{font-family:var(--mono);font-size:12.5px;line-height:1.75;color:#9FB2CE;margin:0}
+body.modern .intro .focus{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:16px}
+body.modern .intro .chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 9px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:12.5px;font-weight:500;color:#EAF1FC}
+body.modern .intro .chip svg{width:16px;height:16px}
+body.modern .intro .join{font-family:var(--mono);font-size:12px;color:#8EA2BF;font-style:normal}
+body.modern .intro .bio{font-size:1.05rem;line-height:1.65;color:#C5D2E6;margin-top:18px;max-width:40rem}
+body.modern .intro .bio strong{color:#fff;font-weight:600;background:linear-gradient(transparent 66%,rgba(217,86,138,.5) 66%)}
+body.modern .intro .links{display:flex;flex-wrap:wrap;gap:8px;margin:0;font-size:13px}
+body.modern .intro .links a{display:inline-flex;padding:8px 15px;border-radius:999px;text-decoration:none;color:#E8F0FC;background:var(--glass);border:1px solid var(--line);transition:transform .2s,background .2s}
+body.modern .intro .links a:hover{transform:translateY(-2px);background:var(--glass-2)}
+body.modern .intro .links a:first-child{background:#fff;color:#0F2547;border-color:#fff;font-weight:600}
+body.modern .intro .links a[href*="Orville_Rockwell_CV"]{background:linear-gradient(100deg,#3E7BD0,#1AA3AA);border-color:transparent;color:#fff;font-weight:600}
+body.modern .stats{margin-top:30px}
+@media (max-width:860px){
+  body.modern section.intro{grid-template-columns:1fr;padding-top:36px}
+  body.modern .mast .hero:has(.cutout){display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;height:auto;min-height:0;max-height:none;padding:96px 22px 0}
+  body.modern .mast .hero:has(.cutout)>.hero-in{order:1;max-width:none}
+  body.modern .mast .hero:has(.cutout) h1{font-size:clamp(2.6rem,13vw,4rem)}
+  body.modern .cutout{position:relative;order:2;right:auto;bottom:auto;height:380px;width:auto;margin:18px -22px 0 auto;max-width:none}
+  body.modern .hero .topmail,body.modern .hero .social,body.modern .hero .copy,body.modern .hero .down{display:none}
+  body.modern .mast .hero:has(.cutout)::after{width:90vw;right:-20vw;bottom:-10vw}
+}
+@media (max-width:860px){
+  body.modern .hero .brand{display:none}
+  body.modern .badges{gap:8px;margin-top:22px}
+  body.modern .badge{padding:9px 12px 9px 10px;gap:9px}
+  body.modern .badge b{font-size:1.5rem}
+  body.modern .badge span{font-size:9.5px}
+  body.modern .watch{margin-top:22px}
+}
