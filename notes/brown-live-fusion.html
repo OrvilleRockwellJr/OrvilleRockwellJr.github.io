@@ -396,19 +396,42 @@ section::before{display:none}
  .gl .row .tr{grid-column:1/-1;order:3}
  .pill .pt{white-space:normal}
 }
+
+/* v13: cinematic hero */
+.hero2{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 clamp(36px,7vh,84px);
+ background:linear-gradient(180deg,rgba(20,12,9,.55) 0%,rgba(20,12,9,.25) 35%,rgba(20,12,9,.88) 100%),linear-gradient(90deg,rgba(20,12,9,.7),rgba(20,12,9,.1) 60%),url(../assets/img/brown-pis-full.jpg) center 40%/cover no-repeat,var(--bg)}
+.hero2::after{display:none}
+.hwrap{width:100%;max-width:78rem;margin:0 auto;padding:0 max(22px,4vw);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:clamp(24px,5vw,80px);align-items:end}
+.hero2 h1{font-weight:500;font-size:clamp(2.5rem,6vw,5.4rem);line-height:1.0;letter-spacing:-.035em;margin:14px 0 0;max-width:15ch}
+.hero2 .kick{font-size:12.5px;color:#F2B1AA;margin:0}
+.hero2 .lede{font-size:clamp(1rem,1.4vw,1.15rem);max-width:34rem;margin-top:22px;color:#E3D6C8}
+.h2r{display:block;text-decoration:none;color:var(--hi);padding-bottom:8px}
+.h2r .dt{font:500 14px var(--mono);letter-spacing:.06em;color:#CDBFB1}
+.h2r p{font:400 clamp(1.05rem,1.7vw,1.45rem)/1.3 var(--sans);margin:18px 0 0;color:#fff}
+.h2r b{display:inline-flex;gap:28px;margin-top:26px;font:500 13px var(--mono);letter-spacing:.08em;color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:6px}
+.h2r:hover b{border-bottom-color:#fff}.h2r i{font-style:normal}
+.bar{position:fixed;left:0;right:0;top:0;transition:background .25s}
+.bar .wrap{background:none;border:0;backdrop-filter:none;margin-top:0;height:84px;max-width:78rem;padding:0 max(22px,4vw);border-radius:0}
+.bar nav{font-size:13px;letter-spacing:.1em;text-transform:uppercase;gap:10px}
+.bar nav a{color:#fff;padding:8px 12px;border-radius:0;opacity:.85}
+.bar nav a:hover,.bar nav a.on{background:none;color:#fff;opacity:1;box-shadow:inset 0 -1px 0 #fff}
+.brand small{display:none}
+.bar.sc{background:rgba(20,12,9,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar.sc .wrap{height:60px}
+.recwrap{padding-top:56px;scroll-margin-top:70px}
+.recwrap .vgrid{margin-top:0}
+.recwrap .stats{margin-top:12px!important}
+@media(max-width:900px){.hwrap{grid-template-columns:1fr}.hero2 h1{max-width:none}.h2r{padding-top:6px}.bar nav{font-size:11.5px}}
 </style>
 </head>
 <body id="top">
 <div class="prog" aria-hidden="true"><i></i></div>
 <div class="bar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#E0392F" stroke-width="1.5"/><g fill="#E0392F"><circle cx="13" cy="5" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="13" cy="21" r="2"/></g></svg>GPS-denied nav<small>16-cam rig</small></a><nav aria-label="Sections"><a href="#new">Latest</a><a href="#problem">Problem</a><a href="#teams">Teams</a><a href="#rig">Rig</a><a href="#part">My part</a><a href="#software">Software</a><a href="#slides">Slides</a><a href="#geometry">Geometry</a></nav></div></div>
-<header class="hero"><div class="wrap">
-    <div class="hgrid"><div>
-  <a class="pill" href="#new"><span class="dot"></span><em>Latest &middot; Dec 11</em><span class="pt">Config 3, 5&nbsp;GHz: a flat 135&nbsp;ms screen delay removes the spikes (replay test)</span><i aria-hidden="true">&rarr;</i></a>
-  <p class="kick">Research project &middot; LEMS, Brown University</p>
-  <h1>GPS-Denied Visual Navigation for Drones</h1>
-  <p class="lede">Localizing a drone without GPS by fusing synchronized camera views with inertial cues. Prof.&nbsp;Benjamin&nbsp;Kimia's group.</p>
-  </div><svg class="rig" viewBox="0 0 300 300" role="img" aria-label="The 16-camera rig as rings of 1, 4, 6, 4 and 1 cameras"><circle cx="150" cy="150" r="118" fill="none" stroke="#F25A4F" stroke-opacity=".18" stroke-dasharray="3 6"/><circle class="cm" style="--i:0" cx="150" cy="40" r="7"/><ellipse cx="150" cy="95" rx="84" ry="18" fill="none" stroke="#F25A4F" stroke-opacity=".25"/><circle class="cm" style="--i:1" cx="230" cy="100" r="5.5" opacity="1"/><circle class="cm" style="--i:2" cx="125" cy="113" r="5.5" opacity="1"/><circle class="cm" style="--i:3" cx="70" cy="90" r="4" opacity="0.55"/><circle class="cm" style="--i:4" cx="175" cy="77" r="4" opacity="0.55"/><ellipse cx="150" cy="150" rx="119" ry="26" fill="none" stroke="#F25A4F" stroke-opacity=".25"/><circle class="cm" style="--i:5" cx="269" cy="150" r="4" opacity="0.55"/><circle class="cm" style="--i:6" cx="210" cy="173" r="5.5" opacity="1"/><circle class="cm" style="--i:7" cx="91" cy="173" r="5.5" opacity="1"/><circle class="cm" style="--i:8" cx="31" cy="150" r="5.5" opacity="1"/><circle class="cm" style="--i:9" cx="90" cy="127" r="4" opacity="0.55"/><circle class="cm" style="--i:10" cx="210" cy="127" r="4" opacity="0.55"/><ellipse cx="150" cy="205" rx="84" ry="18" fill="none" stroke="#F25A4F" stroke-opacity=".25"/><circle class="cm" style="--i:11" cx="230" cy="210" r="5.5" opacity="1"/><circle class="cm" style="--i:12" cx="125" cy="223" r="5.5" opacity="1"/><circle class="cm" style="--i:13" cx="70" cy="200" r="4" opacity="0.55"/><circle class="cm" style="--i:14" cx="175" cy="187" r="4" opacity="0.55"/><circle class="cm" style="--i:15" cx="150" cy="260" r="7"/><text x="150" y="292" font-size="11" text-anchor="middle" fill="#A39688" font-family="JetBrains Mono,monospace" letter-spacing="2">1 &#183; 4 &#183; 6 &#183; 4 &#183; 1</text></svg></div>
-  <div class="vgrid">
+<header class="hero hero2"><div class="hwrap"><div class="h2l"><p class="kick">Research project &middot; LEMS, Brown University</p><h1>GPS-Denied Visual Navigation for Drones</h1><p class="lede">Localizing a drone without GPS by fusing synchronized camera views with inertial cues. Prof.&nbsp;Benjamin&nbsp;Kimia&rsquo;s group.</p></div><a class="h2r" href="#rec"><span class="dt">[DECEMBER 11, 2026]</span><p>Config 3, 5&nbsp;GHz: a flat 135&nbsp;ms screen delay removes the delay spikes in a replay test.</p><b>WATCH &amp; READ MORE <i aria-hidden="true">&#8599;</i></b></a></div></header>
+
+
+<main><div class="wrap">
+<div id="rec" class="recwrap"><div class="vgrid">
   <div class="vid"><span class="vtag">Screen recording &middot; 25&nbsp;s &middot; no sound</span>
     <video controls autoplay muted loop playsinline preload="auto" poster="../assets/video/brown-live-fusion-tight.jpg">
       <source src="../assets/video/brown-live-fusion-tight.mp4" type="video/mp4">
@@ -427,10 +450,7 @@ section::before{display:none}
     <div><b>3 teams</b><span>mech, elec, software</span></div>
   </div>
 
-</div></header>
-
-
-<main><div class="wrap">
+</div>
   <div class="note"><p><b>Read this first:</b> the browser shows each stream with its own network delay, so on-screen frames are not frame-locked. Timing comes from the capture logs.</p><details><summary>About this recording</summary><p>Screen recording, 25 seconds, no sound: the live fusion view. Two Raspberry Pi 5s, each on its own network link (Ethernet or Wi-Fi), stream synchronized capture into one page; each camera&rsquo;s status line shows frame rate, frame count and the synchronization offset between the two.</p></details></div>
 
   <div class="lead" id="new">
