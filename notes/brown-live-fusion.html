@@ -193,106 +193,122 @@ section.glance{display:grid;grid-template-columns:repeat(4,1fr);margin:44px 0 0;
 .rec{padding-top:56px}
 footer{margin-top:110px}
 @media(max-width:900px){section.glance{grid-template-columns:1fr 1fr}.glance div:nth-child(3){padding-left:0;border-left:0}.glance div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* v15: single-screen page with full-screen overlays */
+html,body{height:100%;overflow:hidden}
+.hero{min-height:100svh;height:100svh;padding-bottom:clamp(28px,5vh,56px);position:relative}
+.hwrap{align-items:end}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn.ghost{background:rgba(20,12,9,.45);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.45);color:#fff}
+.btn.ghost:hover{border-color:#fff}
+.btn{padding:13px 24px;font-size:13.5px}
+button.h2r{background:none;border:0;text-align:left;cursor:pointer;font:inherit}
+.gl4{position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.14);background:rgba(20,12,9,.55);backdrop-filter:blur(8px)}
+.gl4 .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.gl4 div{padding:12px 18px;display:flex;flex-direction:column;gap:2px}
+.gl4 div+div{border-left:1px solid rgba(255,255,255,.14)}
+.gl4 b{font:500 1.35rem var(--sans);color:var(--hi)}.gl4 b small{font-size:.6em;color:#F2837A;margin-left:3px}
+.gl4 span{font:11.5px var(--mono);color:#CDBFB1}
+.hero{padding-bottom:calc(clamp(28px,5vh,56px) + 58px)}
+.mod{position:fixed;inset:0;z-index:60;background:rgba(10,6,4,.97);backdrop-filter:blur(8px);display:flex;flex-direction:column;padding:14px clamp(14px,3vw,36px) 16px}
+.mod[hidden]{display:none}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;flex:none}
+.mh h2{font:600 1rem var(--sans);color:var(--hi);margin:0;letter-spacing:0}
+.mh h2 span{font:500 12px var(--mono);color:var(--muted);margin-left:10px;letter-spacing:.08em;text-transform:uppercase}
+.mx{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(33,21,16,.9);color:var(--hi);font:500 22px var(--sans);cursor:pointer;display:grid;place-items:center}
+.mx:hover{border-color:var(--acc)}
+.mb{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.stage video,.stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;background:#000}
+.stage img{background:#fff;cursor:zoom-in}
+.stage video{width:100%;height:100%}
+.nv{position:absolute;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(33,21,16,.88);color:var(--hi);font:500 22px var(--sans);cursor:pointer;display:grid;place-items:center;z-index:2}
+.nv:hover:not([disabled]){border-color:var(--acc)}.nv[disabled]{opacity:.3;cursor:default}
+.nv.p{left:6px}.nv.n{right:6px}
+.cp{flex:none;font-size:14.5px;line-height:1.45;color:var(--txt);max-height:5.6em;overflow:auto}
+.cp b{color:var(--hi)}
+.cp .no{font:12px var(--mono);color:var(--acc);margin-right:8px}
+.cp .tg{margin-right:8px}
+.cp .new{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:rgba(242,90,79,.18);color:#FFB3AC;border:1px solid #7a3a34;margin-right:8px}
+.rl{flex:none;display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.rl button{flex:0 0 auto;width:clamp(70px,9vw,118px);position:relative;border:2px solid var(--line);border-radius:7px;padding:0;background:#fff;cursor:pointer;overflow:hidden;opacity:.55}
+.rl button:hover{opacity:1}
+.rl button.on{opacity:1;border-color:var(--acc)}
+.rl img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left}
+.rl i{position:absolute;left:3px;top:3px;font:600 10px var(--mono);background:rgba(18,13,10,.88);color:#fff;border-radius:4px;padding:1px 5px}
+.ro{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ro div{padding:8px 16px;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.ro div+div{border-left:1px solid var(--line)}
+.ro b{font:700 1.3rem var(--sans);color:var(--hi)}.ro small{font-size:.75rem;color:#F2837A}.ro span{font-size:12.5px;color:var(--muted)}
+.mn{flex:none;font-size:13px;color:var(--muted)}.mn b{color:var(--hi)}
+.vt{position:absolute;right:12px;top:10px;z-index:2;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(20,12,9,.72);border:1px solid rgba(240,227,211,.25);border-radius:99px;padding:5px 12px;pointer-events:none}
+@media(max-width:900px){.gl4 .wrap{grid-template-columns:1fr 1fr}.gl4 div{padding:6px 12px}.gl4 div:nth-child(3){border-left:0}.gl4 b{font-size:1.05rem}.gl4 span{font-size:10.5px}.hero{padding-bottom:calc(24px + 96px)}.ro{grid-template-columns:1fr}.ro div{padding:4px 12px}.ro div+div{border-left:0;border-top:1px solid var(--line)}.cp{font-size:13px}.btn{padding:11px 18px}}
 </style>
 </head>
 <body id="top">
-<div class="prog" aria-hidden="true"><i></i></div>
-<div class="bar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#E0392F" stroke-width="1.5"/><g fill="#E0392F"><circle cx="13" cy="5" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="13" cy="21" r="2"/></g></svg>Drone vision</a><nav aria-label="Sections"><a href="#rec">Recording</a><a href="#slides">Slides</a><a href="brown-drone-paper.html">Short paper</a></nav></div></div>
+<div class="bar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#E0392F" stroke-width="1.5"/><g fill="#E0392F"><circle cx="13" cy="5" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="13" cy="21" r="2"/></g></svg>Drone vision</a><nav aria-label="Sections"><a href="#rec" data-m="vm">Recording</a><a href="#slides" data-m="sm">Slides</a><a href="brown-drone-paper.html">Short paper</a></nav></div></div>
 <header class="hero"><div class="hwrap">
  <div><p class="kick">Research project &middot; LEMS, Brown University</p>
  <h1>Computer Vision Research for Drones</h1>
- <p class="lede">Synchronized multi-camera sensing for drones: a 16-camera rig and the software that fuses it. Prof.&nbsp;Benjamin&nbsp;Kimia&rsquo;s group.</p></div>
- <a class="h2r" href="#rec"><span class="dt">[DECEMBER 11, 2026]</span><p>Config 3, 5&nbsp;GHz: a flat 135&nbsp;ms screen delay removes the delay spikes in a replay test.</p><b>WATCH &amp; READ MORE <i aria-hidden="true">&#8599;</i></b></a>
-</div></header>
-<main><div class="wrap">
-<section class="rec" id="rec"><div class="vid"><span class="vtag">Screen recording &middot; 25&nbsp;s &middot; no sound</span>
-<video controls autoplay muted loop playsinline preload="auto" poster="../assets/video/brown-live-fusion-tight.jpg">
+ <p class="lede">Synchronized multi-camera sensing for drones: a 16-camera rig and the software that fuses it. Prof.&nbsp;Benjamin&nbsp;Kimia&rsquo;s group.</p>
+ <div class="acts"><button class="btn" type="button" data-m="vm">&#9654; Watch the recording</button><button class="btn ghost" type="button" data-m="sm">Slides (8)</button><a class="btn ghost" href="brown-drone-paper.html">Short paper &#8599;</a></div></div>
+ <button class="h2r" type="button" data-m="sm"><span class="dt">[DECEMBER 11, 2026]</span><p>Config 3, 5&nbsp;GHz: a flat 135&nbsp;ms screen delay removes the delay spikes in a replay test.</p><b>OPEN THE SLIDES <i aria-hidden="true">&#8599;</i></b></button>
+</div>
+<div class="gl4"><div class="wrap"><div><b>16</b><span>cameras, 80&deg;&times;65&deg; each</span></div><div><b>99.95%</b><span>simulated coverage at 2&nbsp;m</span></div><div><b>56.6<small>ms</small></b><span>mean delay, Ethernet</span></div><div><b>83<small>ms</small></b><span>mean delay, one 5&nbsp;GHz Wi-Fi hop</span></div></div></div>
+</header>
+
+<div class="mod" id="vm" role="dialog" aria-modal="true" aria-label="Screen recording" hidden>
+ <div class="mh"><h2>Screen recording<span>25 s &middot; no sound</span></h2><button class="mx" type="button" aria-label="Close">&times;</button></div>
+ <div class="mb"><div class="stage"><video controls muted loop playsinline preload="none" poster="../assets/video/brown-live-fusion-tight.jpg">
       <source src="../assets/video/brown-live-fusion-tight.mp4" type="video/mp4">
       Your browser cannot play this video. <a href="../assets/video/brown-live-fusion.mp4">Download it</a>.
-    </video>
+    </video></div>
+ <div class="ro"><div><b>30.5<small> fps</small></b><span>frame rate, both streams</span></div><div><b>0 / &minus;1<small> &micro;s</small></b><span>offset between the two Pis</span></div><div><b>0</b><span>camera timeouts</span></div></div>
+ <p class="mn"><b>Note:</b> the browser shows each stream with its own network delay, so on-screen frames are not frame-locked; timing comes from the capture logs.</p></div>
 </div>
-<div class="readout" aria-label="Readings from the recording"><div><b>30.5<small> fps</small></b><span>frame rate, both streams</span></div><div><b>0 / &minus;1<small> &micro;s</small></b><span>offset between the two Pis</span></div><div><b>0</b><span>camera timeouts</span></div></div>
-<div class="note"><p><b>Read this first:</b> the browser shows each stream with its own network delay, so on-screen frames are not frame-locked. Timing comes from the capture logs.</p><details><summary>About this recording</summary><p>The live fusion view: two Raspberry Pi 5s, each on its own network link (Ethernet or Wi-Fi), stream synchronized capture into one page; each camera&rsquo;s status line shows frame rate, frame count and the synchronization offset between the two.</p></details></div>
-</section>
 
-<section class="glance" aria-label="At a glance"><div><b>16</b><span>cameras on a spherical rig, 80&deg;&times;65&deg; each</span></div><div><b>99.95%</b><span>simulated coverage at 2&nbsp;m</span></div><div><b>56.6<small> ms</small></b><span>mean sensor-to-screen delay, Ethernet</span></div><div><b>83<small> ms</small></b><span>same, over one 5&nbsp;GHz Wi-Fi hop</span></div></section>
-
-<section id="slides"><div class="sh"><p class="eyebrow">Slides</p><h2>Measuring the rig, slide by slide</h2></div><div class="sb">
-<p class="sin"><span class="tg m">measured</span> slides come from a logged run on the rig; <span class="tg h">replay + test stream</span> does not. Click a slide to enlarge.</p>
-<div class="slides">
-<figure class="sl" id="sl-0"><a href="../assets/img/drone-slides/s00-software.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s00-software.png" width="1600" height="900" alt="Slide: the fusion software, with the data path from Pi B and Pi A to the laptop and four components marked as measured on the rig or built but not run on it" loading="lazy"></a><figcaption><span class="no">00</span><span class="tg o">overview</span><b>The fusion software.</b> What runs where: the data path from the two Pis to the laptop, and which parts are measured on the rig versus built but not yet run on it.</figcaption></figure>
-<figure class="sl" id="sl-1"><a href="../assets/img/drone-slides/s01-config1-ethernet.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s01-config1-ethernet.png" width="871" height="539" alt="Slide: live fusion delay over Ethernet, with the total delay over time, a range per component and the camera A minus B capture offset" loading="lazy"></a><figcaption><span class="no">01</span><span class="tg m">measured</span><b>Config 1, Ethernet.</b> Each Pi on its own Ethernet link. Mean delay from sensor to screen 56.6&nbsp;ms, max 202&nbsp;ms; the capture offset between the two Pis averages 24&nbsp;&micro;s.</figcaption></figure>
-<figure class="sl" id="sl-2"><a href="../assets/img/drone-slides/s02-config2-wifi.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s02-config2-wifi.png" width="871" height="539" alt="Slide: live fusion delay over a Wi-Fi hotspot, with long bursts in the total delay and most of the added delay coming from the network" loading="lazy"></a><figcaption><span class="no">02</span><span class="tg m">measured</span><b>Config 2, Wi-Fi hotspot.</b> Each Pi on a phone hotspot. Mean delay 175&nbsp;ms with bursts up to 2.9&nbsp;s, and 58% of frames above 84&nbsp;ms. Nearly all the added delay is network time.</figcaption></figure>
-<figure class="sl" id="sl-3"><a href="../assets/img/drone-slides/s03-config1-vs-config2.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s03-config1-vs-config2.png" width="871" height="539" alt="Slide: Ethernet and Wi-Fi delay compared by percentile, by component and by camera offset, with a summary table" loading="lazy"></a><figcaption><span class="no">03</span><span class="tg m">measured</span><b>Ethernet versus Wi-Fi.</b> Wi-Fi is about 3 times higher on average and about 10 times higher at the 95th percentile (60 to 628&nbsp;ms). The camera-to-camera offset stays at 24&nbsp;&micro;s.</figcaption></figure>
-<figure class="sl" id="sl-4"><a href="../assets/img/drone-slides/s07-config3-2-4ghz.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s07-config3-2-4ghz.png" width="960" height="540" alt="Slide: Config 3 on 2.4 GHz, with six delay bursts, a comparison across configs and a four-step breakdown of where the delay comes from" loading="lazy"></a><figcaption><span class="no">04</span><span class="tg m">measured</span><b>Config 3, 2.4&nbsp;GHz.</b> Pi&nbsp;B sends to Pi&nbsp;A over the cable and only Pi&nbsp;A uses Wi-Fi. The multi-second stalls are gone: mean 166&nbsp;ms, max 595&nbsp;ms, and most of what remains is the Wi-Fi hop to the laptop.</figcaption></figure>
-<figure class="sl" id="sl-5"><a href="../assets/img/drone-slides/s08-config3-5ghz.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s08-config3-5ghz.png" width="959" height="540" alt="Slide: Config 3 on 5 GHz, with delay over time, a comparison across configs, a four-step breakdown and the next tests" loading="lazy"></a><figcaption><span class="no">05</span><span class="tg m">measured</span><b>Config 3, 5&nbsp;GHz.</b> Hotspot on 5&nbsp;GHz (channel 149, power save off on Pi&nbsp;A): mean delay 166 to 83&nbsp;ms, max 595 to 390&nbsp;ms, and the Wi-Fi part falls from 82 to 12&nbsp;ms.</figcaption></figure>
-<figure class="sl" id="sl-6"><a href="../assets/img/drone-slides/s10-fpv-radio-link.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s10-fpv-radio-link.png" width="960" height="540" alt="Slide: FPV radio link results, with packet size over time and the time a thumbnail and a full frame would take to send" loading="lazy"></a><figcaption><span class="no">06</span><span class="tg m">measured</span><b>FPV radio link.</b> A 57,600-baud radio link from Pi&nbsp;A delivered 7 of 7 test thumbnails with no CRC failures. A full 2560&times;400 frame would take 3.7 to 4.4&nbsp;s; end-to-end delay is not measured yet.</figcaption></figure>
-<figure class="sl" id="sl-7"><a href="../assets/img/drone-slides/s11-config3-5ghz-viewer.png" target="_blank" rel="noopener"><img src="../assets/img/drone-slides/s11-config3-5ghz-viewer.png" width="1999" height="1125" alt="Slide: Config 3 on 5 GHz with a flat screen delay, showing delay before and after the viewer change, how a gap is filled, what causes the spikes, and fill accuracy on a test stream" loading="lazy"></a><figcaption><span class="no">07</span> <span class="new">Latest</span><span class="tg h">replay + test stream</span><b>Flat screen delay, gaps filled on time.</b> A laptop-viewer change, tested by replaying the 12-08 log and on a test stream; not running live on the rig yet. A fixed 135&nbsp;ms screen delay removes the screen spikes (up to 390&nbsp;ms before) and the camera A&ndash;B difference (32 to 0&nbsp;ms), filling 0.9% and 0.2% of frames.</figcaption></figure>
+<div class="mod" id="sm" role="dialog" aria-modal="true" aria-label="Slides" hidden>
+ <div class="mh"><h2>Measuring the rig<span id="sct"></span></h2><button class="mx" type="button" aria-label="Close">&times;</button></div>
+ <div class="mb"><div class="stage"><button class="nv p" type="button" aria-label="Previous slide">&larr;</button><img id="simg" alt=""><button class="nv n" type="button" aria-label="Next slide">&rarr;</button></div>
+ <div class="cp" id="scp" aria-live="polite"></div>
+ <div class="rl" id="srl"></div></div>
 </div>
-<p class="cap" style="margin-top:18px">Delay = camera + network + decode. Config 1: Ethernet. Config 2: Wi-Fi hotspot. Config 3: Pi&nbsp;B to Pi&nbsp;A by cable, Pi&nbsp;A to the laptop by one Wi-Fi hop.</p>
-</div></section>
-
-<section class="cta" id="paper"><p class="eyebrow">Short paper</p><h2>The full write-up, in a few pages</h2><p>The rig, the fusion software, the measurements and the propeller geometry, written out with the numbers behind each slide. Research in progress, not peer reviewed.</p><a class="btn" href="brown-drone-paper.html">Read the short paper &#8599;</a></section>
-<footer><span>LEMS, Brown University &middot; research in progress</span><span>Written by <a href="../index.html">Orville Rockwell Jr.</a> &middot; <a href="../index.html#research">all research</a></span></footer>
-</div></main>
-<script>(function(){var b=document.querySelector('.bar');function f(){b&&b.classList.toggle('sc',scrollY>40)}addEventListener('scroll',f,{passive:true});f()})();</script>
+<div id="sdata" hidden>
+<figure class="sl" id="sl-0"><a href="../assets/img/drone-slides/s00-software.png" target="_blank" rel="noopener"><img data-src="../assets/img/drone-slides/s00-software.png" width="1600" height="900" alt="Slide: the fusion software, with the data path from Pi B and Pi A to the laptop and four components marked as measured on the rig or built but not run on it"></a><figcaption><span class="no">00</span><span class="tg o">overview</span><b>The fusion software.</b> What runs where: the data path from the two Pis to the laptop, and which parts are measured on the rig versus built but not yet run on it.</figcaption></figure>
+<figure class="sl" id="sl-1"><a href="../assets/img/drone-slides/s01-config1-ethernet.png" target="_blank" rel="noopener"><img data-src="../assets/img/drone-slides/s01-config1-ethernet.png" width="871" height="539" alt="Slide: live fusion delay over Ethernet, with the total delay over time, a range per component and the camera A minus B capture offset"></a><figcaption><span class="no">01</span><span class="tg m">measured</span><b>Config 1, Ethernet.</b> Each Pi on its own Ethernet link. Mean delay from sensor to screen 56.6&nbsp;ms, max 202&nbsp;ms; the capture offset between the two Pis averages 24&nbsp;&micro;s.</figcaption></figure>
+<figure class="sl" id="sl-2"><a href="../assets/img/drone-slides/s02-config2-wifi.png" target="_blank" rel="noopener"><img data-src="../assets/img/drone-slides/s02-config2-wifi.png" width="871" height="539" alt="Slide: live fusion delay over a Wi-Fi hotspot, with long bursts in the total delay and most of the added delay coming from the network"></a><figcaption><span class="no">02</span><span class="tg m">measured</span><b>Config 2, Wi-Fi hotspot.</b> Each Pi on a phone hotspot. Mean delay 175&nbsp;ms with bursts up to 2.9&nbsp;s, and 58% of frames above 84&nbsp;ms. Nearly all the added delay is network time.</figcaption></figure>
+<figure class="sl" id="sl-3"><a href="../assets/img/drone-slides/s03-config1-vs-config2.png" target="_blank" rel="noopener"><img data-src="../assets/img/drone-slides/s03-config1-vs-config2.png" width="871" height="539" alt="Slide: Ethernet and Wi-Fi delay compared by percentile, by component and by camera offset, with a summary table"></a><figcaption><span class="no">03</span><span class="tg m">measured</span><b>Ethernet versus Wi-Fi.</b> Wi-Fi is about 3 times higher on average and about 10 times higher at the 95th percentile (60 to 628&nbsp;ms). The camera-to-camera offset stays at 24&nbsp;&micro;s.</figcaption></figure>
+<figure class="sl" id="sl-4"><a href="../assets/img/drone-slides/s07-config3-2-4ghz.png" target="_blank" rel="noopener"><img data-src="../assets/img/drone-slides/s07-config3-2-4ghz.png" width="960" height="540" alt="Slide: Config 3 on 2.4 GHz, with six delay bursts, a comparison across configs and a four-step breakdown of where the delay comes from"></a><figcaption><span class="no">04</span><span class="tg m">measured</span><b>Config 3, 2.4&nbsp;GHz.</b> Pi&nbsp;B sends to Pi&nbsp;A over the cable and only Pi&nbsp;A uses Wi-Fi. The multi-second stalls are gone: mean 166&nbsp;ms, max 595&nbsp;ms, and most of what remains is the Wi-Fi hop to the laptop.</figcaption></figure>
+<figure class="sl" id="sl-5"><a href="../assets/img/drone-slides/s08-config3-5ghz.png" target="_blank" rel="noopener"><img data-src="../assets/img/drone-slides/s08-config3-5ghz.png" width="959" height="540" alt="Slide: Config 3 on 5 GHz, with delay over time, a comparison across configs, a four-step breakdown and the next tests"></a><figcaption><span class="no">05</span><span class="tg m">measured</span><b>Config 3, 5&nbsp;GHz.</b> Hotspot on 5&nbsp;GHz (channel 149, power save off on Pi&nbsp;A): mean delay 166 to 83&nbsp;ms, max 595 to 390&nbsp;ms, and the Wi-Fi part falls from 82 to 12&nbsp;ms.</figcaption></figure>
+<figure class="sl" id="sl-6"><a href="../assets/img/drone-slides/s10-fpv-radio-link.png" target="_blank" rel="noopener"><img data-src="../assets/img/drone-slides/s10-fpv-radio-link.png" width="960" height="540" alt="Slide: FPV radio link results, with packet size over time and the time a thumbnail and a full frame would take to send"></a><figcaption><span class="no">06</span><span class="tg m">measured</span><b>FPV radio link.</b> A 57,600-baud radio link from Pi&nbsp;A delivered 7 of 7 test thumbnails with no CRC failures. A full 2560&times;400 frame would take 3.7 to 4.4&nbsp;s; end-to-end delay is not measured yet.</figcaption></figure>
+<figure class="sl" id="sl-7"><a href="../assets/img/drone-slides/s11-config3-5ghz-viewer.png" target="_blank" rel="noopener"><img data-src="../assets/img/drone-slides/s11-config3-5ghz-viewer.png" width="1999" height="1125" alt="Slide: Config 3 on 5 GHz with a flat screen delay, showing delay before and after the viewer change, how a gap is filled, what causes the spikes, and fill accuracy on a test stream"></a><figcaption><span class="no">07</span> <span class="new">Latest</span><span class="tg h">replay + test stream</span><b>Flat screen delay, gaps filled on time.</b> A laptop-viewer change, tested by replaying the 12-08 log and on a test stream; not running live on the rig yet. A fixed 135&nbsp;ms screen delay removes the screen spikes (up to 390&nbsp;ms before) and the camera A&ndash;B difference (32 to 0&nbsp;ms), filling 0.9% and 0.2% of frames.</figcaption></figure>
+</div>
 <script>
-(function(){try{var l=[].slice.call(document.querySelectorAll('.bar nav a')),s=l.map(function(a){return document.querySelector(a.getAttribute('href'))});
-function f(){var y=window.scrollY+120,i=0;s.forEach(function(e,k){if(e&&e.offsetTop<=y)i=k});l.forEach(function(a,k){a.classList.toggle('on',k===i)})}
-addEventListener('scroll',f,{passive:true});f()}catch(e){}})();
+(function(){
+var body=document.body,cur=null,last=null;
+function openM(id){var m=document.getElementById(id);if(!m)return;last=document.activeElement;if(cur&&cur!==m)closeM(true);m.hidden=false;cur=m;body.style.overflow='hidden';
+ if(id==='vm'){var v=m.querySelector('video');try{v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
+ if(id==='sm'&&!inited)initS();
+ var x=m.querySelector('.mx');x&&x.focus();if(location.hash!=='#'+(id==='vm'?'rec':'slides')){try{history.replaceState(null,'',id==='vm'?'#rec':'#slides')}catch(e){}}}
+function closeM(quiet){if(!cur)return;var v=cur.querySelector('video');if(v)try{v.pause()}catch(e){};cur.hidden=true;cur=null;body.style.overflow='';
+ if(!quiet){try{history.replaceState(null,'',location.pathname)}catch(e){};if(last&&last.focus)try{last.focus()}catch(e){}}}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-m]');if(t){e.preventDefault();openM(t.getAttribute('data-m'));return}
+ if(e.target.closest&&e.target.closest('.mx')){closeM()}});
+var inited=false,figs=[],i=0,img=document.getElementById('simg'),cp=document.getElementById('scp'),rl=document.getElementById('srl'),ct=document.getElementById('sct'),prev=document.querySelector('#sm .nv.p'),next=document.querySelector('#sm .nv.n'),ths=[];
+function initS(){inited=true;figs=[].slice.call(document.querySelectorAll('#sdata figure.sl'));
+ figs.forEach(function(f,k){var im=f.querySelector('img'),b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+k);b.innerHTML='<img alt="" loading="lazy" src="'+im.getAttribute('data-src')+'"><i>0'+k+'</i>';b.onclick=function(){show(k)};rl.appendChild(b);ths.push(b)});
+ prev.onclick=function(){show(i-1)};next.onclick=function(){show(i+1)};
+ img.onclick=function(){window.open(img.src,'_blank','noopener')};
+ show(figs.length-1)}
+function show(n){i=Math.max(0,Math.min(figs.length-1,n));var f=figs[i],im=f.querySelector('img');img.src=im.getAttribute('data-src');img.alt=im.alt;cp.innerHTML=f.querySelector('figcaption').innerHTML;
+ ths.forEach(function(t,k){t.classList.toggle('on',k===i)});var t=ths[i];if(t&&rl.scrollTo)rl.scrollTo({left:t.offsetLeft-rl.clientWidth/2+t.offsetWidth/2,behavior:'smooth'});
+ ct.textContent=(i+1)+' / '+figs.length+(i===figs.length-1?' \u00b7 latest':'');prev.disabled=i===0;next.disabled=i===figs.length-1}
+document.addEventListener('keydown',function(e){if(!cur)return;if(e.key==='Escape'){e.preventDefault();closeM()}else if(cur.id==='sm'){if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1)}
+ if(e.key==='Tab'){var bs=[].slice.call(cur.querySelectorAll('button:not([disabled]),video')),ix=bs.indexOf(document.activeElement);if(bs.length){e.preventDefault();bs[(ix+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()}}});
+var br=document.querySelector('.bar');
+if(location.hash==='#slides')openM('sm');else if(location.hash==='#rec')openM('vm');
+addEventListener('hashchange',function(){if(location.hash==='#slides')openM('sm');else if(location.hash==='#rec')openM('vm')});
+})();
 </script>
-<script>(function(){try{
-var box=document.querySelector('.slides');if(!box)return;
-var figs=[].slice.call(box.querySelectorAll('figure.sl'));if(figs.length<2)return;
-var idx=document.getElementById('sl-index');if(idx)idx.classList.add('off');
-var wrap=document.createElement('div');wrap.className='vwrap';
-var rail=document.createElement('div');rail.className='rail';
-var ths=figs.map(function(f,i){var im=f.querySelector('img');var t=document.createElement('button');t.type='button';t.className='th';t.setAttribute('aria-label','Show slide '+i);
-t.innerHTML='<img alt="" loading="lazy" src="'+im.getAttribute('src')+'"><i>'+(i<10?'0':'')+i+'</i>';t.onclick=function(){show(i,false)};rail.appendChild(t);return t});
-var bar=document.createElement('div');bar.className='vbar';
-bar.innerHTML='<button type="button" class="pv">&larr; Prev</button><span class="ct" aria-live="polite"></span><button type="button" class="nx">Next &rarr;</button>';
-wrap.appendChild(rail);wrap.appendChild(bar);box.parentNode.insertBefore(wrap,box);box.classList.add('vw');
-var pv=bar.querySelector('.pv'),nx=bar.querySelector('.nx'),ct=bar.querySelector('.ct'),cur=-1;
-function show(i,fromHash){i=Math.max(0,Math.min(figs.length-1,i));cur=i;
-figs.forEach(function(f,k){f.classList.toggle('act',k===i)});
-ths.forEach(function(t,k){t.classList.toggle('on',k===i)});
-var t=ths[i];if(t&&rail.scrollTo){rail.scrollTo({left:t.offsetLeft-rail.clientWidth/2+t.offsetWidth/2,behavior:'smooth'})}
-ct.textContent='Slide '+(i<10?'0':'')+i+' \u00b7 '+figs.length+' slides'+(i===figs.length-1?' \u00b7 latest':'');
-pv.disabled=i===0;nx.disabled=i===figs.length-1;
-
-if(fromHash){wrap.scrollIntoView({block:'start'})}}
-pv.onclick=function(){show(cur-1,false)};nx.onclick=function(){show(cur+1,false)};
-document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;var tg=(e.target.tagName||'').toLowerCase();if(tg==='input'||tg==='select'||tg==='textarea')return;
-var r=wrap.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-if(e.key==='ArrowRight'){show(cur+1,false)}else if(e.key==='ArrowLeft'){show(cur-1,false)}});
-var m=/^#sl-(\d+)$/.exec(location.hash);
-window.__slInit=false;show(m?+m[1]:figs.length-1,!!m);window.__slInit=true;
-window.addEventListener('hashchange',function(){var n=/^#sl-(\d+)$/.exec(location.hash);if(n&&+n[1]!==cur)show(+n[1],true)});
-}catch(e){}})();</script>
-<script>(function(){try{
-var bar=document.querySelector('.prog i'),tt=document.createElement('button');tt.type='button';tt.className='totop';tt.setAttribute('aria-label','Back to top');tt.innerHTML='&uarr;';document.body.appendChild(tt);
-tt.onclick=function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-function f(){var h=document.documentElement.scrollHeight-innerHeight,y=window.scrollY;if(bar)bar.style.width=(h>0?Math.min(100,y/h*100):0)+'%';tt.classList.toggle('on',y>900)}
-addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
-var figs=[].slice.call(document.querySelectorAll('.slides figure.sl'));if(!figs.length)return;
-var ov=document.createElement('div');ov.className='lb';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Slide viewer');
-ov.innerHTML='<button type="button" class="lb-x" aria-label="Close">&times;</button><button type="button" class="lb-p" aria-label="Previous slide">&larr;</button><button type="button" class="lb-n" aria-label="Next slide">&rarr;</button><figure><img alt=""><figcaption></figcaption></figure>';
-document.body.appendChild(ov);
-var im=ov.querySelector('img'),cp=ov.querySelector('figcaption'),i=0,last=null;
-function render(){var fg=figs[i],si=fg.querySelector('img'),b=fg.querySelector('figcaption b');im.src=si.getAttribute('src');im.alt=si.alt;cp.textContent=(i<10?'0':'')+i+' \u00b7 '+(b?b.textContent.replace(/\.$/,''):'')+'   ('+(i+1)+' / '+figs.length+')'}
-function open(n){i=n;last=document.activeElement;render();ov.hidden=false;document.body.style.overflow='hidden';ov.querySelector('.lb-x').focus()}
-function close(){if(ov.hidden)return;ov.hidden=true;document.body.style.overflow='';var th=document.querySelectorAll('.rail .th')[i];if(th)th.click();if(last&&last.focus)try{last.focus()}catch(e){}}
-function go(d){i=Math.max(0,Math.min(figs.length-1,i+d));render()}
-ov.querySelector('.lb-x').onclick=close;ov.querySelector('.lb-p').onclick=function(){go(-1)};ov.querySelector('.lb-n').onclick=function(){go(1)};
-ov.addEventListener('click',function(e){if(e.target===ov)close()});
-document.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||!e.target.closest)return;
-var d=e.target.closest('[data-open]');if(d){e.preventDefault();open(+d.getAttribute('data-open'));return}
-var a=e.target.closest('.slides.vw figure.sl > a');if(a){e.preventDefault();open(figs.indexOf(a.parentNode))}});
-document.addEventListener('keydown',function(e){if(ov.hidden)return;
-if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}
-else if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();go(1)}
-else if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();go(-1)}
-else if(e.key==='Tab'){var bs=[].slice.call(ov.querySelectorAll('button')),ix=bs.indexOf(document.activeElement);e.preventDefault();bs[(ix+(e.shiftKey?-1:1)+bs.length)%bs.length].focus()}},true);
-}catch(e){}})();</script>
 </body>
 </html>
