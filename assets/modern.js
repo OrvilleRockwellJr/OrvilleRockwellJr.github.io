@@ -23,3 +23,11 @@
     secs.forEach(function(s){if(s)so.observe(s);});
   }
 })();
+/* hero parallax (desktop pointer only) */
+(function(){
+  var h=document.querySelector('.hero');
+  if(!h||!window.matchMedia||!matchMedia('(hover:hover) and (min-width:861px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  h.addEventListener('mousemove',function(e){var r=h.getBoundingClientRect();
+    h.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));h.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3));});
+  h.addEventListener('mouseleave',function(){h.style.setProperty('--px',0);h.style.setProperty('--py',0);});
+})();

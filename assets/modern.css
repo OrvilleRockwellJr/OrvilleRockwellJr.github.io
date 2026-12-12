@@ -286,3 +286,18 @@ body.modern .stats{margin-top:30px}
   body.modern .badge span{font-size:9.5px}
   body.modern .watch{margin-top:22px}
 }
+
+/* smaller cutout (less upscaling), entrance motion, parallax, decorative rule */
+body.modern .cutout{height:min(88%,880px);right:3vw;transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-8px),0);transition:transform .35s ease-out}
+body.modern .mast .hero:has(.cutout)::after{width:min(68vh,46vw);right:5vw;bottom:-14vh;transform:translate3d(calc(var(--px,0)*10px),calc(var(--py,0)*6px),0);transition:transform .5s ease-out}
+body.modern .hero-in::before{content:"";position:absolute;left:-44px;top:6px;width:1px;height:150px;background:linear-gradient(#fff,transparent);opacity:.55}
+@media (max-width:860px){body.modern .hero-in::before{display:none}body.modern .cutout{height:340px;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes inr{from{opacity:0;transform:translateX(60px)}to{opacity:1}}
+body.modern .hero-in>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+body.modern .hero-in>:nth-child(2){animation-delay:.08s}body.modern .hero-in>:nth-child(3){animation-delay:.18s}body.modern .hero-in>:nth-child(4){animation-delay:.28s}
+body.modern .cutout{animation:inr 1s cubic-bezier(.2,.7,.2,1) .1s both}
+body.modern .badge{transition:transform .25s,background .25s}body.modern .badge:hover{transform:translateY(-3px);background:rgba(255,255,255,.14)}
+body.modern .hero .down svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){body.modern .hero-in>*,body.modern .cutout,body.modern .hero .down svg{animation:none}}
