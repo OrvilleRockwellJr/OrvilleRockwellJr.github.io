@@ -189,3 +189,34 @@ body.modern .pubs li{background:var(--glass);border-radius:12px;padding:10px 14p
 .rv-on .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv-on .rv{opacity:1;transform:none;transition:none}body.modern *{transition:none!important}}
 @media print{body.modern{background:#fff;color:#000}body.modern::before,body.modern .top,body.modern .stats{display:none}body.modern .mast h1{-webkit-text-fill-color:#000;color:#000;background:none}.rv-on .rv{opacity:1!important;transform:none!important}body.modern .entry .sum{display:block}}
+
+/* ---- home hero panel with cutout (index only: header.hero contains .cutout) ---- */
+body.modern .mvg{display:none}
+body.modern .mast .hero:has(.cutout){
+  display:block;position:relative;overflow:hidden;isolation:isolate;margin-top:74px;padding:52px 48px 44px;min-height:470px;
+  border-radius:32px;border:1px solid var(--line);
+  background:
+    radial-gradient(46% 70% at 82% 78%,rgba(62,123,208,.75),transparent 70%),
+    radial-gradient(34% 50% at 96% 18%,rgba(217,86,138,.45),transparent 70%),
+    radial-gradient(40% 60% at 58% 110%,rgba(26,163,170,.40),transparent 70%),
+    linear-gradient(135deg,#14305A 0%,#0F2547 55%,#0B1C38 100%);
+  box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+body.modern .mast .hero:has(.cutout)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(255,255,255,.28) 1.2px,transparent 1.6px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(40% 55% at 92% 8%,#000,transparent 80%);mask-image:radial-gradient(40% 55% at 92% 8%,#000,transparent 80%)}
+body.modern .mast .hero:has(.cutout)>div{position:relative;z-index:2;max-width:35rem}
+body.modern .cutout{position:absolute;right:4%;bottom:0;height:106%;width:auto;max-width:none;z-index:1;
+  filter:drop-shadow(-18px 10px 36px rgba(2,8,20,.55));pointer-events:none;user-select:none}
+body.modern .mast .hero:has(.cutout) h1{font-size:clamp(2.4rem,5.6vw,4.4rem);line-height:.98}
+body.modern .mast .hero:has(.cutout) .bio{max-width:30rem}
+@media (max-width:860px){
+  body.modern .mast .hero:has(.cutout){padding:32px 22px 0;min-height:0;border-radius:26px;margin-top:64px}
+  body.modern .cutout{position:relative;right:auto;display:block;height:300px;margin:6px 0 0 auto;filter:drop-shadow(-10px 6px 24px rgba(2,8,20,.5))}
+  body.modern .mast .hero:has(.cutout)>div{max-width:none}
+}
+body.modern .stats{margin-top:14px}
+@media (max-width:860px){
+  body.modern .mast .hero:has(.cutout){display:flex;flex-direction:column}
+  body.modern .mast .hero:has(.cutout)>div{order:1}
+  body.modern .cutout{order:2;margin:14px 0 0 auto;height:280px}
+}
