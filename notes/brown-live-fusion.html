@@ -209,7 +209,7 @@ footer{border-top:0;margin-top:90px;padding-bottom:60px}
 /* v9: video above the fold */
 .hero .wrap{padding-top:22px}
 .hgrid{grid-template-columns:1fr auto;gap:24px}
-.rig{max-width:150px}
+.rig{max-width:110px}
 .rig text{display:none}
 h1{font-size:clamp(1.9rem,4vw,2.9rem);margin-top:4px}
 .kick{margin-top:6px}
@@ -249,7 +249,7 @@ section::before{-webkit-text-stroke:1px rgba(242,90,79,.3)}
 .eq{border-color:var(--line)}
 a{color:#F2837A}
 @media(max-width:900px){.vgrid{grid-template-columns:1fr}.readout{flex-direction:row}.readout .rt{display:none}.readout div{flex:1}}
-@media(max-width:560px){.readout{flex-direction:column}}
+@media(max-width:560px){.readout{flex-direction:row}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* slides gallery */
@@ -340,6 +340,62 @@ section,.sl,#sl-index{scroll-margin-top:84px}
 @media(max-width:900px){.lead{grid-template-columns:1fr}.lb{padding:56px 12px 16px}.lb-p{top:auto;bottom:14px;left:14px;margin:0}.lb-n{top:auto;bottom:14px;right:14px;margin:0}}
 @media(max-width:560px){.gl .row{grid-template-columns:1fr 3.6rem;row-gap:4px}.gl .row .tr{grid-column:1/-1;order:3}}
 @media(prefers-reduced-motion:reduce){.lead .lab .dot{animation:none}.gl .tr i{animation:none}.totop{transition:none}}
+
+/* v12: cleaner hero, readable latest result, quieter section heads */
+.hero::after{height:1px;background:linear-gradient(90deg,transparent,rgba(242,131,122,.6) 30%,rgba(240,227,211,.5) 70%,transparent)}
+.hero .wrap{padding-top:18px}
+.pill{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:6px 8px 6px 12px;border:1px solid #7a3a34;border-radius:99px;background:rgba(242,90,79,.1);color:var(--hi);text-decoration:none;font:500 13px var(--sans);line-height:1.3}
+.pill em{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:#FFB3AC;white-space:nowrap}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none;animation:ping 2s infinite}
+.pill .pt{color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;flex:none}
+.pill:hover{border-color:var(--acc);background:rgba(242,90,79,.18)}
+.hgrid{margin-top:12px}.hero .lede{margin-top:6px}
+h1{font-size:clamp(1.8rem,3.5vw,2.75rem);white-space:normal}
+.vgrid{grid-template-columns:1fr;gap:0;margin-top:18px}
+.vgrid .vid{position:relative}
+.vtag{position:absolute;right:14px;top:12px;z-index:3;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(20,12,9,.72);backdrop-filter:blur(6px);border:1px solid rgba(240,227,211,.25);border-radius:99px;padding:5px 12px;pointer-events:none}
+video{max-height:calc(100vh - 390px);min-height:240px;width:100%}
+.readout{flex-direction:row;gap:12px;margin-top:12px}
+.readout .rt{display:none}
+.readout div{flex-direction:row;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:4px 12px;padding:12px 16px;border-radius:14px}
+.readout b{font-size:1.5rem}
+.readout span{margin:0;flex:1 1 9rem}
+.stats{margin-top:12px!important;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{border:0;border-radius:0;background:none;padding:14px 18px;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{font-size:1.5rem}
+.stats span{font-size:11.5px}
+.hero{padding-bottom:34px}
+.note{margin:18px 0 0;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:12px;background:var(--panel);font:14.5px/1.55 var(--sans);color:var(--txt)}
+.note p{margin:0}
+.note b{color:var(--hi)}
+.note details{margin-top:8px}
+.note summary{cursor:pointer;color:#F2837A;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.note details p{margin-top:8px;color:var(--muted)}
+.lead{grid-template-columns:1fr;gap:16px;margin-top:22px}
+.nw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:30px;align-content:center;padding:26px}
+.nw>*{grid-column:2}
+.nw .th2{grid-column:1;grid-row:1/6;margin:0;align-self:center;background:#fff}
+.nw .th2 img{height:auto;object-fit:contain}
+.nw h3{font-size:1.55rem}
+.nw p{font-size:16px}
+.gl{padding:26px}
+.gl .row{grid-template-columns:14rem 1fr 5rem;margin-top:14px}
+.gl .tr{height:16px}
+section{padding:84px 0 6px}
+section::before{display:none}
+.eyebrow::before{content:"0" counter(sec) "  /  ";color:var(--muted)}
+.teams li::after{display:none}
+.teams li{padding:20px 22px}
+@media(max-width:900px){
+ .nw{grid-template-columns:1fr}.nw>*,.nw .th2{grid-column:1;grid-row:auto}.nw .th2{margin-bottom:14px}
+ .readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.readout div{flex-direction:column;align-items:flex-start;padding:10px 12px;gap:2px}.readout b{font-size:1.2rem}.readout span{font-size:11px;flex:none}
+ .stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}
+ .gl .row{grid-template-columns:1fr 4.6rem}
+ .gl .row .tr{grid-column:1/-1;order:3}
+ .pill .pt{white-space:normal}
+}
 </style>
 </head>
 <body id="top">
@@ -347,12 +403,13 @@ section,.sl,#sl-index{scroll-margin-top:84px}
 <div class="bar"><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#E0392F" stroke-width="1.5"/><g fill="#E0392F"><circle cx="13" cy="5" r="2"/><circle cx="6" cy="10" r="2"/><circle cx="20" cy="10" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="13" cy="21" r="2"/></g></svg>GPS-denied nav<small>16-cam rig</small></a><nav aria-label="Sections"><a href="#new">Latest</a><a href="#problem">Problem</a><a href="#teams">Teams</a><a href="#rig">Rig</a><a href="#part">My part</a><a href="#software">Software</a><a href="#slides">Slides</a><a href="#geometry">Geometry</a></nav></div></div>
 <header class="hero"><div class="wrap">
     <div class="hgrid"><div>
-  <p class="kick">Research project &middot; LEMS, Brown University &middot; updated Dec 11, 2026</p>
+  <a class="pill" href="#new"><span class="dot"></span><em>Latest &middot; Dec 11</em><span class="pt">Config 3, 5&nbsp;GHz: a flat 135&nbsp;ms screen delay removes the spikes (replay test)</span><i aria-hidden="true">&rarr;</i></a>
+  <p class="kick">Research project &middot; LEMS, Brown University</p>
   <h1>GPS-Denied Visual Navigation for Drones</h1>
   <p class="lede">Localizing a drone without GPS by fusing synchronized camera views with inertial cues. Prof.&nbsp;Benjamin&nbsp;Kimia's group.</p>
   </div><svg class="rig" viewBox="0 0 300 300" role="img" aria-label="The 16-camera rig as rings of 1, 4, 6, 4 and 1 cameras"><circle cx="150" cy="150" r="118" fill="none" stroke="#F25A4F" stroke-opacity=".18" stroke-dasharray="3 6"/><circle class="cm" style="--i:0" cx="150" cy="40" r="7"/><ellipse cx="150" cy="95" rx="84" ry="18" fill="none" stroke="#F25A4F" stroke-opacity=".25"/><circle class="cm" style="--i:1" cx="230" cy="100" r="5.5" opacity="1"/><circle class="cm" style="--i:2" cx="125" cy="113" r="5.5" opacity="1"/><circle class="cm" style="--i:3" cx="70" cy="90" r="4" opacity="0.55"/><circle class="cm" style="--i:4" cx="175" cy="77" r="4" opacity="0.55"/><ellipse cx="150" cy="150" rx="119" ry="26" fill="none" stroke="#F25A4F" stroke-opacity=".25"/><circle class="cm" style="--i:5" cx="269" cy="150" r="4" opacity="0.55"/><circle class="cm" style="--i:6" cx="210" cy="173" r="5.5" opacity="1"/><circle class="cm" style="--i:7" cx="91" cy="173" r="5.5" opacity="1"/><circle class="cm" style="--i:8" cx="31" cy="150" r="5.5" opacity="1"/><circle class="cm" style="--i:9" cx="90" cy="127" r="4" opacity="0.55"/><circle class="cm" style="--i:10" cx="210" cy="127" r="4" opacity="0.55"/><ellipse cx="150" cy="205" rx="84" ry="18" fill="none" stroke="#F25A4F" stroke-opacity=".25"/><circle class="cm" style="--i:11" cx="230" cy="210" r="5.5" opacity="1"/><circle class="cm" style="--i:12" cx="125" cy="223" r="5.5" opacity="1"/><circle class="cm" style="--i:13" cx="70" cy="200" r="4" opacity="0.55"/><circle class="cm" style="--i:14" cx="175" cy="187" r="4" opacity="0.55"/><circle class="cm" style="--i:15" cx="150" cy="260" r="7"/><text x="150" y="292" font-size="11" text-anchor="middle" fill="#A39688" font-family="JetBrains Mono,monospace" letter-spacing="2">1 &#183; 4 &#183; 6 &#183; 4 &#183; 1</text></svg></div>
   <div class="vgrid">
-  <div class="vid">
+  <div class="vid"><span class="vtag">Screen recording &middot; 25&nbsp;s &middot; no sound</span>
     <video controls autoplay muted loop playsinline preload="auto" poster="../assets/video/brown-live-fusion-tight.jpg">
       <source src="../assets/video/brown-live-fusion-tight.mp4" type="video/mp4">
       Your browser cannot play this video. <a href="../assets/video/brown-live-fusion.mp4">Download it</a>.
@@ -374,7 +431,7 @@ section,.sl,#sl-index{scroll-margin-top:84px}
 
 
 <main><div class="wrap">
-  <p class="cap" style="margin-top:16px">Screen recording, 25 seconds, no sound: the live fusion view. Two Raspberry Pi 5s, each on its own network link (Ethernet or Wi-Fi), stream synchronized capture into one page; each camera's status line shows frame rate, frame count and the synchronization offset between the two. The browser shows each stream with its own network delay, so on-screen frames are not frame-locked; timing comes from the capture logs.</p>
+  <div class="note"><p><b>Read this first:</b> the browser shows each stream with its own network delay, so on-screen frames are not frame-locked. Timing comes from the capture logs.</p><details><summary>About this recording</summary><p>Screen recording, 25 seconds, no sound: the live fusion view. Two Raspberry Pi 5s, each on its own network link (Ethernet or Wi-Fi), stream synchronized capture into one page; each camera&rsquo;s status line shows frame rate, frame count and the synchronization offset between the two.</p></details></div>
 
   <div class="lead" id="new">
     <article class="nw"><p class="lab"><span class="dot"></span>Latest &middot; Dec 11, 2026</p>
@@ -413,8 +470,8 @@ section,.sl,#sl-index{scroll-margin-top:84px}
           <circle cx="160" cy="173" r="86" fill="#F0E3D3"/>
         </g>
         <g font-family="IBM Plex Sans,Arial,sans-serif" text-anchor="middle" fill="#1E120C">
-          <text x="92" y="82" font-size="14" font-weight="700">Mechanical</text>
-          <text x="228" y="82" font-size="14" font-weight="700">Electrical</text>
+          <text x="84" y="80" font-size="13" font-weight="700">Mechanical</text>
+          <text x="236" y="80" font-size="13" font-weight="700">Electrical</text>
           <text x="160" y="236" font-size="14" font-weight="700">Software</text>
           <text x="124" y="160" font-size="10.5">calibrated</text><text x="124" y="173" font-size="10.5">geometry</text>
           <text x="196" y="160" font-size="10.5">timing &amp;</text><text x="196" y="173" font-size="10.5">triggering</text>
