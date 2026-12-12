@@ -8,6 +8,12 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     nodes.forEach(function(n,i){n.classList.add('rv');n.style.setProperty('--d',((i%3)*90)+'ms');io.observe(n);});
   }
+  /* keep the +button outside the clamped summary */
+  d.querySelectorAll('.entry').forEach(function(en){
+    var sum=en.querySelector('.sum'),b=sum&&sum.querySelector('.more-btn');
+    if(!b)return;var row=d.createElement('div');row.className='detail-row';sum.insertAdjacentElement('afterend',row);row.appendChild(b);
+    var less=en.querySelector('.less-btn');if(less)row.appendChild(less);
+  });
   var links=[].slice.call(d.querySelectorAll('.top a[href^="#"]'));
   var secs=links.map(function(a){return d.querySelector(a.getAttribute('href'));});
   if(links.length&&'IntersectionObserver' in window){
