@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leakage-Safe Market-Neutral Signal Discovery | Orville Rockwell Jr.</title>
+<meta name="description" content="AAI 6610 final project: five machine-learning models tested once on a locked holdout for market-neutral industry trading; none survives costs. Video presentation and results.">
+<meta name="author" content="Orville Rockwell Jr.">
+<meta name="theme-color" content="#14305A">
+<link rel="canonical" href="https://orvillerockwelljr.com/projects/quant-market-neutral/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&display=swap">
+<link rel="stylesheet" href="../../assets/modern.css?v=15">
+<style>
+.qv{margin:8px 0 0}
+.qv .frame{position:relative;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.qv video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.qv .cap{font-size:13px;color:#A9BDD9;margin-top:10px;font-family:var(--sans,system-ui)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.qstat{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px}
+.qstat b{display:block;font-size:1.7rem;color:#fff;letter-spacing:-.03em}
+.qstat span{font-size:13px;color:#C5D2E6;line-height:1.45;display:block;margin-top:4px}
+.qchart{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.qchart svg{width:100%;height:auto;display:block}
+.qchart .gl{stroke:rgba(255,255,255,.09)}.qchart .gl.z{stroke:rgba(255,255,255,.4)}
+.qchart .ax{fill:#8FA3C2;font:11px system-ui}.qchart .lb{fill:#DCE6F5;font:12.5px system-ui}.qchart .vl{fill:#fff;font:600 12px system-ui}
+.qchart .bar{fill:#7FB0FF}.qchart .bar.base{fill:#6C7A91}.qchart .bar.best{fill:#3CC4CB}
+.qsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px;counter-reset:s}
+.qsteps li{list-style:none;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px;counter-increment:s;font-size:14px;line-height:1.55;color:#C5D2E6}
+.qsteps li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--cv) 30%,transparent);color:#fff;font-size:12px;margin-bottom:8px}
+.qsteps b{color:#fff;display:block;margin-bottom:2px}
+ul.qsteps{padding:0;margin-bottom:0}
+.qlist{margin:12px 0 0;padding-left:1.1rem;color:#C5D2E6;line-height:1.6}
+.qlist li{margin:6px 0}
+.qnote{color:#C5D2E6;line-height:1.65;max-width:62rem}
+.qhero-art{position:absolute;inset:0;pointer-events:none;opacity:.35}
+.fsbtn{font:inherit;font-size:13px;color:#fff;background:color-mix(in srgb,var(--cv) 28%,transparent);border:1px solid color-mix(in srgb,var(--cv) 55%,transparent);border-radius:999px;padding:6px 14px;cursor:pointer}.fsbtn:hover{background:color-mix(in srgb,var(--cv) 45%,transparent)}</style>
+</head>
+<body class="modern">
+<a class="skip" href="#main">Skip to content</a>
+<div class="mast">
+<div class="page">
+  <nav class="top" aria-label="Sections"><a href="../../">Home</a><a href="#video">Video</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#next">What next</a><a href="../">More projects</a></nav>
+  <header class="hero small" id="main">
+    <p class="crumb"><a href="../">&larr; More projects</a></p>
+    <h1>Leakage-Safe Market-Neutral Signal Discovery</h1>
+    <p class="role">AAI 6610 final project, Northeastern University. Do learned signals survive honest testing and trading costs?</p>
+  </header>
+</div>
+</div>
+<div class="page">
+  <main>
+
+    <section id="video">
+      <h2>Presentation</h2>
+      <p class="sub">The full final presentation for AAI 6610 (about 13 minutes). Press play, or use the full-screen button in the player; Esc exits.</p>
+      <div class="qv">
+        <div class="frame"><video id="pv" controls playsinline preload="metadata" poster="poster.jpg" aria-label="AAI 6610 final presentation: leakage-safe market-neutral signal discovery"><source src="presentation.mp4" type="video/mp4">Your browser cannot play this video. <a href="presentation.mp4">Download the MP4</a>.</video></div>
+        <p class="cap"><button class="fsbtn" id="fs" type="button">Full screen</button> &nbsp; Having trouble streaming? <a href="presentation.mp4">Open the MP4 directly</a>.</p>
+      </div>
+    </section>
+
+    <section id="answer">
+      <h2>The short answer</h2>
+      <p class="qnote">Five machine-learning models were asked to rank US industries each week, with the book held market-neutral. Evaluated once, on a holdout they never saw, none of them beat trading costs: net of a 10 basis-point cost per unit of turnover, every learned model had a negative Sharpe ratio. The study reports that as a negative result, tested honestly, and says what to change before trying again.</p>
+      <div class="qgrid">
+        <div class="qstat"><b>5</b><span>models: random forest, XGBoost, LSTM, small transformer, autoencoder + ridge</span></div>
+        <div class="qstat"><b>6,898</b><span>trading days, June 1999 to October 2026, 49 industry portfolios plus Fama-French five factors</span></div>
+        <div class="qstat"><b>12</b><span>trials, all logged; the deflated Sharpe bar they imply is about 1.07</span></div>
+        <div class="qstat"><b>&minus;0.23</b><span>best learned net Sharpe (transformer) at 10 bps; momentum baseline 0.01</span></div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <h2>Approach</h2>
+      <p class="sub">Built so that a positive result could not come from leakage or from trying many things.</p>
+      <ul class="qsteps">
+        <li><b>Walk-forward refits</b>Yearly refits with a 5-day purge between training and prediction.</li>
+        <li><b>Locked holdout</b>Validation 2012 to 2016; holdout 2017 to October 2026, run once.</li>
+        <li><b>Market-neutral book</b>Long the top 10 and short the bottom 10 industries every fifth trading day, with a weekly beta hedge (beta within &plusmn;0.05).</li>
+        <li><b>Costs, then significance</b>10 bps per unit of turnover (tested 0 to 40), and a deflated Sharpe that charges for the 12 trials.</li>
+      </ul>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <p class="sub">Net Sharpe ratio on the 2017 to 2026 holdout, after 10 bps cost and beta hedge.</p>
+      <div class="qchart"><svg viewBox="0 0 720 360" role="img" aria-label="Net Sharpe ratio after 10 basis points and a beta hedge, holdout 2017 to 2026" xmlns="http://www.w3.org/2000/svg"><line x1="150.0" y1="14" x2="150.0" y2="330" class="gl"/><text x="150.0" y="350" class="ax" text-anchor="middle">-1.2</text><line x1="234.6" y1="14" x2="234.6" y2="330" class="gl"/><text x="234.6" y="350" class="ax" text-anchor="middle">-1.0</text><line x1="319.2" y1="14" x2="319.2" y2="330" class="gl"/><text x="319.2" y="350" class="ax" text-anchor="middle">-0.8</text><line x1="403.8" y1="14" x2="403.8" y2="330" class="gl"/><text x="403.8" y="350" class="ax" text-anchor="middle">-0.6</text><line x1="488.5" y1="14" x2="488.5" y2="330" class="gl"/><text x="488.5" y="350" class="ax" text-anchor="middle">-0.4</text><line x1="573.1" y1="14" x2="573.1" y2="330" class="gl"/><text x="573.1" y="350" class="ax" text-anchor="middle">-0.2</text><line x1="657.7" y1="14" x2="657.7" y2="330" class="gl z"/><text x="657.7" y="350" class="ax" text-anchor="middle">0.0</text><text x="140" y="40.6" class="lb" text-anchor="end">Random forest</text><rect x="458.8" y="22.1" width="198.8" height="28.9" rx="3" class="bar"/><text x="452.8" y="40.6" class="vl" text-anchor="end">-0.47</text><text x="140" y="85.7" class="lb" text-anchor="end">XGBoost</text><rect x="416.5" y="67.3" width="241.2" height="28.9" rx="3" class="bar"/><text x="410.5" y="85.7" class="vl" text-anchor="end">-0.57</text><text x="140" y="130.9" class="lb" text-anchor="end">LSTM</text><rect x="509.6" y="112.4" width="148.1" height="28.9" rx="3" class="bar"/><text x="503.6" y="130.9" class="vl" text-anchor="end">-0.35</text><text x="140" y="176.0" class="lb" text-anchor="end">Transformer</text><rect x="560.4" y="157.6" width="97.3" height="28.9" rx="3" class="bar best"/><text x="554.4" y="176.0" class="vl" text-anchor="end">-0.23</text><text x="140" y="221.1" class="lb" text-anchor="end">Autoencoder</text><rect x="255.8" y="202.7" width="401.9" height="28.9" rx="3" class="bar"/><text x="249.8" y="221.1" class="vl" text-anchor="end">-0.95</text><text x="140" y="266.3" class="lb" text-anchor="end">Reversal baseline</text><rect x="196.5" y="247.8" width="461.2" height="28.9" rx="3" class="bar base"/><text x="190.5" y="266.3" class="vl" text-anchor="end">-1.09</text><text x="140" y="311.4" class="lb" text-anchor="end">Momentum baseline</text><rect x="657.7" y="293.0" width="4.2" height="28.9" rx="3" class="bar base"/><text x="667.9" y="311.4" class="vl" text-anchor="start">+0.01</text></svg></div>
+      <ul class="qlist">
+        <li>Gross Sharpe was positive (0.10 to 0.37), but turnover of 21 to 51 times capital a year consumed it. Net Sharpe is positive only at zero cost and turns negative by 5 bps.</li>
+        <li>The rank correlation between predictions and next-period returns was about 0.01, and drawdowns ran 24 to 45%.</li>
+        <li>In the COVID crash all five models made money (0.9 to 8.3%). In the 2022 rate episode the random forest and XGBoost lost about 6.6 and 6.7% while the LSTM and transformer gained 5.1 and 2.4%.</li>
+        <li>The first hypothesis (a learned signal beats the baselines net of cost) is not supported. The second (the transformer beats the random forest) is not supported either: it was ahead by about 0.25 net Sharpe, but both are near zero and the edge came from lower turnover.</li>
+      </ul>
+    </section>
+
+    <section id="next">
+      <h2>What I would do next</h2>
+      <p class="qnote">Stop this version. Revise it with stock-level data, a lower-turnover design (a monthly rebalance or a turnover penalty), and cost-aware portfolio construction, and test each change once on a new locked period.</p>
+      <p class="more"><a href="../"><b>&larr; Back to more projects</b></a> &middot; <a href="https://github.com/OrvilleRockwellJr" target="_blank" rel="noopener">My GitHub</a> (project code not public yet)</p>
+    </section>
+
+  </main>
+</div>
+<footer>
+  <div class="page foot">
+    <span>&copy; 2026 Orville Rockwell Jr.</span>
+    <span>Updated December 2026</span>
+  </div>
+</footer>
+<script src="../../assets/modern.js?v=3" defer></script>
+<script>
+(function(){var v=document.getElementById("pv"),b=document.getElementById("fs");if(!v||!b)return;
+b.addEventListener("click",function(){var f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;try{f&&f.call(v)}catch(e){}});})();
+</script>
+</body>
+</html>
