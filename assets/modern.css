@@ -433,3 +433,4 @@ body.modern .mast:has(.hero.small)::before{top:80px;width:340px;height:340px}
 @media (max-width:640px){body.modern .mast:has(.hero.small)::before{width:200px;height:200px;top:60px}}
 body.modern .mast:has(.hero.small){overflow-x:clip;overflow-y:visible}
 body.modern main{max-width:1480px}
+@media (max-width:640px){body.modern .mast:has(.hero.small)::before{right:0;opacity:.6}}
