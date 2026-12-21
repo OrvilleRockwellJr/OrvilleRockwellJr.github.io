@@ -339,3 +339,97 @@ body.modern .welpop{position:fixed;inset:0;margin:auto;width:min(30rem,88vw);hei
 body.modern .welpop::backdrop{background:rgba(4,10,22,.55)}
 @media (max-width:860px){body.modern .welpop{left:0;top:0;transform:none;width:88vw}}
 body.modern .welpop,body.modern .welpop:popover-open{left:0;right:0;top:0;bottom:0;margin:auto;width:min(30rem,88vw);height:fit-content}
+
+/* ======== v17: everything below the hero speaks the hero's language ========
+   One navy field, Geist only, big tight headings, thin rules instead of cards,
+   the dash-line link from "View CV". No eyebrows, no mono, no glass. */
+body.modern{--mono:var(--sans);--rule:rgba(185,201,226,.18);--muted:#B9C9E2;--faint:#97AACA;background:#112A50;
+  --edge:clamp(24px,11.5vw,221px)}
+body.modern::before{background:linear-gradient(180deg,#14305A,#0F2547)}
+body.modern .page{max-width:none}
+body.modern>.page{padding:0 var(--edge)}
+body.modern .mast .hero:has(.cutout){background:linear-gradient(115deg,#14305A 0%,#12294F 55%,#112A50 100%)}
+body.modern main{max-width:1240px}
+
+body.modern .rv-on .rv,body.modern .rv{opacity:1;transform:none;transition:none}
+body.modern section{padding:112px 0 0}
+body.modern h2{font-size:clamp(2.4rem,4.6vw,4rem);font-weight:700;letter-spacing:-.045em;line-height:1;margin:0 0 40px;color:#fff}
+body.modern h2::before{display:none}
+body.modern .sub,body.modern .venn-legend{font-family:var(--sans);font-size:1.05rem;color:var(--muted);margin:-22px 0 34px}
+body.modern .venn-legend{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:.9rem}
+
+/* lists become open columns and rows */
+body.modern .mcard,body.modern .mcard:hover,body.modern .news li,body.modern .news li:hover,body.modern .edu li,body.modern .edu li:hover,
+body.modern .tools div,body.modern .tools div:hover,body.modern .extra li,body.modern .qs li,body.modern .qs li:hover,body.modern .meet,
+body.modern .entry,body.modern .entry:hover{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;transform:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.modern .mcard::before,body.modern .entry::after{display:none}
+body.modern .mcards{gap:32px}
+body.modern .mcard{padding:22px 0 0}
+body.modern .mcard h3{font-size:1.5rem;letter-spacing:-.03em;margin:0 0 14px}
+body.modern .vp{background:none;border:0;padding:0 16px 0 0;font-size:.95rem;color:#D5E2F6}
+body.modern .pg{display:flex;flex-wrap:wrap;gap:4px 0}
+body.modern .meet{margin-top:28px;padding:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+body.modern .meet b{font-family:var(--sans);font-size:1rem;font-weight:600;margin-right:14px}
+
+body.modern .entries,body.modern .entries.cols3,body.modern .entries.cols2{display:flex;flex-direction:column;gap:0}
+body.modern .entry{display:grid;grid-template-columns:1fr;gap:22px 56px;padding:44px 0;align-items:start}
+@media (min-width:900px){body.modern .entry{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+body.modern .entry>div:last-child{padding:0}
+body.modern .thumb{aspect-ratio:16/10;border:0;border-radius:14px}
+body.modern .entry h3{font-size:clamp(1.4rem,2.2vw,1.9rem);letter-spacing:-.03em;line-height:1.15;margin:0;display:block}
+body.modern .entry h3 .mk{display:none}
+body.modern .where{font-size:.95rem;line-height:1.5;margin-top:10px}
+body.modern .status,body.modern .status.live,body.modern .status.result{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:500;background:none;border:0;padding:0;color:#F0A8C6}
+body.modern .entry .sum,body.modern .entries.cols3 .sum{font-size:1rem;line-height:1.65;color:#C9D6EC;margin-top:12px}
+body.modern .key,body.modern .cur,body.modern .entries.cols3 .key,body.modern .entries.cols3 .cur{background:none;border:0;border-radius:0;padding:0;font-size:1rem;line-height:1.65;color:#C9D6EC;margin-top:14px}
+body.modern .methods{font-family:var(--sans);font-size:.85rem;border:0;padding:0;margin-top:14px;color:var(--faint)}
+body.modern .detail-row{margin-top:10px}
+body.modern .more-btn,body.modern .less-btn,body.modern .more-btn:hover{font-family:var(--sans);font-size:.95rem;font-weight:500;background:none;border:0;border-radius:0;padding:0;color:#fff;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+body.modern .more{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:.98rem;margin-top:20px}
+body.modern .more{column-gap:28px;font-size:0}
+body.modern .more a{font-size:.98rem;color:#fff;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:12px}
+body.modern .more a::before{content:"";width:32px;height:1.5px;background:#fff;transition:width .3s}
+body.modern .more a:hover::before{width:52px}
+
+body.modern section.contact{margin-top:0;padding:112px 0 0;border:0;border-radius:0;background:none}
+body.modern .contact dt{font-family:var(--sans);font-size:.95rem}
+body.modern .contact dl,body.modern .contact p{font-size:1.05rem}
+body.modern footer{margin-top:96px;font-family:var(--sans);font-size:.85rem;border-color:var(--rule)}
+body.modern footer::before{display:none}
+body.modern footer .page{padding-left:var(--edge);padding-right:var(--edge)}
+
+/* About */
+body.modern .mast .page{padding:0 var(--edge)}
+body.modern .mast:has(.hero.small){overflow:hidden}
+body.modern .mast:has(.hero.small)::before{content:"";display:block;position:absolute;border-radius:50%;width:440px;height:440px;right:6vw;top:-60px;
+  background:radial-gradient(circle at 40% 30%,rgba(62,123,208,.55),rgba(62,123,208,.2) 55%,rgba(217,86,138,.22))}
+body.modern .hero.small{padding:150px 0 0}
+body.modern .hero.small .crumb{font-family:var(--sans);font-size:1rem}
+body.modern .mast .hero.small h1{font-size:clamp(3.4rem,8vw,6rem);font-weight:700;letter-spacing:-.05em}
+body.modern .hero.small .role{font-size:1.2rem;color:var(--muted);margin-top:20px}
+body.modern .qs,body.modern .news,body.modern .edu,body.modern .tools,body.modern .extra{display:flex;flex-direction:column;gap:0}
+body.modern .qs li{padding:30px 0}
+@media (min-width:900px){body.modern .qs li>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px}}
+body.modern .qs q,body.modern .qs li q{font-size:1.4rem;line-height:1.3;letter-spacing:-.03em}
+body.modern .qs p{font-size:1rem;line-height:1.65;color:#C9D6EC}
+@media (max-width:899px){body.modern .qs p{margin-top:14px}}
+body.modern .news li,body.modern .extra li,body.modern .extra li:first-child,body.modern .tools div{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:8px 32px;padding:22px 0;align-items:baseline}
+body.modern .edu li{padding:22px 0}
+body.modern .news time{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:1.05rem;font-weight:600;color:#fff;padding:0}
+body.modern .news p,body.modern .extra p,body.modern .tools dd{font-size:1.02rem;line-height:1.65;color:#C9D6EC;margin:0}
+body.modern .extra .k,body.modern .tools dt{font-family:var(--sans);font-size:1.05rem;font-weight:600;color:#fff}
+body.modern .edu li span:first-child{font-size:1.15rem}
+body.modern .edu .when{font-family:var(--sans);font-size:1rem;color:var(--muted)}
+body.modern .edu .det{font-size:.98rem}
+@media (max-width:640px){body.modern section{padding-top:72px}body.modern .news li,body.modern .extra li,body.modern .extra li:first-child,body.modern .tools div{grid-template-columns:1fr}
+  body.modern .mast:has(.hero.small)::before{width:260px;height:260px;right:-90px}}
+@media (min-width:900px){body.modern main .entries .entry{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto}
+  body.modern main .entries .entry>.thumb{grid-column:1;width:100%}
+  body.modern main .entries .entry>div:last-child{grid-column:2}
+  body.modern main .entries .entry>div:only-child{grid-column:1/-1;max-width:46rem}}
+body.modern .tools div:nth-child(n){border-top-color:var(--rule);border-left:0}
+body.modern .mast:has(.hero.small){overflow:visible}
+body.modern .mast:has(.hero.small)::before{top:80px;width:340px;height:340px}
+@media (max-width:640px){body.modern .mast:has(.hero.small)::before{width:200px;height:200px;top:60px}}
+body.modern .mast:has(.hero.small){overflow-x:clip;overflow-y:visible}
+body.modern main{max-width:1480px}
