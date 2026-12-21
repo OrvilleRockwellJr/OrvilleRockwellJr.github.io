@@ -434,3 +434,43 @@ body.modern .mast:has(.hero.small)::before{top:80px;width:340px;height:340px}
 body.modern .mast:has(.hero.small){overflow-x:clip;overflow-y:visible}
 body.modern main{max-width:1480px}
 @media (max-width:640px){body.modern .mast:has(.hero.small)::before{right:0;opacity:.6}}
+
+/* ======== v19: every section is its own screen, like the hero; Research and Projects three across ======== */
+body.modern{--edge-in:clamp(22px,8vw,170px)}
+body.modern>.page{padding:0;max-width:none}
+body.modern main{max-width:none;padding:0}
+body.modern main>section,body.modern main>section.contact{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:96px var(--edge-in) 72px;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;scroll-margin-top:0;background:linear-gradient(115deg,#14305A,#112A50)}
+body.modern main>section:nth-of-type(odd){background:linear-gradient(245deg,#0D1F3F,#091730)}
+body.modern main>section::after{content:"";position:absolute;z-index:-1;border-radius:50%;width:min(70vh,60vw);aspect-ratio:1;right:-14vh;bottom:-22vh;pointer-events:none;
+  background:radial-gradient(circle at 40% 30%,rgba(62,123,208,.42),rgba(62,123,208,.14) 55%,rgba(217,86,138,.16))}
+body.modern main>section:nth-of-type(odd)::after{right:auto;left:-20vh;bottom:auto;top:-22vh}
+body.modern main section[id]{scroll-margin-top:0}
+body.modern main>section h2{margin-bottom:36px}
+body.modern footer{margin-top:0;background:#091730}
+
+@media (min-width:900px){
+  body.modern main .entries,body.modern main .entries.cols3,body.modern main .entries.cols2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;align-items:start}
+  body.modern main .entries .entry{display:flex;flex-direction:column;gap:18px;padding:0;border:0}
+  body.modern main .entries .entry>.thumb{display:block;width:100%;max-width:none;aspect-ratio:16/10}
+  body.modern main .entries .entry>div:last-child{width:100%;max-width:none}
+}
+body.modern main .entries .entry h3{font-size:clamp(1.2rem,1.35vw,1.5rem);line-height:1.2}
+body.modern main .entries .where{font-size:.88rem}
+body.modern main .entries .entry .sum{font-size:.95rem;-webkit-line-clamp:3}
+body.modern main .entries .entry.open .sum{-webkit-line-clamp:unset}
+body.modern main .entries .methods{display:none}
+body.modern main .entries .more{margin-top:18px;column-gap:20px;row-gap:8px}
+body.modern main .entries .more a{font-size:.9rem;gap:9px}
+body.modern main .entries .more a::before{width:22px}
+body.modern main .entries .more a:hover::before{width:34px}
+body.modern main>section>.more{margin-top:40px}
+@media (min-width:900px){
+  body.modern main>#research,body.modern main>#projects{padding-top:80px;padding-bottom:36px}
+  body.modern main>#research h2,body.modern main>#projects h2{margin-bottom:26px;font-size:clamp(2.2rem,3.4vw,3.2rem)}
+  body.modern main>#projects .sub{margin:-16px 0 20px}
+  body.modern main .entries .entry{gap:14px}
+  body.modern main .entries .entry>.thumb{aspect-ratio:auto;height:clamp(170px,29svh,300px)}
+  body.modern main .entries .entry .sum{-webkit-line-clamp:2;margin-top:8px}
+  body.modern main>section>.more{margin-top:22px}
+}
