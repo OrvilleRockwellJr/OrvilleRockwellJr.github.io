@@ -474,3 +474,62 @@ body.modern main>section>.more{margin-top:40px}
   body.modern main .entries .entry .sum{-webkit-line-clamp:2;margin-top:8px}
   body.modern main>section>.more{margin-top:22px}
 }
+
+/* ======== v20: tighter sections, even cards, one clear action per card (Home, About, Projects list) ======== */
+body.modern.v20 main>section,body.modern.v20 main>section.contact{min-height:0;justify-content:flex-start;padding-top:88px;padding-bottom:88px;scroll-margin-top:0}
+body.modern.v20 main>section::after{width:420px;bottom:-190px;right:-120px;opacity:.7}
+body.modern.v20 main>section:nth-of-type(odd)::after{right:auto;left:-190px;top:-210px;bottom:auto}
+body.modern.v20 h2::after{content:"";display:block;width:56px;height:3px;margin-top:18px;background:var(--tri)}
+body.modern.v20 .venn-legend,body.modern.v20 .sub{margin-top:-14px}
+
+/* cards line up: equal height, links sit on a shared baseline */
+@media (min-width:900px){
+  body.modern.v20 main .entries,body.modern.v20 main .entries.cols3{align-items:stretch}
+  body.modern.v20 main .entries .entry>.thumb{height:auto;aspect-ratio:16/10}
+  body.modern.v20 main .entries .entry>div:last-child{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+  body.modern.v20 main .entries .entry .more{margin-top:auto;padding-top:22px}
+  body.modern.v20 main .entries .entry .sum{-webkit-line-clamp:4}
+  body.modern.v20 main .entries .entry.open .sum{-webkit-line-clamp:unset}
+}
+body.modern.v20 .entry .thumb{box-shadow:0 16px 40px rgba(2,8,20,.4)}
+body.modern.v20 .entry .status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:10px}
+body.modern.v20 .entry .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+body.modern.v20 main .entries .more a:first-child{background:#fff;color:#0F2547;padding:9px 18px;border-radius:999px;gap:0;font-weight:600}
+body.modern.v20 main .entries .more a:first-child::before{display:none}
+body.modern.v20 main .entries .more a:first-child:hover{background:#DCE8FC}
+body.modern.v20 main .entries .more{align-items:center}
+
+/* contact: intro on the left, addresses on the right */
+@media (min-width:900px){
+  body.modern.v20 main>section.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;align-content:start;align-items:start}
+  body.modern.v20 .contact h2{grid-column:1/-1}
+  body.modern.v20 .contact p,body.modern.v20 .contact dl{margin-top:0}
+}
+body.modern.v20 .contact dd{overflow-wrap:anywhere}
+
+/* About: compact hero, Education and Experience side by side */
+body.modern.v20 .hero.small{padding:120px 0 56px}
+body.modern.v20.about .mast:has(.hero.small)::before{top:56px;width:240px;height:240px}
+@media (max-width:640px){body.modern.v20.about .mast:has(.hero.small)::before{display:none}}
+@media (min-width:1000px){
+  body.modern.v20.about main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  body.modern.v20.about main>section{grid-column:1/-1}
+  body.modern.v20.about main>#education{grid-column:1;padding-right:36px}
+  body.modern.v20.about main>#experience{grid-column:2;padding-left:36px;padding-right:var(--edge-in)}
+  body.modern.v20.about main>#education,body.modern.v20.about main>#experience{background:#0D1F3F}
+  body.modern.v20.about main>#education::after,body.modern.v20.about main>#experience::after{display:none}
+  body.modern.v20.about #education .edu li,body.modern.v20.about #experience .edu li{display:flex;flex-direction:column;gap:4px}
+}
+body.modern.v20 .qs{counter-reset:q}
+body.modern.v20 .qs li q::before{counter-increment:q;content:"0" counter(q);display:block;font-size:.95rem;color:var(--qc);margin-bottom:8px}
+@media (max-width:640px){body.modern.v20 main>section,body.modern.v20 main>section.contact{padding-top:60px;padding-bottom:60px}
+  body.modern.v20 main .entries .entry{padding:28px 0}
+  body.modern.v20 .hero.small{padding:96px 0 40px}}
+body.modern.v20 main .entries .more a:first-child{border-bottom:0;text-decoration:none}
+body.modern.v20.listing{margin:0}
+body.modern.v20.listing .skip{position:absolute;left:-999px}
+body.modern.v20.listing .skip:focus{left:8px;top:8px;z-index:99}
+body.modern.v20.listing main .entries .entry .sum{display:block;-webkit-line-clamp:unset;overflow:visible}
+body.modern.v20.listing #more-projects h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.modern.v20.listing .hero.small h1{margin:0}
+body.modern.v20.listing main>section{padding-top:64px}
