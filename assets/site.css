@@ -69,6 +69,7 @@ img{max-width:100%;height:auto}
 @media (max-width:860px){
   .hero{flex-direction:column;align-items:flex-start;height:auto;min-height:0;max-height:none;padding:96px 22px 0}
   .hero-in{max-width:none}
+  .hero .cutout{order:2}
   .hero h1{font-size:clamp(2.6rem,13vw,4rem)}
   .hero .lede{margin-top:18px;font-size:.95rem}
   .cutout{position:relative;right:auto;height:340px;margin:18px -22px 0 auto;transform:none}
@@ -98,11 +99,11 @@ h2{font-size:clamp(2.7rem,6.4vw,5.6rem);font-weight:700;letter-spacing:-.05em;li
 .mid li{font-size:clamp(1rem,1.25vw,1.18rem);font-weight:500;line-height:1.3;color:#fff}
 @media (max-width:860px){
   .venn{display:block;aspect-ratio:auto;margin:36px -8px 0}
-  .venn::before,.venn::after{width:100%;height:auto;left:0;right:0}
-  .venn::before{top:0}.venn::after{top:auto;bottom:0}
+  .venn::before,.venn::after{width:100%;aspect-ratio:auto;left:0;right:0;border-radius:48vw}
+  .venn::before{height:62%}.venn::after{top:auto;bottom:0;height:66%}
   .dom,.dom.r{padding:17vw 12vw 0 16vw}
   .dom.r{padding:0 12vw 15vw 16vw}
-  .mid{padding:10vw 0;}
+  .mid{padding:max(40px,9vw) 0}
   .dom dl{margin-top:14px;gap:10px}}
 
 /* ---------- research: three full-height panels, edge to edge ---------- */
@@ -175,7 +176,7 @@ details p b{color:#fff;font-weight:600}
 .contact{overflow:hidden;isolation:isolate;background:linear-gradient(115deg,#14305A 0%,#12294F 55%,#112A50 100%)}
 .contact::after{content:"";position:absolute;z-index:-1;border-radius:50%;width:min(620px,80vw);aspect-ratio:1;right:-60px;bottom:-45%;
   background:radial-gradient(circle at 40% 30%,rgba(62,123,208,.55),rgba(62,123,208,.22) 55%,rgba(217,86,138,.22))}
-.mail{display:inline-block;margin-top:clamp(28px,4vw,52px);font-size:clamp(1.45rem,4.9vw,4.4rem);font-weight:600;letter-spacing:-.05em;line-height:1.15;text-decoration:none;padding-bottom:.1em;border-bottom:2px solid rgba(255,255,255,.28);transition:border-color .3s}
+.mail{display:inline-block;margin-top:clamp(28px,4vw,52px);font-size:clamp(1.2rem,5.5vw,4.4rem);font-weight:600;letter-spacing:-.05em;line-height:1.15;text-decoration:none;padding-bottom:.1em;border-bottom:2px solid rgba(255,255,255,.28);transition:border-color .3s}
 .mail:hover{border-color:#fff}
 .ends{display:flex;flex-wrap:wrap;gap:18px 64px;margin-top:clamp(32px,4vw,52px)}
 .ends dt{font-size:.9rem;color:var(--mute)}
