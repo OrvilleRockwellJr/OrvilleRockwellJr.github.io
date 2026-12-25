@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:underline;text-decoration-color:rgba(200,218,248
 a:hover{text-decoration-color:#fff}
 :focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:3px}
 ::selection{background:#3E7BD0;color:#fff}
-img{max-width:100%}
+img{max-width:100%;height:auto}
 .skip{position:absolute;left:-9999px;top:10px;z-index:99;background:#fff;color:var(--navy-2);padding:8px 14px}
 .skip:focus{left:10px}
 .tiles.flat{margin-top:0}
@@ -248,7 +248,7 @@ footer nav a:hover{color:#fff;text-decoration:underline}
 
 /* ---------- drawings ---------- */
 .art text{font-family:var(--sans);font-size:18px;letter-spacing:-.01em;fill:#B9CCE8}
-.art .hi{fill:#fff;font-weight:500}
+.art text.hi{fill:#fff;font-weight:500}
 .ax{stroke:rgba(255,255,255,.4);stroke-width:1.2}
 .ax.dash{stroke-dasharray:4 5}
 .m-pt{fill:#7FA6E6}.m-pt.s{fill:#fff}
