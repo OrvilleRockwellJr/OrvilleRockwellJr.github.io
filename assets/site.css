@@ -285,7 +285,7 @@ footer nav a:hover{color:#fff;text-decoration:underline}
 .seq .x{fill:#FF9CC2;font-weight:700}
 .pam{fill:rgba(240,127,171,.12);stroke:rgba(240,127,171,.45)}
 .a-loop .bar{fill:#F07FAB;transform:scaleY(var(--s,1))}.a-loop.tb .bar{fill:#5ED6DC}
-.a-drone{overflow:visible}.ghost{opacity:0;transform:translate(0,0)}.ghost .m-ray{stroke:#fff;opacity:.5}.ghost .m-fr{stroke:#fff}
+.a-drone{overflow:visible;clip-path:inset(0 -14px 0 0)}.ghost{opacity:0;transform:translate(0,0)}.ghost .m-ray{stroke:#fff;opacity:.5}.ghost .m-fr{stroke:#fff}
 .pin{opacity:0}.pin line{stroke:#fff;stroke-width:1.6}.pin circle{fill:#fff;stroke:#6B2B62;stroke-width:2.5}.pin.on{opacity:1}
 .fs{fill:none;stroke-linecap:round;stroke-linejoin:round}.fr{fill:none;stroke:rgba(255,255,255,.28)}.art .nt{font:600 21px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .a-loop .val{fill:#fff;font-weight:600;font-size:20px}
