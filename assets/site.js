@@ -45,7 +45,7 @@
   /* forecast: walk through the 61 days */
   var fa=d.querySelector('.a-fan'),day=d.getElementById('day');
   if(fa&&day){var D=JSON.parse(fa.getAttribute('data-days')),pin=fa.querySelector('.pin'),out=d.getElementById('dayout'),dots=fa.querySelectorAll('.obs'),
-      f=function(v){return (v<0?'−':'+')+Math.abs(v).toFixed(2)+'%';};
+      f=function(v){return (v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(2)+'%';};
     day.addEventListener('input',function(){var i=+day.value,r=D[i],m=new Date(r[0]+'T12:00:00'),o=dots[i],lab=m.toLocaleDateString('en-US',{month:'short',day:'numeric'});
       pin.setAttribute('class','pin on');pin.firstChild.setAttribute('x1',o.getAttribute('cx'));pin.firstChild.setAttribute('x2',o.getAttribute('cx'));
       pin.lastChild.setAttribute('cx',o.getAttribute('cx'));pin.lastChild.setAttribute('cy',o.getAttribute('cy'));

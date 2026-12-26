@@ -86,7 +86,7 @@ h2{font-size:clamp(2.7rem,6.4vw,5.6rem);font-weight:700;letter-spacing:-.05em;li
 .fields{background:linear-gradient(180deg,#0D1F3F,#0A1830);overflow:hidden;isolation:isolate}
 .fields.pad{padding-block:clamp(64px,8.4vh,100px)}
 .venn{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:repeat(4,auto);row-gap:16px;margin-top:clamp(28px,4.4vh,46px);padding:clamp(38px,5.4vh,56px) 0}
-.venn::before,.venn::after{content:"";position:absolute;z-index:-1;top:0;height:100%;width:63.4%;border-radius:999px;mix-blend-mode:screen}
+.venn::before,.venn::after{content:"";position:absolute;z-index:-1;top:0;height:100%;width:64.4%;border-radius:999px;mix-blend-mode:screen}
 .venn::before{left:0;background:radial-gradient(circle at 25% 30%,rgba(26,163,170,.52),rgba(26,122,150,.26) 60%,rgba(62,123,208,.3));box-shadow:inset 0 0 0 1px rgba(92,200,207,.45)}
 .venn::after{right:0;background:radial-gradient(circle at 75% 30%,rgba(217,86,138,.5),rgba(160,80,150,.26) 60%,rgba(62,123,208,.3));box-shadow:inset 0 0 0 1px rgba(240,127,171,.45)}
 .dom,.dom dl{display:grid;grid-template-rows:subgrid}
@@ -156,7 +156,9 @@ details p b{color:#fff;font-weight:600}
 .seg input:checked+span{background:#fff;color:var(--navy-2)}
 .seg input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
 .js .scrub{display:flex;align-items:center;gap:16px}.ctl.scrub>label{margin:0;white-space:nowrap}
-.scrub input{flex:1;min-width:0;height:32px;margin:0;accent-color:#fff;cursor:pointer}
+.scrub input{flex:1;min-width:0;height:32px;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.45)) center/100% 3px no-repeat}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.scrub input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0}
 @media (max-width:899px){
   .trip{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
   .panel{grid-template-rows:none}
