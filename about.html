@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body class="about">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,14 +37,19 @@
   <a href="about.html" aria-current="page">About</a>
   <a href="cv/Orville_Rockwell_CV.pdf?v=20261113a" target="_blank" rel="noopener">CV</a>
 </nav>
-<header class="page-hero" id="main">
-  <div>
-    <h1 class="grad">About</h1>
+<header class="page-hero me" id="main">
+  <div class="me-in">
+    <h1 class="grad">About me</h1>
     <p class="lede">I'm Orville Rockwell Jr., a Master's student in Applied AI at Northeastern University and a research contributor at LEMS, Brown University. I work on computer vision, generative modeling and machine learning for computational biology and autonomous systems.</p>
-    <p class="lede">I am applying to <strong>PhD programs for Fall 2027</strong>.</p>
     <p class="acts"><a class="dash" href="#agenda">Research questions</a><a class="dash" href="#experience">Experience</a></p>
   </div>
-  <figure class="orb"><img src="assets/img/brown-pis-full.jpg" alt="Two Raspberry Pis and two camera sync boards wired to a row of orange 3D-printed camera mounts, in front of a checkerboard calibration target" width="1400" height="1050"><figcaption>The two-Raspberry-Pi camera rig I work on at Brown.</figcaption></figure>
+  <div class="bust"><img src="assets/img/portrait-cut.webp" alt="Orville Rockwell Jr. in a navy blazer" width="1100" height="1375" fetchpriority="high"></div>
+  <dl class="facts">
+    <div><dt>Studying</dt><dd>Master&rsquo;s, Applied AI<span>Northeastern University</span></dd></div>
+    <div><dt>Research</dt><dd>LEMS, Brown University<span>Prof. Benjamin Kimia's group</span></dd></div>
+    <div><dt>Next</dt><dd>PhD programs<span>Applying for Fall 2027</span></dd></div>
+    <div><dt>Based in</dt><dd>Providence<span>Rhode Island</span></dd></div>
+  </dl>
 </header>
 <main>
 
@@ -55,16 +60,6 @@
   <ol class="q2">
     <li style="--c:var(--cobalt)"><q>What can the way the brain finds something genuinely new teach a system about perception, given that people read shape where networks lean on texture and still beat frontier models on perceptual problems that look easy?</q><p>This is the question I would bring to vision and neuroscience groups. I treat it as something to test, not a claim: I have no result on it yet.</p></li>
     <li style="--c:var(--teal)"><q>How can a model tell what it is missing, so that its estimates are not trusted past what they support, whether a camera pose or a binding score?</q><p>In my closed-loop simulation, calibrating a scoring model lowered its calibration error on all five targets and still cost hits on two (a preliminary result). At Brown, timing offsets and calibration errors between cameras feed directly into pose error.</p></li>
-  </ol>
-</section>
-
-<section id="news" class="news pad">
-  <h2 class="grad">News</h2>
-  <ol class="months">
-    <li><time>Dec 2026</time><div><p>Final project for Applied AI (AAI 6600): a guided diffusion model that designs Cas9 guide sequences for PTPRS, steered and ranked by a classifier and audited by a held-out judge, with eight pre-written tests (six pass, two fail, both reported). <a href="projects/diffusion-design/studio.html">Try the Studio</a> or read the <a href="projects/diffusion-design/course-6600/">course artifact</a>.</p></div></li>
-    <li><time>Nov 2026</time><div><p>Wrote the fusion software that combines two Raspberry&nbsp;Pi&nbsp;5 camera streams into one synchronized capture for the 16-camera drone rig at Brown, tested at small scale (one camera and one sync board per Pi). <a href="notes/brown-live-fusion.html">See how it works.</a></p><p>Released Juroom, an interactive forecasting tool built on our team's VAD-LSTM gas-price model. <a href="aai6640-team5/">Try it.</a></p></div></li>
-    <li><time>Oct 2026</time><div><p>Preliminary negative result: calibrating the scoring model does not make closed-loop molecular discovery more efficient. <a href="projects/closed-loop-discovery/">Read the project page (preliminary result).</a></p><p>Joined Prof. Benjamin Kimia's group at Brown (LEMS) on GPS-denied drone navigation, starting with the multi-camera sensing layer.</p></div></li>
-    <li><time>Fall 2026</time><div><p>Joined Northeastern Marine Robotics, working on deep-learning detection and visual&ndash;IMU fusion for the NUWave ROV.</p></div></li>
   </ol>
 </section>
 
@@ -88,8 +83,18 @@
 <section id="methods" class="tools pad">
   <h2 class="grad">Methods and tools</h2>
   <dl>
-    <div style="--c:#7FB0FF"><dt>Vision and sensing</dt><dd>Camera calibration, multi-camera synchronization, CNN-based object detection, OpenCV, embedded vision on Raspberry&nbsp;Pi&nbsp;5</dd></div><div style="--c:#3CC4CB"><dt>Estimation and robotics</dt><dd>Visual&ndash;IMU sensor fusion, ROS perception stacks, embedded camera hardware bring-up</dd></div><div style="--c:#F07FAB"><dt>Learning</dt><dd>PyTorch, TensorFlow and TensorFlow Probability, sequence models, reinforcement learning (Stable-Baselines3, Isaac Gym, MuJoCo)</dd></div><div style="--c:#A9BDD9"><dt>Uncertainty and evaluation</dt><dd>Isotonic recalibration, conformal prediction, active learning, scaffold-split and purged walk-forward validation, ChEMBL and RDKit</dd></div>
+    <div style="--c:#7FB0FF"><dt>Vision and sensing</dt><dd><ul><li>Camera calibration</li><li>Multi-camera synchronization</li><li>CNN-based object detection</li><li>OpenCV</li><li>Embedded vision on Raspberry&nbsp;Pi&nbsp;5</li></ul></dd></div><div style="--c:#3CC4CB"><dt>Estimation and robotics</dt><dd><ul><li>Visual&ndash;IMU sensor fusion</li><li>ROS perception stacks</li><li>Embedded camera hardware bring-up</li></ul></dd></div><div style="--c:#F07FAB"><dt>Learning</dt><dd><ul><li>PyTorch</li><li>TensorFlow and TensorFlow Probability</li><li>Sequence models</li><li>Reinforcement learning (Stable-Baselines3, Isaac Gym, MuJoCo)</li></ul></dd></div><div style="--c:#A9BDD9"><dt>Uncertainty and evaluation</dt><dd><ul><li>Isotonic recalibration</li><li>Conformal prediction</li><li>Active learning</li><li>Scaffold-split and purged walk-forward validation</li><li>ChEMBL and RDKit</li></ul></dd></div>
   </dl>
+</section>
+
+<section id="news" class="news pad">
+  <h2 class="grad">News</h2>
+  <ol class="months">
+    <li><time>Dec 2026</time><div><p>Final project for Applied AI (AAI 6600): a guided diffusion model that designs Cas9 guide sequences for PTPRS, steered and ranked by a classifier and audited by a held-out judge, with eight pre-written tests (six pass, two fail, both reported). <a href="projects/diffusion-design/studio.html">Try the Studio</a> or read the <a href="projects/diffusion-design/course-6600/">course artifact</a>.</p></div></li>
+    <li><time>Nov 2026</time><div><p>Wrote the fusion software that combines two Raspberry&nbsp;Pi&nbsp;5 camera streams into one synchronized capture for the 16-camera drone rig at Brown, tested at small scale (one camera and one sync board per Pi). <a href="notes/brown-live-fusion.html">See how it works.</a></p><p>Released Juroom, an interactive forecasting tool built on our team's VAD-LSTM gas-price model. <a href="aai6640-team5/">Try it.</a></p></div></li>
+    <li><time>Oct 2026</time><div><p>Preliminary negative result: calibrating the scoring model does not make closed-loop molecular discovery more efficient. <a href="projects/closed-loop-discovery/">Read the project page (preliminary result).</a></p><p>Joined Prof. Benjamin Kimia's group at Brown (LEMS) on GPS-denied drone navigation, starting with the multi-camera sensing layer.</p></div></li>
+    <li><time>Fall 2026</time><div><p>Joined Northeastern Marine Robotics, working on deep-learning detection and visual&ndash;IMU fusion for the NUWave ROV.</p></div></li>
+  </ol>
 </section>
 
 <section id="outside" class="life pad">
