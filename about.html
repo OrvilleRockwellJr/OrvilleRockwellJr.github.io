@@ -26,9 +26,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/about.css?v=1">
 </head>
-<body class="about">
+<body class="ab">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Site">
   <a href="./">Home</a>
@@ -37,81 +38,74 @@
   <a href="about.html" aria-current="page">About</a>
   <a href="cv/Orville_Rockwell_CV.pdf?v=20261113a" target="_blank" rel="noopener">CV</a>
 </nav>
-<header class="page-hero me" id="main">
-  <div class="me-in">
-    <h1 class="grad">About me</h1>
-    <p class="lede">I'm Orville Rockwell Jr., a Master's student in Applied AI at Northeastern University and a research contributor at LEMS, Brown University. I work on computer vision, generative modeling and machine learning for computational biology and autonomous systems.</p>
-    <p class="acts"><a class="dash" href="#agenda">My main question</a><a class="dash" href="#background">Background</a></p>
+<main id="main">
+<h1 class="vh">About Orville Rockwell Jr.</h1>
+<div class="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="tags" aria-hidden="true"></div>
+  <div class="views">
+
+    <section class="view" id="questions" role="tabpanel" aria-label="Questions I want to pursue">
+      <div class="pick" role="group" aria-label="Choose a question"><button type="button" data-shape="fold" aria-pressed="true">Genome folding</button><button type="button" data-shape="shape" aria-pressed="false">Perception</button><button type="button" data-shape="gaps" aria-pressed="false">Missing information</button></div>
+      <div class="ask">
+        <q>Does the 3D geometry of genome folding, given to sequence models, change what they infer beyond what sequence and 2D contact maps already provide?</q>
+        <div class="lab">
+          <div class="in"><label for="err">Add measurement error to the path</label><input id="err" type="range" min="0" max="100" value="40"></div>
+          <canvas class="f2" aria-hidden="true"></canvas>
+          <p class="num"><b class="o-c"></b>of its 2D contact map still matches</p>
+          <div class="num"><canvas class="f1" aria-hidden="true"></canvas><b class="o-k"></b>error in its curvature</div>
+          <p class="note">Computed in your browser on a made-up path. An illustration, not a research result.</p>
+        </div>
+        <details class="start"><summary>Where I would start</summary><p>Evo2HiC already integrates sequence with genome architecture, so the open piece is whether explicit 3D geometry adds to it. Its measurement-side counterpart is my first-year question: which geometric quantities of a 3D curve, such as a tracked path, can be recovered from multi-sensor measurements with timing and calibration errors and missing points, and how do those errors propagate? In a multi-camera array I can inject known errors and measure how curvature and torsion estimates degrade against a known curve, which chromatin imaging rarely offers. I have not tested it yet.</p></details>
+      </div>
+      <div class="ask"><q>What can the way the brain finds something genuinely new teach a system about perception, given that people read shape where networks lean on texture and still beat frontier models on perceptual problems that look easy?</q><p>This is the question I would bring to vision and neuroscience groups. I treat it as something to test, not a claim: I have no result on it yet.</p></div>
+      <div class="ask"><q>How can a model tell what it is missing, so that its estimates are not trusted past what they support, whether a camera pose or a binding score?</q><p>In my closed-loop simulation, calibrating a scoring model lowered its calibration error on all five targets and still cost hits on two (a preliminary result). At Brown, timing offsets and calibration errors between cameras feed directly into pose error.</p></div>
+    </section>
+
+    <section class="view" id="background" role="tabpanel" aria-label="Background">
+      <h2 class="grad">Background</h2>
+      <div class="acc">
+        <details name="background" open><summary><span>Expected 2027</span>Master&rsquo;s &ndash; Applied Artificial Intelligence</summary><div><p>Northeastern University. Coursework in applied deep learning, machine learning and AI systems.</p></div></details>
+        <details name="background"><summary><span>2026 to present</span>Research contributor, Brown University</summary><div><p>Prof. Benjamin Kimia's group, LEMS.</p></div></details>
+        <details name="background"><summary><span>March 2026</span>Bachelor&rsquo;s &ndash; Information Technology</summary><div><p>Purdue University Global. Chancellor's List, Assistant Dean's Honors Student Advisory Council, NSLS Honor Society.</p></div></details>
+        <details name="background"><summary><span>2023 to 2026</span>Software Onboard Engineer, iTribe</summary><div><p>Blockchain and fintech. Built and shipped full-stack features for product rollouts across the Middle East, Africa and North America; led QA smoke and regression testing.</p></div></details>
+        <details name="background"><summary><span>Earlier</span>Software engineering</summary><div><p>RICI and MySudra.</p></div></details>
+      </div>
+    </section>
+
+    <section class="view" id="tools" role="tabpanel" aria-label="Methods and tools">
+      <h2 class="grad">Methods and tools</h2>
+      <ul class="groups">
+        <li style="--c:#7FB0FF" data-items="Camera calibration|Multi-camera sync|Object detection|OpenCV|Raspberry Pi 5"><button type="button" aria-pressed="false"><b>Vision and sensing</b>Camera calibration, multi-camera synchronization, CNN-based object detection, OpenCV, embedded vision on Raspberry&nbsp;Pi&nbsp;5</button></li>
+        <li style="--c:#3CC4CB" data-items="Sensor fusion|ROS|Hardware bring-up"><button type="button" aria-pressed="false"><b>Estimation and robotics</b>Visual&ndash;IMU sensor fusion, ROS perception stacks, embedded camera hardware bring-up</button></li>
+        <li style="--c:#F07FAB" data-items="PyTorch|TensorFlow|Sequence models|Reinforcement learning|MuJoCo|Isaac Gym"><button type="button" aria-pressed="false"><b>Learning</b>PyTorch, TensorFlow and TensorFlow Probability, sequence models, reinforcement learning (Stable-Baselines3, Isaac Gym, MuJoCo)</button></li>
+        <li style="--c:#A9BDD9" data-items="Isotonic recalibration|Conformal prediction|Active learning|Walk-forward validation|ChEMBL|RDKit"><button type="button" aria-pressed="false"><b>Uncertainty and evaluation</b>Isotonic recalibration, conformal prediction, active learning, scaffold-split and purged walk-forward validation, ChEMBL and RDKit</button></li>
+      </ul>
+    </section>
+
+    <section class="view" id="news" role="tabpanel" aria-label="News">
+      <h2 class="grad">News</h2>
+      <div class="acc">
+        <details name="news" open><summary><span>Dec 2026</span>Guided diffusion for guide RNA design</summary><div><p>Final project for Applied AI. Six of eight pre-written tests pass, and the two that fail are reported.</p><a class="dash" href="projects/diffusion-design/studio.html">Open the studio</a></div></details>
+        <details name="news"><summary><span>Nov 2026</span>Two camera streams, one synchronized capture</summary><div><p>Fusion software for the 16-camera drone rig at Brown, tested at small scale with one camera and one sync board per Raspberry&nbsp;Pi.</p><a class="dash" href="notes/brown-live-fusion.html">See how it works</a></div></details>
+        <details name="news"><summary><span>Nov 2026</span>Juroom released</summary><div><p>An interactive forecasting tool built on our team&rsquo;s VAD-LSTM gas-price model.</p><a class="dash" href="aai6640-team5/">Try it</a></div></details>
+        <details name="news"><summary><span>Oct 2026</span>A preliminary negative result</summary><div><p>Calibrating the scoring model does not make closed-loop molecular discovery more efficient.</p><a class="dash" href="projects/closed-loop-discovery/">Read about it</a></div></details>
+        <details name="news"><summary><span>Oct 2026</span>Joined Prof. Benjamin Kimia&rsquo;s group at Brown</summary><div><p>GPS-denied drone navigation, starting with the multi-camera sensing layer.</p></div></details>
+        <details name="news"><summary><span>Fall 2026</span>Joined Northeastern Marine Robotics</summary><div><p>Deep-learning detection and visual&ndash;IMU fusion for the NUWave ROV.</p><a class="dash" href="projects/nuwave-rov/">See the software</a></div></details>
+      </div>
+    </section>
+
+    <section class="view" id="outside" role="tabpanel" aria-label="Outside the lab">
+      <h2 class="grad">Outside the lab</h2>
+      <div class="acc plain">
+        <details name="outside" open><summary>Writing</summary><div><p>Co-author, with Orville Rockwell Sr., of the children's book series <cite>The Adventures of Sonny and Shane</cite>. Book 1: <a href="https://www.amazon.com/Adventures-Sonny-Shane-Cheetah-Friends-ebook/dp/B0FZ7FLQ1J" target="_blank" rel="noopener"><cite>How a Mighty Lion of the Sahara and a Cheetah Became Friends</cite></a>. <a href="https://www.amazon.com/dp/B0HVX9CCCM" target="_blank" rel="noopener">Book 2, the sequel</a>, is out now.</p></div></details>
+        <details name="outside"><summary>Side projects</summary><div><p>More on the <a href="projects/">projects page</a> (leakage-safe evaluation, CAD LLM platform, predictive analytics platform), with code on <a href="https://github.com/OrvilleRockwellJr" target="_blank" rel="noopener">GitHub</a>.</p></div></details>
+        <details name="outside"><summary>Chess</summary><div><p>Member of the Northeastern University Chess Club.</p></div></details>
+      </div>
+    </section>
   </div>
-  <div class="bust"><img src="assets/img/portrait-cut.webp" alt="Orville Rockwell Jr. in a navy blazer" width="1100" height="1375" fetchpriority="high"></div>
-  <dl class="facts">
-    <div><dt>Studying</dt><dd>Master&rsquo;s, Applied AI<span>Northeastern University</span></dd></div>
-    <div><dt>Research</dt><dd>LEMS, Brown University<span>Prof. Benjamin Kimia's group</span></dd></div>
-    <div><dt>Next</dt><dd>PhD programs<span>Applying for Fall 2027</span></dd></div>
-    <div><dt>Based in</dt><dd>Providence<span>Rhode Island</span></dd></div>
-  </dl>
-</header>
-<main>
-
-<section id="agenda" class="asks pad">
-  <h2 class="grad">The question I want to pursue</h2>
-  <div class="fold">
-    <div class="say">
-      <q>Does the 3D geometry of genome folding, given to sequence models, change what they infer beyond what sequence and 2D contact maps already provide?</q>
-      <p>Evo2HiC already integrates sequence with genome architecture, so the open piece is whether explicit 3D geometry adds to it.</p>
-    </div>
-    <canvas class="f3" role="img" aria-label="A folded 3D path, colored along its length, with white dots showing the same path measured with error. Drag to turn it."></canvas>
-    <div class="ctl">
-      <label for="err">Measurement error</label>
-      <input id="err" type="range" min="0" max="100" value="40">
-      <p>Move the slider to see what the same error does to the 2D contact map and to the shape itself.</p>
-    </div>
-    <figure><canvas class="f2" role="img" aria-label="2D contact map of the measured path"></canvas><figcaption><b class="o-c"></b>of the 2D contact map still matches</figcaption></figure>
-    <figure class="wide"><canvas class="f1" role="img" aria-label="Curvature along the path: true in white, measured in color"></canvas><figcaption><b class="o-k"></b>error in curvature, the true curve in white</figcaption></figure>
-  </div>
-  <p class="cap">Drag the path to turn it. An illustration computed in your browser on a made-up curve, not a research result.</p>
-  <div class="q1b"><h3>Where I would start</h3><p>Which geometric quantities of a 3D curve, such as a tracked path, can be recovered from multi-sensor measurements with timing and calibration errors and missing points, and how do those errors propagate? In a multi-camera array I can inject known errors and measure how curvature and torsion estimates degrade against a known curve, which chromatin imaging rarely offers. I have not tested it yet.</p></div>
-  <h3 class="also">Two more questions, for other programs</h3>
-  <ol class="q2">
-    <li style="--c:var(--cobalt)"><q>What can the way the brain finds something genuinely new teach a system about perception, given that people read shape where networks lean on texture and still beat frontier models on perceptual problems that look easy?</q><p>This is the question I would bring to vision and neuroscience groups. I treat it as something to test, not a claim: I have no result on it yet.</p></li>
-    <li style="--c:var(--teal)"><q>How can a model tell what it is missing, so that its estimates are not trusted past what they support, whether a camera pose or a binding score?</q><p>In my closed-loop simulation, calibrating a scoring model lowered its calibration error on all five targets and still cost hits on two (a preliminary result). At Brown, timing offsets and calibration errors between cameras feed directly into pose error.</p></li>
-  </ol>
-</section>
-
-<section id="background" class="back pad">
-  <h2 class="grad">Background</h2>
-  <div class="cols">
-    <ol class="cvl" id="experience">
-      <li><span class="when">Expected 2027</span><b>Master&rsquo;s &ndash; Applied Artificial Intelligence</b><p>Northeastern University. Coursework in applied deep learning, machine learning and AI systems.</p></li>
-      <li class="r"><span class="when">2026 to present</span><b>Research contributor</b><p>Prof. Benjamin Kimia's group, LEMS, Brown University.</p></li>
-      <li><span class="when">March 2026</span><b>Bachelor&rsquo;s &ndash; Information Technology</b><p>Purdue University Global. Chancellor's List, Assistant Dean's Honors Student Advisory Council, NSLS Honor Society.</p></li>
-      <li class="w"><span class="when">2023 to 2026</span><b>Software Onboard Engineer</b><p>iTribe (blockchain and fintech). Built and shipped full-stack features for product rollouts across the Middle East, Africa and North America; led QA smoke and regression testing.</p></li>
-      <li class="w"><span class="when">Earlier</span><b>Software engineering</b><p>RICI and MySudra.</p></li>
-    </ol>
-    <dl class="tools" id="methods">
-    <div style="--c:#7FB0FF"><dt>Vision and sensing</dt><dd><ul><li>Camera calibration</li><li>Multi-camera synchronization</li><li>CNN-based object detection</li><li>OpenCV</li><li>Embedded vision on Raspberry&nbsp;Pi&nbsp;5</li></ul></dd></div><div style="--c:#3CC4CB"><dt>Estimation and robotics</dt><dd><ul><li>Visual&ndash;IMU sensor fusion</li><li>ROS perception stacks</li><li>Embedded camera hardware bring-up</li></ul></dd></div><div style="--c:#F07FAB"><dt>Learning</dt><dd><ul><li>PyTorch</li><li>TensorFlow and TensorFlow Probability</li><li>Sequence models</li><li>Reinforcement learning (Stable-Baselines3, Isaac Gym, MuJoCo)</li></ul></dd></div><div style="--c:#A9BDD9"><dt>Uncertainty and evaluation</dt><dd><ul><li>Isotonic recalibration</li><li>Conformal prediction</li><li>Active learning</li><li>Scaffold-split and purged walk-forward validation</li><li>ChEMBL and RDKit</li></ul></dd></div>
-  </dl>
-  </div>
-</section>
-
-<section id="news" class="news pad">
-  <h2 class="grad">News</h2>
-  <ol class="feed">
-    <li><time>Dec 2026</time><div><b>Guided diffusion for guide RNA design</b><p>Final project for Applied AI. Six of eight pre-written tests pass, and the two that fail are reported.</p></div><a class="dash" href="projects/diffusion-design/studio.html">Open the studio</a></li>
-    <li><time>Nov 2026</time><div><b>Two camera streams, one synchronized capture</b><p>Fusion software for the 16-camera drone rig at Brown, tested at small scale with one camera and one sync board per Raspberry&nbsp;Pi.</p></div><a class="dash" href="notes/brown-live-fusion.html">See how it works</a></li>
-    <li><time>Nov 2026</time><div><b>Juroom released</b><p>An interactive forecasting tool built on our team&rsquo;s VAD-LSTM gas-price model.</p></div><a class="dash" href="aai6640-team5/">Try it</a></li>
-    <li><time>Oct 2026</time><div><b>A preliminary negative result</b><p>Calibrating the scoring model does not make closed-loop molecular discovery more efficient.</p></div><a class="dash" href="projects/closed-loop-discovery/">Read about it</a></li>
-    <li><time>Oct 2026</time><div><b>Joined Prof. Benjamin Kimia&rsquo;s group at Brown</b><p>GPS-denied drone navigation, starting with the multi-camera sensing layer.</p></div></li>
-    <li><time>Fall 2026</time><div><b>Joined Northeastern Marine Robotics</b><p>Deep-learning detection and visual&ndash;IMU fusion for the NUWave ROV.</p></div><a class="dash" href="projects/nuwave-rov/">See the software</a></li>
-  </ol>
-</section>
-
-<section id="outside" class="life pad">
-  <h2 class="grad">Outside the lab</h2>
-  <ul>
-    <li><h3>Writing</h3><p>Co-author, with Orville Rockwell Sr., of the children's book series <cite>The Adventures of Sonny and Shane</cite>. Book 1: <a href="https://www.amazon.com/Adventures-Sonny-Shane-Cheetah-Friends-ebook/dp/B0FZ7FLQ1J" target="_blank" rel="noopener"><cite>How a Mighty Lion of the Sahara and a Cheetah Became Friends</cite></a>. <a href="https://www.amazon.com/dp/B0HVX9CCCM" target="_blank" rel="noopener">Book 2, the sequel</a>, is out now.</p></li><li><h3>Side projects</h3><p>More on the <a href="projects/">projects page</a> (leakage-safe evaluation, CAD LLM platform, predictive analytics platform), with code on <a href="https://github.com/OrvilleRockwellJr" target="_blank" rel="noopener">GitHub</a>.</p></li><li><h3>Chess</h3><p>Member of the Northeastern University Chess Club.</p></li>
-  </ul>
-</section>
+  <div class="tabs" role="tablist" aria-label="About sections"><button type="button" role="tab" aria-controls="questions" data-shape="fold" aria-selected="true">Questions</button><button type="button" role="tab" aria-controls="background" data-shape="helix" aria-selected="false">Background</button><button type="button" role="tab" aria-controls="tools" data-shape="ball" aria-selected="false">Tools</button><button type="button" role="tab" aria-controls="news" data-shape="wave" aria-selected="false">News</button><button type="button" role="tab" aria-controls="outside" data-shape="pawn" aria-selected="false">Outside</button></div>
+</div>
 
 </main>
 <footer>
@@ -124,7 +118,6 @@
     <a href="cv/Orville_Rockwell_CV.pdf?v=20261113a" target="_blank" rel="noopener">CV</a>
   </nav>
 </footer>
-<script src="assets/site.js?v=1" defer></script>
-<script src="assets/fold.js?v=1" defer></script>
+<script src="assets/about.js?v=1" defer></script>
 </body>
 </html>
