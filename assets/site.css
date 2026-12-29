@@ -286,3 +286,5 @@ footer nav a:hover{color:#fff;text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{body,section,.panel,.tile,.hero,.page-hero{background:#fff!important;color:#000!important}*{color:#000!important;-webkit-text-fill-color:#000!important}.top,.cutout{display:none}}
+/* suit cutout is narrow: center it on the hero circle */
+@media (min-width:861px){.cutout{right:calc(5vw + min(68vh,46vw)/2);translate:50% 0}}
