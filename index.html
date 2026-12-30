@@ -77,27 +77,30 @@
 
 <section id="areas" class="fields pad">
   <h2 class="grad">Research interests</h2>
-  <p class="sub">Three methods, applied in two domains, and the questions both domains share.</p>
-  <div class="venn">
-    <div class="dom">
-      <h3>Autonomous systems</h3>
-      <dl>
-        <div><dt>Computer vision</dt><dd>Self-supervised 3D</dd></div>
-        <div><dt>Machine learning</dt><dd>Multi-sensor fusion<br>GPS-denied navigation</dd></div>
-        <div><dt>Generative modeling</dt><dd>Diffusion policies</dd></div>
-      </dl>
-    </div>
-    <div class="mid">
-      <h3>Where they meet</h3>
-      <ul><li>Multi-view geometry</li><li>Uncertainty &amp; calibration</li><li>Closed-loop discovery</li><li>Active perception</li></ul>
-    </div>
-    <div class="dom r">
-      <h3>Computational biology</h3>
-      <dl>
-        <div><dt>Computer vision</dt><dd>Cryo-EM reconstruction</dd></div>
-        <div><dt>Machine learning</dt><dd>Active learning</dd></div>
-        <div><dt>Generative modeling</dt><dd>Generative drug design<br>Generative genomics<br>Protein &amp; peptide design</dd></div>
-      </dl>
+  <p class="sub">Computer vision as the method, applied across domains.</p>
+  <div class="cvwheel" id="cvwheel">
+    <p class="cvwheel-line"><span class="cvwheel-fixed">Computer vision for</span><br class="cvwheel-br"><span class="cvwheel-rot" id="cvwheel-rot" aria-live="polite">GPS&#8209;denied drone navigation</span></p>
+    <button class="dash cvwheel-btn" type="button" id="cvwheel-toggle" aria-expanded="false" aria-controls="cvwheel-grid">Click all</button>
+    <div class="venn" id="cvwheel-grid" hidden>
+      <div class="dom">
+        <h3>Autonomous systems</h3>
+        <dl>
+          <div><dt>Navigation</dt><dd>GPS-denied drone navigation</dd></div>
+          <div><dt>Sensing</dt><dd>Multi-camera sensor fusion</dd></div>
+          <div><dt>Control</dt><dd>Diffusion policies</dd></div>
+        </dl>
+      </div>
+      <div class="mid">
+        <h3>Where they meet</h3>
+        <ul><li>Multi-view geometry</li><li>Uncertainty &amp; calibration</li><li>Closed-loop discovery</li><li>Active perception</li></ul>
+      </div>
+      <div class="dom r">
+        <h3>Computational biology</h3>
+        <dl>
+          <div><dt>Structure</dt><dd>Cryo-EM reconstruction</dd></div>
+          <div><dt>Design</dt><dd>Generative drug design<br>Generative genomics<br>Protein &amp; peptide design</dd></div>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
@@ -212,5 +215,29 @@
   </nav>
 </footer>
 <script src="assets/site.js?v=1" defer></script>
+<script>(function(){
+  var items=["GPS\u2011denied drone navigation","multi\u2011camera sensor fusion","diffusion policies for control","generative drug design","generative genomics","cryo\u2011EM reconstruction","protein & peptide design","multi\u2011view geometry","uncertainty & calibration","closed\u2011loop discovery","active perception"];
+  var rot=document.getElementById("cvwheel-rot"),toggle=document.getElementById("cvwheel-toggle"),grid=document.getElementById("cvwheel-grid");
+  if(!rot||!toggle||!grid)return;
+  var i=0,timer=null,open=false;
+  function tick(){
+    rot.classList.add("cvwheel-fade");
+    setTimeout(function(){
+      i=(i+1)%items.length;
+      rot.textContent=items[i];
+      rot.classList.remove("cvwheel-fade");
+    },260);
+  }
+  function start(){ if(!timer) timer=setInterval(tick,2200); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  if(!window.matchMedia||!window.matchMedia("(prefers-reduced-motion: reduce)").matches) start();
+  toggle.addEventListener("click",function(){
+    open=!open;
+    grid.hidden=!open;
+    toggle.setAttribute("aria-expanded",open?"true":"false");
+    toggle.textContent=open?"Collapse":"Click all";
+    if(open) stop(); else start();
+  });
+})();</script>
 </body>
 </html>
