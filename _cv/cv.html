@@ -27,15 +27,17 @@ li{margin:0}
 
 <h2>Education</h2>
 <div class="row"><span><b>Master’s – Applied Artificial Intelligence</b> | Northeastern University</span><span class="r">Expected 2027</span></div>
-<div class="sub">Research Interests: Computer vision, generative modeling, and machine learning for computational biology and autonomous systems — 3D perception, sensor fusion, diffusion-based molecular design, generative sequence design, and closed-loop discovery.</div>
+<div class="sub">Research Interests: Computer vision, generative modeling, and machine learning for computational biology and autonomous systems — 3D perception, sensor fusion, camera calibration, diffusion-based molecular design, generative sequence design, and closed-loop discovery.</div>
 <div class="row"><span><b>Bachelor’s – Information Technology</b> | Purdue University Global</span><span class="r">March 2026</span></div>
 <div class="sub">Chancellor's List 2026 · Asst. Dean's Honors Student Advisory Council · NSLS Honor Society</div>
 
 <h2>Research Experience</h2>
-<div class="row"><span><b>Research Contributor – GPS-Denied Visual Navigation</b> | Brown University, Prof. Benjamin Kimia</span><span class="r">2026 – Pres.</span></div>
+<div class="row"><span><b>Research Contributor – Computer Vision for Autonomous Drones</b> | Brown University, Prof. Benjamin Kimia</span><span class="r">Oct. 2026 – Pres.</span></div>
 <ul>
-<li>Part of a research team developing GPS-denied drone localization (visual-inertial sensor fusion with RF-beacon triangulation) to maintain positioning without satellite navigation.</li>
-<li>Extended the group's B-CamSync 8-camera code to 16 cameras across two Raspberry Pis: wrote software that fuses capture across the two on separate Ethernet links and derived a latency model (checked so far only in simulation, where it reproduced an injected 20 ms delay); calibration and synchronization tests contributed to the group's repository.</li>
+<li>Built synchronization software across two Raspberry Pi 5s for a multi-camera drone rig, enabling simultaneous capture over separate network links, toward consistent 360° stitched imagery in flight.</li>
+<li>Benchmarked latency and sync drift over Ethernet, Wi-Fi (2.4/5 GHz) and FPV radio, and identified causes of delay spikes.</li>
+<li>Developing PyTorch models for frame-delay prediction and gap-filling, and a low-resolution streaming relay that reconstructs detail by AI upscaling on the receiver.</li>
+<li>Present research updates to Prof. Kimia and the group, and support lab members on their objectives.</li>
 </ul>
 <div class="row"><span><b>Independent Research – Calibration-Aware Active Learning for Closed-Loop Discovery</b></span><span class="r">Preliminary result</span></div>
 <ul>
@@ -66,9 +68,9 @@ li{margin:0}
 <ul>
 <li>Developing deep-learning object detection and visual–IMU sensor fusion for the ROV's ROS perception stack, including the recognition node and its automated tests, for the MATE ROV competition.</li>
 </ul>
-<div class="row"><span><b>Team Lead – Volatility-Aware Distributional Forecasting (VAD-LSTM)</b> | AAI 6640, Prof. Behnaz Merikhi</span><span class="r">2026 – Pres.</span></div>
+<div class="row"><span><b>Team Lead – Volatility-Aware Distributional Forecasting (VAD-LSTM)</b> | AAI 6640, Prof. Behnaz Merikhi</span><span class="r">Fall 2026</span></div>
 <ul>
-<li>Lead a four-person team building a recurrent network that forecasts a full probability distribution (extending the GARCH–LSTM equivalence of Zhao et al., 2024, with an in-cell variance recursion and a Student-t output head); own the ten-year dataset and evaluation (purged walk-forward splits, isotonic recalibration, conformal coverage).</li>
+<li>Led a four-person team that built a recurrent network that forecasts a full probability distribution (extending the GARCH–LSTM equivalence of Zhao et al., 2024, with an in-cell variance recursion and a Student-t output head); owned the ten-year dataset and evaluation (purged walk-forward splits, isotonic recalibration, conformal coverage).</li>
 </ul>
 <div class="row"><span><b>Leakage-Safe Evaluation of Learned Signals</b> | AAI 6610, Prof. Zhe (Richard) He</span><span class="r">2026</span></div>
 <ul>
@@ -77,7 +79,7 @@ li{margin:0}
 <div class="more"><a href="https://github.com/OrvilleRockwellJr">More projects on GitHub &rarr;</a></div>
 
 <h2>Technical Skills</h2>
-<div><b>Methods:</b> Active learning, calibration, conformal prediction, diffusion/classifier guidance, sensor fusion</div>
+<div><b>Methods:</b> Multi-camera synchronization, image upscaling, active learning, calibration, conformal prediction, diffusion/classifier guidance, sensor fusion</div>
 <div><b>ML/AI:</b> PyTorch, TensorFlow, Keras, scikit-learn, XGBoost, OpenCV, ROS, RDKit, Isaac Gym, MuJoCo, Stable-Baselines3</div>
 <div><b>Languages:</b> Python, C++, Rust, SQL, JavaScript, HTML, R, Ruby</div>
 <div><b>Tools/Infra:</b> Docker, AWS, Linux, Git, REST APIs, Jira, Raspberry Pi, Wireshark</div>
